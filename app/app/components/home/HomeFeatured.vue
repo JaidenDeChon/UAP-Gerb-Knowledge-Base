@@ -107,11 +107,13 @@ function onThumbError(): void {
   width: 100%;
   height: clamp(132px, 42cqi, 184px);
   object-fit: cover;
-  object-position: center;
+  /* Anchor the crop to the right edge so the UAP Gerb logo on the right of
+     the thumbnail is never cut off. Hover zoom grows from the right too. */
+  object-position: right center;
   --ufo-fade-y-start: 34%;
   -webkit-mask-image: var(--ufo-fade-y);
   mask-image: var(--ufo-fade-y);
-  transform-origin: 50% 0;
+  transform-origin: 100% 0;
   transition: transform 600ms var(--ease-standard);
 }
 /* Pull the text up onto the band's faded foot, where the image is already

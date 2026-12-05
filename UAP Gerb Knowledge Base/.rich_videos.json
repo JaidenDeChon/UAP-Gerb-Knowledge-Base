@@ -920,5 +920,21 @@
       "wiki-cue"
     ],
     "cues": "verified"
+  },
+  "8wsLcPGiTVA": {
+    "title": "US Navy Deep Submergence - Underwater UFO Crash Retrieval",
+    "published": "2026-12-04",
+    "enriched_at": "2026-12-05T09:47:07Z",
+    "components": [
+      "wiki-stat-strip",
+      "wiki-timeline",
+      "wiki-claim",
+      "wiki-chain",
+      "wiki-org-chart",
+      "wiki-compare",
+      "wiki-watch",
+      "wiki-roster"
+    ],
+    "cues": "verified"
   }
 }

@@ -19,6 +19,11 @@ In 1965, a year after the DSSP began, Craven was briefed on Sand Dollar, a progr
 
 Gerb also suggests that the craft in the [[1991 North Atlantic USO Retrieval]], raised from nearly 1.5 miles down, was recovered by an unacknowledged DSSV-type vehicle rather than by *Mystic* or *Avalon*, whose rated depth was only just over a mile.
 
+## The DSSP as "the embryo of the intelligence navy"
+
+Gerb returns to the DSSP in *[[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]*, where he presents the [[Loss of USS Thresher]] as the blueprint for the Navy's undersea retrievals. Quoting Craven's *[[The Silent War]]*, he calls the DSSP "the embryo of the intelligence navy" and the DSRV "the mother to quite a brood of covert projects". Its vessels included the DSRVs *Mystic* and *Avalon* from Lockheed Missiles and Space Company, the bathyscaphes *Trieste* I and II, NR-1, the converted spy submarines *Halibut*, *Seawolf* and *Parche*, saturation diving systems, and the deep submergence vehicles *Alvin*, *Turtle* and *Sea Cliff*. The spending that followed led in 1967 to a command to run them all, which became [[Submarine Development Squadron 5]]. The DSRVs could be flown on C-5 Galaxies or carried by ship to anywhere in the world within 72 hours, which makes them, Gerb says, the maritime benchmark of a quick reaction force.
+
 ## Sources
 
 - [[US Navy UFO Crash Retrieval & Reverse Engineering Programs]]
+- [[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]

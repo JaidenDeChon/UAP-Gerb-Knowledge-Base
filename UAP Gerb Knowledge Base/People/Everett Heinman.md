@@ -113,6 +113,10 @@ Inman also put Oechsler in touch with former Director of Naval Intelligence [[Su
 
 In 2022, the researcher [[RGH UFOs]] contacted Heinman about Inman's claim that he knew about US UFO programs. Heinman did not deny it. He wrote, "I am a long way and quite a few years from working in the area you are researching," and offered to answer questions, but then did not respond. Gerb has also tried to contact him and received no reply.
 
+## 2026 conversation with Gerb
+
+After years of trying, Gerb spoke with Hineman, then 92, for almost an hour and a half in late 2026, shortly after [[Bobby Ray Inman]]'s death, and described the call in *[[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]*. Hineman would not discuss two subjects: UFOs, and undersea operations and the [[National Underwater Reconnaissance Office]]. He said he had been intimately involved with the Glomar Explorer and knew the spy submarine *Halibut* "like the back of his hand", but would not talk about rescue or search submersibles. On UFOs he said only that such a mission would have been outside the Directorate of Science and Technology's remit. When Gerb raised the 1989 phone call, he did not deny it, and spoke warmly of Inman, whose death he had not heard of. He told Gerb he is proud of the secrets he keeps and will never write a book or give an interview. Following [[Ola Tunander]], Gerb believes the CIA's Deputy Director for Science and Technology served as NURO's deputy chief, which would have made Hineman a senior NURO officer.
+
 ## Significance
 
 Gerb treats several facts together as circumstantial evidence that the CIA DS&T had a central part in managing alleged UAP material holdings. Heinman headed the DS&T, one of NURO's founding agencies. He ran NRO Program B, whose satellite reconnaissance and ground station at Pine Gap, a joint US-Australian facility, would be relevant to tracking UAP; Gerb wonders whether this is where a NURO director and an NRO program director first encountered UFO legacy programs together. In 1984 his department was proposed for a committee on the Navy Special Program. And Inman named him, unprompted, as the right contact for research on recovered vehicles.
@@ -124,3 +128,4 @@ Gerb treats several facts together as circumstantial evidence that the CIA DS&T 
 - [[Videos/Northrop Grumman & TRW - UFO Reverse Engineering, Material Exploitation, & Legacy Programs Vol.2/summary|Northrop Grumman & TRW - UFO Reverse Engineering, Material Exploitation, & Legacy Programs Vol.2]]
 - [[Videos/Off-World Technologies Division – UAP Technology Reverse Engineering/summary|Off-World Technologies Division – UAP Technology Reverse Engineering]]
 - [[Videos/80 Years of UFO Crash Retrieval and Reverse Engineering - A Timeline/summary|80 Years of UFO Crash Retrieval and Reverse Engineering - A Timeline]]
+- [[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]

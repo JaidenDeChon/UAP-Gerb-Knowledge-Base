@@ -3,13 +3,14 @@ name: "Bobby Ray Inman"
 role: "Four-star US Navy Admiral; Director of Naval Intelligence; Director of the NSA; Deputy Director of the CIA; Director of NURO"
 wikipedia: "Bobby Ray Inman"
 born: "1931-04-04"
+died: "2026-11-19"
 active_from: 1974
 active_to: 2022
 tags:
   - person
 ---
 
-Bobby Ray Inman is a retired four-star US Navy Admiral and career intelligence official who held some of the most senior posts in American intelligence: Director of Naval Intelligence (from 13 September 1974), Director of the National Security Agency, Deputy Director of the Central Intelligence Agency, and, by his own account, Director of the classified [[National Underwater Reconnaissance Office]] (NURO), a role he has spoken about publicly only twice. He also sat on the boards of [[SAIC]] and [[Wackenhut Services]], a private security firm associated with several classified government installations, and in 1989 he was appointed to the Caltech Board of Trustees on behalf of the Jet Propulsion Laboratory, NASA, and Congress. Over his career he had access to the NSA, CIA, NRO, and Navy intelligence, sometimes at the same time and sometimes one after another. UAP researchers cite this reach across agencies as characteristic of a legacy program gatekeeper.
+Bobby Ray Inman (1931–2026) was a retired four-star US Navy Admiral and career intelligence official who held some of the most senior posts in American intelligence: Director of Naval Intelligence (from 13 September 1974), Director of the National Security Agency, Deputy Director of the Central Intelligence Agency, and, by his own account, Director of the classified [[National Underwater Reconnaissance Office]] (NURO), a role he spoke about publicly only twice. He died in Austin, Texas, on 19 November 2026, aged 95. He also sat on the boards of [[SAIC]] and [[Wackenhut Services]], a private security firm associated with several classified government installations, and in 1989 he was appointed to the Caltech Board of Trustees on behalf of the Jet Propulsion Laboratory, NASA, and Congress. Over his career he had access to the NSA, CIA, NRO, and Navy intelligence, sometimes at the same time and sometimes one after another. UAP researchers cite this reach across agencies as characteristic of a legacy program gatekeeper.
 
 ## Career
 
@@ -188,6 +189,10 @@ Inman also introduced Oechsler to former Director of Naval Intelligence [[Sumner
 
 In 2022, Inman appeared on the *Project Unity* program and claimed publicly that he had found "plausible explanations for virtually everything that we had observed" about UAP during his active service. UAP researchers describe this statement as a direct contradiction of his private 1989 disclosures to Oechsler, and cite it as an example of a legacy program being managed through public misdirection. Gerb also sets it against a long line of Navy denials going back to 1951, when Office of Naval Research physicist Urner Liddel claimed that all reports were mirages or balloons.
 
+## Death
+
+Inman died in Austin, Texas, on 19 November 2026, at the age of 95. Gerb recorded *[[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]* a few days later and called the deaths of senior figures such as Inman and [[Donald M. Kerr]] a "catastrophic loss of institutional knowledge" about the legacy programs, which have no central records repository. Inman's death prompted Gerb to finish a long-sought conversation with [[Everett Heinman]], the CIA official Inman had named to [[Bob Oechsler]] in 1989. Heinman had not heard of Inman's death; he called him "one of my best friends and one of the greatest intelligence officials this country has ever seen", and did not deny the 1989 call.
+
 ## Sources
 
 - [[Videos/US Navy UFO Crash Retrieval & Reverse Engineering Programs/summary|US Navy UFO Crash Retrieval & Reverse Engineering Programs]]
@@ -197,3 +202,4 @@ In 2022, Inman appeared on the *Project Unity* program and claimed publicly that
 - [[Videos/UFO Legacy Programs - Science Applications International Corporation (SAIC)/summary|UFO Legacy Programs - Science Applications International Corporation (SAIC)]]
 - [[Videos/UFO Legacy Programs - Northrop Grumman/summary|UFO Legacy Programs - Northrop Grumman]]
 - [[Videos/80 Years of UFO Crash Retrieval and Reverse Engineering - A Timeline/summary|80 Years of UFO Crash Retrieval and Reverse Engineering - A Timeline]]
+- [[Videos/US Navy Deep Submergence - Underwater UFO Crash Retrieval/summary|US Navy Deep Submergence - Underwater UFO Crash Retrieval]]
