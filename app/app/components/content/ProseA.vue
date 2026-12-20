@@ -2,7 +2,6 @@
 import type { NotePreview } from '#shared/types/wiki'
 import { ArrowUpRight } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
-import { CardTitle } from '@/components/ui/card'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { portraitAlt, portraitCredit } from '@/utils/portrait'
 
@@ -55,7 +54,7 @@ async function load(open: boolean): Promise<void> {
       <NuxtLink
         :to="href"
         data-wiki-link
-        class="text-primary underline-offset-2 decoration-primary/40 hover:underline"
+        class="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
       >
         <slot />
       </NuxtLink>
@@ -86,9 +85,11 @@ async function load(open: boolean): Promise<void> {
         class="ufo-preview-sheet"
       >
       <div v-if="preview" class="flex flex-col gap-2">
-        <CardTitle class="text-[16px] leading-5 tracking-normal">
+        <!-- A <p>, not CardTitle's <h3>: an open preview shouldn't add a
+             heading to the page's outline. -->
+        <p class="font-display text-[16px] font-semibold leading-5 text-card-foreground">
           {{ preview.title }}
-        </CardTitle>
+        </p>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
           <Badge variant="outline">{{ preview.category }}</Badge>
           <span v-if="documentFacts" class="font-mono text-[11px] leading-4 text-muted-foreground">
@@ -100,11 +101,12 @@ async function load(open: boolean): Promise<void> {
         </p>
       </div>
 
-      <div v-else class="flex flex-col gap-2">
-        <div class="h-4 w-2/3 animate-pulse rounded-sm bg-muted" />
-        <div class="h-4 w-16 animate-pulse rounded-sm bg-muted" />
-        <div class="h-3 w-full animate-pulse rounded-sm bg-muted" />
-        <div class="h-3 w-4/5 animate-pulse rounded-sm bg-muted" />
+      <div v-else class="flex flex-col gap-2" role="status">
+        <span class="sr-only">Loading preview</span>
+        <div class="h-4 w-2/3 motion-safe:animate-pulse rounded-sm bg-muted" />
+        <div class="h-4 w-16 motion-safe:animate-pulse rounded-sm bg-muted" />
+        <div class="h-3 w-full motion-safe:animate-pulse rounded-sm bg-muted" />
+        <div class="h-3 w-4/5 motion-safe:animate-pulse rounded-sm bg-muted" />
       </div>
     </HoverCardContent>
   </HoverCard>
@@ -116,10 +118,11 @@ async function load(open: boolean): Promise<void> {
     :href="href"
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-flex items-baseline gap-0.5 text-primary underline-offset-2 decoration-primary/40 hover:underline"
+    class="inline-flex items-baseline gap-0.5 text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
   >
     <slot />
-    <ArrowUpRight class="size-3 self-center" />
+    <ArrowUpRight class="size-3 self-center" aria-hidden="true" />
+    <span class="sr-only"> (opens in a new tab)</span>
   </a>
 </template>
 

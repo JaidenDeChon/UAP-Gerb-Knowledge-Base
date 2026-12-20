@@ -19,7 +19,7 @@ defineProps<{
 <template>
   <div class="flex flex-wrap gap-1.5">
     <Badge v-if="kind" variant="outline">
-      <component :is="KIND_ICON[kind]" class="ufo-analysis-mark" />
+      <component :is="KIND_ICON[kind]" class="ufo-analysis-mark" aria-hidden="true" />
       {{ KIND_LABEL[kind] }}
     </Badge>
     <Badge v-if="confidence" variant="outline" :title="`Confidence: ${confidence}`">

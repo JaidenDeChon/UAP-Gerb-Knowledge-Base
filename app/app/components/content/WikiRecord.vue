@@ -68,6 +68,10 @@ const showFilters = computed(() => model.value.kinds.length > 1 && model.value.i
 const shown = computed(() =>
   filter.value === 'all' ? model.value.items : model.value.items.filter(item => item.kind === filter.value))
 
+/** Spoken when a filter narrows the list; empty at 'all' so the default stays quiet. */
+const shownStatus = computed(() =>
+  filter.value === 'all' ? '' : `Showing ${shown.value.length} of ${model.value.items.length} records`)
+
 function count(kind: RecordKind): number {
   return model.value.items.filter(item => item.kind === kind).length
 }
@@ -100,6 +104,8 @@ function count(kind: RecordKind): number {
         {{ RECORD_KIND_PLURAL[kind] }} {{ count(kind) }}
       </button>
     </div>
+    <!-- Mounted with the figure so the text change, not the region, is announced. -->
+    <p class="sr-only" aria-live="polite">{{ shownStatus }}</p>
 
     <ol class="ufo-rec-list" :aria-label="props.caption ? `${kicker}: ${props.caption}` : kicker">
       <li v-for="item in shown" :key="item.key" class="ufo-rec-item">
@@ -111,9 +117,9 @@ function count(kind: RecordKind): number {
             <component :is="ICONS[item.kind]" class="ufo-rec-kind-icon" aria-hidden="true" />
             {{ RECORD_KIND_LABEL[item.kind] }}
           </p>
-          <h4 class="ufo-rec-title">
+          <h3 class="ufo-rec-title">
             {{ item.title }}
-          </h4>
+          </h3>
           <p v-if="item.where" class="ufo-rec-where">
             <WikiEntityLink :name="item.where" :ref-data="refs.get(item.where)" variant="inline" />
           </p>
@@ -184,9 +190,15 @@ function count(kind: RecordKind): number {
 .ufo-rec-filter:hover {
   color: hsl(var(--foreground));
 }
+/* Pressed carries a non-colour cue too (weight + underline), like the
+   timeline chips. */
 .ufo-rec-filter[aria-pressed="true"] {
   border-color: hsl(var(--primary));
   color: hsl(var(--foreground));
+  background: hsl(var(--primary) / 0.1);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .ufo-rec-filter:focus-visible {
   outline: 2px solid hsl(var(--ring));

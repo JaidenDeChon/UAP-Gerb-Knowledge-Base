@@ -59,7 +59,7 @@ const emit = defineEmits<{
         :aria-label="`Download the ${props.label} as a PNG image`"
         @click="emit('download')"
       >
-        <LoaderCircle v-if="props.busy" class="size-3.5 animate-spin" aria-hidden="true" />
+        <LoaderCircle v-if="props.busy" class="size-3.5 motion-safe:animate-spin" aria-hidden="true" />
         <Download v-else class="size-3.5" aria-hidden="true" />
         <span>Download</span>
       </button>

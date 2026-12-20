@@ -146,7 +146,7 @@ const rows = computed<Row[]>(() => {
 
 <template>
   <div v-if="rows.length" class="mb-8 overflow-hidden rounded-lg border border-border">
-    <table class="w-full border-collapse text-left">
+    <table class="w-full border-collapse text-left" aria-label="Key facts">
       <tbody>
         <tr
           v-for="(row, i) in rows"
@@ -172,7 +172,7 @@ const rows = computed<Row[]>(() => {
               :to="row.to"
               class="inline-flex items-center gap-1.5 text-primary underline-offset-2 hover:underline"
             >
-              <FileText class="size-3.5" />
+              <FileText class="size-3.5" aria-hidden="true" />
               Read transcript
             </NuxtLink>
 
@@ -184,13 +184,15 @@ const rows = computed<Row[]>(() => {
               class="inline-flex items-center gap-1.5 font-sans text-primary underline-offset-2 hover:underline"
             >
               {{ row.text }}
-              <ExternalLink class="size-3.5" />
+              <ExternalLink class="size-3.5" aria-hidden="true" />
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
 
             <Button v-else as-child variant="outline" size="sm">
               <a :href="row.url" target="_blank" rel="noopener noreferrer">
                 Watch on YouTube
-                <ExternalLink class="size-3.5" />
+                <ExternalLink class="size-3.5" aria-hidden="true" />
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
             </Button>
           </td>

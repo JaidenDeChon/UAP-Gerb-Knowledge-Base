@@ -157,6 +157,9 @@ const showMap = computed(() => {
   return q === '' || 'home'.includes(q) || 'site map (all entries)'.includes(q) || 'analyses (all posts)'.includes(q)
 })
 
+/** Results shown for the current query, for the live announcement. */
+const resultCount = computed(() => groups.value.reduce((n, g) => n + g.items.length, 0))
+
 const isEmpty = computed(
   () => query.value !== '' && !showMap.value && groups.value.length === 0,
 )
@@ -186,9 +189,17 @@ function go(path: string): void {
 </script>
 
 <template>
-  <CommandDialog v-model:open="open">
+  <CommandDialog
+    v-model:open="open"
+    title="Search entries"
+    description="Type to filter entries, use the arrow keys to move through the results, and press Enter to open one."
+  >
     <SearchBridge />
-    <CommandInput placeholder="Search entries…" />
+    <CommandInput placeholder="Search entries…" aria-label="Search entries" />
+    <!-- Always mounted, so the change of text is what gets announced. -->
+    <p class="sr-only" aria-live="polite">
+      {{ query ? (isEmpty ? 'No entries match your search.' : `${resultCount} matching ${resultCount === 1 ? 'entry' : 'entries'}`) : '' }}
+    </p>
     <CommandList>
       <div v-if="isEmpty" class="px-2 py-6 text-center text-sm text-muted-foreground">
         No entries match your search.
@@ -196,19 +207,19 @@ function go(path: string): void {
 
       <CommandGroup v-if="showMap" heading="Navigate">
         <CommandItem value="/" @select="go('/')">
-          <House />
+          <House aria-hidden="true" />
           <span class="flex-1 truncate">Home</span>
         </CommandItem>
         <CommandItem value="/map" @select="go('/map')">
-          <Radar />
+          <Radar aria-hidden="true" />
           <span class="flex-1 truncate">Site map (all entries)</span>
         </CommandItem>
         <CommandItem value="/world" @select="go('/world')">
-          <Earth />
+          <Earth aria-hidden="true" />
           <span class="flex-1 truncate">World map (all locations)</span>
         </CommandItem>
         <CommandItem value="/analyses" @select="go('/analyses')">
-          <Lightbulb />
+          <Lightbulb aria-hidden="true" />
           <span class="flex-1 truncate">Analyses (all posts)</span>
         </CommandItem>
       </CommandGroup>
@@ -220,7 +231,7 @@ function go(path: string): void {
           :value="node.p"
           @select="go(node.p)"
         >
-          <component :is="categoryIcon(node.c)" />
+          <component :is="categoryIcon(node.c)" aria-hidden="true" />
           <span class="flex-1 truncate">{{ node.l }}</span>
         </CommandItem>
         <div

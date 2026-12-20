@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue'
+import { computed, nextTick, onMounted, watch } from 'vue'
+import { onKeyStroke, useMediaQuery } from '@vueuse/core'
 
 const route = useRoute()
 const sidebarOpen = useSidebarOpen()
@@ -23,6 +24,28 @@ const isMap = computed(() => route.path === '/map' || route.path.startsWith('/ma
 // Close the mobile drawer whenever navigation happens.
 watch(() => route.path, () => {
   sidebarOpen.value = false
+})
+
+// Under 900px the sidebar is an off-canvas drawer. Closed, it's slid out of
+// view, so it's made inert: otherwise Tab walks through links nobody can see.
+// Open, it behaves like a modal: the page beside it is inert, focus moves into
+// it, Escape closes it, and closing it by hand returns focus to the menu button.
+// (docs/development/accessibility.md, "Overlays and drawers".)
+const mobile = useMediaQuery('(max-width: 900px)')
+const drawerOpen = computed(() => mobile.value && sidebarOpen.value)
+
+function closeDrawer(): void {
+  sidebarOpen.value = false
+  nextTick(() => document.querySelector<HTMLElement>('.ufo-menu-btn')?.focus())
+}
+
+watch(drawerOpen, (open) => {
+  if (!open) return
+  nextTick(() => document.querySelector<HTMLElement>('#site-sidebar a[href], #site-sidebar button')?.focus())
+})
+
+onKeyStroke('Escape', () => {
+  if (drawerOpen.value) closeDrawer()
 })
 
 // The document itself scrolls, not <main>: iOS only honours a tap on the
@@ -50,16 +73,32 @@ router.beforeEach((to, from) => {
   <!-- The sidebar and top bar pin themselves with sticky while the document
        scrolls beneath them. -->
   <div class="flex min-h-dvh bg-background">
-    <AppSidebar class="ufo-sidebar" :class="{ 'is-open': sidebarOpen }" />
-    <div v-if="sidebarOpen" class="ufo-scrim" @click="sidebarOpen = false" />
+    <!-- First stop for keyboard users: past the sidebar's long tree. -->
+    <a
+      href="#main-content"
+      class="sr-only rounded-md bg-background px-4 py-2 font-sans text-sm font-semibold text-foreground shadow-lg focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]"
+    >
+      Skip to content
+    </a>
 
-    <div class="relative flex min-w-0 flex-1 flex-col">
+    <AppSidebar
+      id="site-sidebar"
+      class="ufo-sidebar"
+      :class="{ 'is-open': sidebarOpen }"
+      :inert="(mobile && !sidebarOpen) || undefined"
+    />
+    <!-- Pointer convenience only: Escape and the menu button also close it. -->
+    <div v-if="sidebarOpen" class="ufo-scrim" aria-hidden="true" @click="closeDrawer" />
+
+    <div class="relative flex min-w-0 flex-1 flex-col" :inert="drawerOpen || undefined">
       <AppTopBar />
 
       <!-- The map fills exactly the viewport below the h-14 top bar, so the
            document has nothing to scroll there. -->
       <main
-        class="relative"
+        id="main-content"
+        tabindex="-1"
+        class="relative focus-visible:shadow-none"
         :class="isMap ? 'h-[calc(100dvh-3.5rem)] overflow-hidden' : 'flex-1'"
       >
         <!-- Hidden while the page loads (main.css, "The page loader"). Not

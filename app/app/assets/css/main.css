@@ -352,10 +352,13 @@
     transition: color var(--dur-fast) var(--ease-standard),
       opacity var(--dur-fast) var(--ease-standard);
   }
+  /* No opacity on hover: at 0.8 the link text fell to 3.58:1 (light) and
+     3.20:1 (sepia). Prose links carry a resting underline (ProseA), because
+     in the dark, dim and sepia themes --primary is under 3:1 against body
+     text, so colour alone can't mark a link (WCAG 1.4.1). */
   .prose-ufo a:hover,
   a[data-wiki-link]:hover {
     color: hsl(var(--primary));
-    opacity: 0.8;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -376,8 +379,13 @@
     background-clip: content-box;
   }
 
+  /* The ring is a box-shadow, so it follows border-radius. A transparent
+     outline rides along: forced-colors modes (Windows High Contrast) drop
+     box-shadows but paint outlines in the system colour, so focus stays
+     visible there too. See docs/development/accessibility.md, "Focus". */
   :focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: 0 0 0 var(--ring-offset) hsl(var(--background)),
       0 0 0 calc(var(--ring-offset) + var(--ring-width)) hsl(var(--ring));
   }
@@ -422,6 +430,17 @@
 @keyframes ds-pop-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Reduced motion for the UI primitives (dialogs, popovers, hover cards,
+   tooltips, menus): tw-animate-css's enter/exit zoom and slide don't check
+   the preference themselves. With no animation, reka's presence logic
+   mounts and unmounts at once. */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-in"],
+  [class*="animate-out"] {
+    animation: none !important;
+  }
 }
 
 /* ============================================================

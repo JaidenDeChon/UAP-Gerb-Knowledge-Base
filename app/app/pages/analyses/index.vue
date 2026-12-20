@@ -36,10 +36,16 @@ const shown = computed(() => filterAndSortAnalyses(analyses.value ?? [], {
   novelty: (novelty.value || null) as AnalysisNovelty | null,
 }, sort.value))
 
-function clearFilters() {
+const filterBar = ref<HTMLElement | null>(null)
+
+// Both Clear filters buttons unmount once the filters are off, which would
+// drop focus to the page; hand it to the first menu of the filter bar instead.
+async function clearFilters() {
   kind.value = ''
   confidence.value = ''
   novelty.value = ''
+  await nextTick()
+  filterBar.value?.querySelector<HTMLElement>('button, select')?.focus()
 }
 
 usePageReady(() => status.value === 'success' || status.value === 'error')
@@ -58,7 +64,7 @@ useHead({ title: 'Analyses' })
     </p>
 
     <div v-if="analyses?.length" class="mb-6 mt-8 flex flex-col gap-3 border-y border-border py-3 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      <div ref="filterBar" class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <AnalysisSelect v-model="kind" label="Kind" filter :options="kindOptions" />
         <AnalysisSelect v-model="confidence" label="Evidence" filter :options="confidenceOptions" />
         <AnalysisSelect v-model="novelty" label="Novelty" filter :options="noveltyOptions" />
@@ -73,7 +79,7 @@ useHead({ title: 'Analyses' })
       </div>
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
         <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground" aria-live="polite">
-          <template v-if="filtering">{{ shown.length }} of {{ analyses.length }}</template>
+          <template v-if="filtering">{{ shown.length }} of {{ analyses.length }}<span class="sr-only"> analyses shown</span></template>
           <template v-else>{{ analyses.length }} {{ analyses.length === 1 ? 'analysis' : 'analyses' }}</template>
         </span>
         <AnalysisSelect v-model="sortModel" label="Sort" :options="sortOptions" />
@@ -103,7 +109,7 @@ useHead({ title: 'Analyses' })
       v-else-if="analyses"
       class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-14 text-center"
     >
-      <Lightbulb class="size-6 text-muted-foreground" />
+      <Lightbulb class="size-6 text-muted-foreground" aria-hidden="true" />
       <p class="font-display text-[17px] font-bold uppercase tracking-[0.015em] text-foreground">
         No analyses yet
       </p>

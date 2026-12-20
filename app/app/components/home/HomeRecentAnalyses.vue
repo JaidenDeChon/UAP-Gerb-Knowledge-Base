@@ -30,7 +30,7 @@ usePageReady(() => status.value === 'success' || status.value === 'error')
       <Button as-child variant="outline" size="sm" class="h-8 px-3 text-[11px]">
         <NuxtLink to="/analyses">
           All analyses
-          <ArrowRight class="size-3.5" />
+          <ArrowRight class="size-3.5" aria-hidden="true" />
         </NuxtLink>
       </Button>
     </div>

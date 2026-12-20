@@ -32,14 +32,14 @@ const thumb = computed(() =>
         @error="thumbFailed = true"
       >
       <div v-else class="grid size-full place-items-center text-muted-foreground">
-        <Clapperboard class="size-7" />
+        <Clapperboard class="size-7" aria-hidden="true" />
       </div>
       <span
         v-if="runtime"
         class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-sm bg-background/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground"
       >
-        <Clock class="size-3" />
-        {{ runtime }}
+        <Clock class="size-3" aria-hidden="true" />
+        <span class="sr-only">Runtime </span>{{ runtime }}<span class="sr-only">, </span>
       </span>
     </div>
 

@@ -124,6 +124,9 @@ const active = ref<string | null>(queryString('cat'))
 const majorOnly = ref(queryString('major') === '1')
 const filtered = computed(() => active.value !== null || majorOnly.value)
 
+/** Prefixes the chapter/entry ids so two timelines on one page can't collide. */
+const uid = useId()
+
 function syncFiltersToQuery(): void {
   const query = { ...route.query }
   if (active.value) query.cat = active.value
@@ -163,6 +166,10 @@ const eraCount = computed(() => props.eras.length)
  */
 const visible = computed<Indexed[]>(() => chapters.value.flatMap(c => c.events))
 
+/** Spoken when a filter changes the list; empty while unfiltered. */
+const shownStatus = computed(() =>
+  filtered.value ? `Showing ${visible.value.length} of ${props.events.length} entries` : '')
+
 function chapterRange(chapter: Chapter<Indexed>): string {
   if (chapter.kind === 'decade') return ''
   if (chapter.from === null && chapter.to === null) return ''
@@ -182,7 +189,8 @@ function chapterMeta(chapter: Chapter<Indexed>): string {
     if (cues.length) {
       const lo = Math.min(...cues)
       const hi = Math.max(...cues)
-      parts.push(lo === hi ? formatClock(lo) : `${formatClock(lo)} → ${formatClock(hi)}`)
+      // 'to', not an arrow: a screen reader reads the arrow glyph aloud.
+      parts.push(lo === hi ? formatClock(lo) : `${formatClock(lo)} to ${formatClock(hi)}`)
     }
   }
   return parts.join(' · ')
@@ -443,6 +451,9 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
       </template>
     </WikiTimelineChronometer>
 
+    <!-- Always mounted, so the text change (not the region) is announced. -->
+    <p class="sr-only" aria-live="polite">{{ shownStatus }}</p>
+
     <p v-if="!visible.length" class="mt-8 font-sans text-[14px] text-muted-foreground">
       No entries match these filters.
     </p>
@@ -459,7 +470,6 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
       :key="chapter.key"
       class="ufo-chapter"
       :class="`is-${chapter.kind}`"
-      :aria-labelledby="`chapter-${chapter.key}`"
     >
       <header class="ufo-chapter-head">
         <div v-if="chapterKicker(chapter) || chapterRange(chapter)" class="ufo-chapter-kicker">
@@ -467,7 +477,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
           <span v-if="chapterKicker(chapter) && chapterRange(chapter)" class="ufo-chapter-kicker-sep" aria-hidden="true">·</span>
           <span v-if="chapterRange(chapter)">{{ chapterRange(chapter) }}</span>
         </div>
-        <h3 :id="`chapter-${chapter.key}`" class="ufo-chapter-title">
+        <h3 :id="`${uid}-chapter-${chapter.key}`" class="ufo-chapter-title">
           {{ chapter.label }}
         </h3>
         <p v-if="chapter.summary" class="ufo-chapter-summary">
@@ -479,7 +489,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
             Source: {{ chapter.estimate }}
           </span>
           <a v-if="chapter.anchor" :href="`#${chapter.anchor}`" class="ufo-chapter-link">
-            Read the analysis
+            Read the analysis<span class="sr-only">: {{ chapter.label }}</span>
             <ArrowDown class="size-3" aria-hidden="true" />
           </a>
         </div>
@@ -488,7 +498,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
       <ol class="ufo-rail">
         <li
           v-for="(event, i) in chapter.events"
-          :id="`chrono-${event.index}`"
+          :id="`${uid}-chrono-${event.index}`"
           :key="`${event.date}-${event.title}-${event.index}`"
           v-reveal="revealArmed ? { delay: (i % 4) * 40 } : false"
           class="ufo-entry"
@@ -519,7 +529,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
               <div class="ufo-entry-cat">
                 <span class="ufo-entry-cat-icon-wrap" aria-hidden="true">
-                  <component :is="categoryIcon(event.category)" class="ufo-entry-cat-icon" />
+                  <component :is="categoryIcon(event.category)" class="ufo-entry-cat-icon" aria-hidden="true" />
                 </span>
                 <span class="ufo-entry-cat-label">{{ timelineLabel(event.category) }}</span>
               </div>
@@ -710,6 +720,10 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
 }
 .ufo-entry {
   position: relative;
+  scroll-margin-top: calc(var(--chrono-h, 0px) + 12px);
+}
+/* Tabbing to a link or button scrolls it clear of the pinned chronometer. */
+.ufo-timeline :deep(:is(a, button)) {
   scroll-margin-top: calc(var(--chrono-h, 0px) + 12px);
 }
 /* The lit segment for this entry: full once passed, partial while it is
