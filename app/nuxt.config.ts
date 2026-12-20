@@ -25,10 +25,11 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy-Report-Only': [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.youtube.com https://s.ytimg.com",
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https://i.ytimg.com https://*.wikimedia.org",
-    "font-src 'self' data:",
-    "connect-src 'self'",
+    "font-src 'self' data: https://fonts.gstatic.com",
+    // The diagram export (useDiagramExport) fetches the web fonts to embed them.
+    "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
     "media-src 'self' blob:",
     "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
     "worker-src 'self' blob:",

@@ -63,7 +63,7 @@ Set for every response by the `'/**'` route rule in `app/nuxt.config.ts` (which 
 | `Content-Security-Policy` | `frame-ancestors 'none'; object-src 'none'; base-uri 'self'` | Enforced: can't break the site. |
 | `Content-Security-Policy-Report-Only` | full policy | Watch the browser console on the live site for violations; once a full browse of every page type shows none, move it to the enforced header. Then work toward dropping `'unsafe-inline'` from `script-src` with hashes. |
 
-Third-party origins the site may load: `www.youtube.com` and `s.ytimg.com` (video player script and frames), `www.youtube-nocookie.com` (frames), `i.ytimg.com` (thumbnails), `*.wikimedia.org` (images). Adding another means adding it to the CSP and to this list.
+Third-party origins the site may load: `www.youtube.com` and `s.ytimg.com` (video player script and frames), `www.youtube-nocookie.com` (frames), `i.ytimg.com` (thumbnails), `*.wikimedia.org` (images), `fonts.googleapis.com` (the font stylesheet `main.css` imports) and `fonts.gstatic.com` (the font files). The diagram export also fetches both font origins to embed the fonts, so they are in `connect-src` too. Adding another means adding it to the CSP and to this list.
 
 ## 6. Dependencies and supply chain
 
