@@ -2,11 +2,42 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { bakeWikiDataModule } from './wiki/bake'
 import { movedNoteRedirects } from './wiki/moved'
+import { sanitizeBody } from './wiki/sanitize'
 import { cleanTocLabels } from './wiki/toc'
 import { escapeEditorialBrackets, isTranscriptionFile } from './wiki/transcription'
 import { replaceObsidianCallouts, replaceWikiLinks } from './wiki/vault'
 
 const PAGE_CACHE = { isr: true, headers: { 'Netlify-Vary': 'cookie=uapgdb-theme' } }
+
+/**
+ * Sent on every response, pages and API alike. The enforced CSP only carries
+ * directives that can't break the site (no framing, no plugins, no <base>
+ * hijack). The full policy runs report-only until it has been checked in a
+ * browser console on the live site; see docs/security/security-standard.md §5.
+ */
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'Content-Security-Policy': "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+  'Content-Security-Policy-Report-Only': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.youtube.com https://s.ytimg.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https://i.ytimg.com https://*.wikimedia.org",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "media-src 'self' blob:",
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; '),
+}
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -28,6 +59,7 @@ export default defineNuxtConfig({
   // visitor's theme would be served to everyone. `isr` only has an effect on
   // the Netlify and Vercel presets; local dev and preview don't cache.
   routeRules: {
+    '/**': { headers: SECURITY_HEADERS },
     '/': PAGE_CACHE,
     '/videos': PAGE_CACHE,
     '/analyses': PAGE_CACHE,
@@ -85,6 +117,10 @@ export default defineNuxtConfig({
     // flattened into its TOC entry — see ./wiki/toc.ts.
     'content:file:afterParse'(ctx) {
       if (ctx.collection.name !== 'wiki') return
+      // Notes are written from transcripts and web pages, so treat them as
+      // untrusted: strip markup that could run script, embed another site or
+      // restyle the page before it reaches the database. See ./wiki/sanitize.ts.
+      sanitizeBody(ctx.content?.body as { value?: unknown } | undefined)
       cleanTocLabels(ctx.content?.body)
     },
   },

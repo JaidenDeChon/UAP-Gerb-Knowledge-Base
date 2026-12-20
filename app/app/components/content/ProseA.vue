@@ -13,7 +13,8 @@ const props = withDefaults(
   { href: '', target: undefined },
 )
 
-const isInternal = computed(() => props.href.startsWith('/'))
+/** A same-site path. `//host` is protocol-relative and leaves the site, so it's external. */
+const isInternal = computed(() => props.href.startsWith('/') && !props.href.startsWith('//'))
 /**
  * An in-page anchor: a GFM footnote's marker or back-link. Those carry the ids
  * and aria attributes the pair navigate by, so they keep every attribute and
