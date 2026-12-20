@@ -89,6 +89,8 @@ Surfaces that can't read CSS variables (the Pixi graph, the globe) read the acti
 
 All three load from Google Fonts by the `@import url(...)` that must stay first in `main.css`. Use only weights that are loaded: Chakra Petch has no 800, and JetBrains Mono 600 isn't loaded today, so both render as 700 (see Decision D2).
 
+The site's Content Security Policy must allow the two Google Fonts origins: `https://fonts.googleapis.com` in `style-src` (the stylesheet) and `https://fonts.gstatic.com` in `font-src` (the font files). Any new font host has to be added to the CSP and to the third-party origin list in the security standard's CSP section (`docs/security/security-standard.md`, section 5), which lands with the security audit's PR. As drafted there, the report-only policy doesn't list either Google Fonts origin yet, so enforcing it as is would drop all three families to their fallbacks.
+
 ### 4.2 Roles
 
 Sizes are px because the code is px; line-heights are fixed. Tailwind's `text-xs`, `text-sm` and `text-base` are overridden in `@theme` to equal the roles below.
