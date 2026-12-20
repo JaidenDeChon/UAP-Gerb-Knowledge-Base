@@ -255,6 +255,13 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 280ms;
+  /* Tailwind's `duration-*` utilities read --transition-duration-*, not
+     --duration-*. Without these three, `duration-fast` / `duration-base` /
+     `duration-slow` in templates generated no CSS at all and every such
+     transition ran at Tailwind's 150ms default. */
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
 
   /* Override Tailwind's type scale so its utilities equal the DS scale and
      var(--text-sm) stays 14px (same namespace — this resolves the collision). */
@@ -264,6 +271,18 @@
   --text-sm--line-height: 20px;
   --text-base: 16px;
   --text-base--line-height: 28px;
+
+  /* Type roles below text-xs and between xs and sm (docs/design/design-system.md,
+     "Typography"). The UI uses these sizes in ~150 places as one-off
+     text-[10px] / text-[11px] / text-[13px] values; new code uses the role. */
+  --text-micro: 10px;
+  --text-micro--line-height: 14px;
+  --text-micro--letter-spacing: 0.1em;
+  --text-label: 11px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.08em;
+  --text-ui: 13px;
+  --text-ui--line-height: 20px;
 
   /* Sidebar folder disclosure (reka-ui collapsible). */
   --animate-collapse-down: collapse-down var(--duration-base) var(--ease-standard);
@@ -317,6 +336,20 @@
 
   --ring-width: 2px;
   --ring-offset: 2px;
+
+  /* App-level stacking layers (docs/design/design-system.md, "Z-index").
+     Stacking inside one component (0-4) stays local. Popovers, tooltips,
+     menus and dialogs come from components/ui at Tailwind's z-50 and are
+     portalled to the end of <body>, so at the same level they paint above
+     the drawer; the drawer must never sit higher than they do. */
+  --z-veil: 9;
+  --z-loader: 10;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-dock: 40;
+  --z-scrim: 45;
+  --z-drawer: 50;
+  --z-overlay: 50;
 }
 
 /* ============================================================
@@ -506,7 +539,7 @@ html[data-sidebar='rail'] {
 .ufo-loading-mark {
   --ufo-rail: 0px;
   position: fixed;
-  z-index: 10;
+  z-index: var(--z-loader);
   top: calc(56px + (100dvh - 56px) / 2);
   left: calc(var(--ufo-rail) + (100vw - var(--ufo-rail)) / 2);
   width: min(440px, calc((100vw - var(--ufo-rail)) * 0.88));
@@ -557,7 +590,7 @@ html:not([data-page-loading]):not([data-page-revealing]) .ufo-loading-mark * {
   --ufo-rail: 0px;
   display: none;
   position: fixed;
-  z-index: 9;
+  z-index: var(--z-veil);
   top: 56px;
   right: 0;
   bottom: 0;

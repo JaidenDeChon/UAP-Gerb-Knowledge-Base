@@ -15,7 +15,7 @@ const heading = computed(() => pageTitle.value || 'UAP Gerb Knowledge Base')
 
 <template>
   <header
-    class="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b border-border/50 bg-background/80 px-4 backdrop-blur-[8px]"
+    class="sticky top-0 z-(--z-header) flex h-14 shrink-0 items-center gap-3 border-b border-border/50 bg-background/80 px-4 backdrop-blur-[8px]"
   >
     <!-- Mobile: opens the sidebar drawer. Desktop: slims the sidebar to its
          icon rail and back. Only one of the two shows at a time (layout CSS). -->

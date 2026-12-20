@@ -89,7 +89,7 @@ router.beforeEach((to, from) => {
 .ufo-scrim {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-scrim);
   background: hsl(var(--overlay) / var(--overlay-opacity));
 }
 
@@ -107,7 +107,9 @@ router.beforeEach((to, from) => {
   .ufo-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
-    z-index: 60;
+    /* Not above --z-overlay: the theme picker in the drawer opens a popover,
+       and at 60 the drawer covered it. */
+    z-index: var(--z-drawer);
     transform: translateX(-100%);
     box-shadow: var(--shadow-lg);
     transition: transform var(--dur-base) var(--ease-out);
