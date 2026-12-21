@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.24.0",
-    "@nuxt/content": "3.15.0",
+    "@nuxt/content": "3.17.0",
     "@tanstack/vue-table": "^8.21.3",
     "@vueuse/core": "^14.3.0",
     "better-sqlite3": "^12.11.1",
@@ -50,7 +50,7 @@
     "typescript": "^5.9.3",
     "us-atlas": "3.0.1",
     "vitest": "^5.0.1",
-    "vue-tsc": "^2",
+    "vue-tsc": "^3",
     "world-atlas": "2.0.2"
   }
 }
