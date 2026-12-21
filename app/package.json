@@ -50,7 +50,7 @@
     "typescript": "^5.9.3",
     "us-atlas": "3.0.1",
     "vitest": "^5.0.1",
-    "vue-tsc": "^2",
+    "vue-tsc": "^3",
     "world-atlas": "2.0.2"
   }
 }
