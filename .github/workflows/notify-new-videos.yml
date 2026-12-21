@@ -26,14 +26,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      # Actions are pinned to a full commit SHA (docs/security/security-standard.md §6);
+      # Dependabot (.github/dependabot.yml) proposes updates.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
+      # Pinned in .github/requirements/notify-new-videos.txt so a compromised
+      # release can't run here with this job's issues:write token unreviewed.
       - name: Install yt-dlp
-        run: pip install yt-dlp
+        run: pip install --no-deps --require-hashes -r .github/requirements/notify-new-videos.txt
 
       # Channel order is newest-first; reversed so issues get opened in the
       # order the backlog should be worked. upload_date is unreliable in
@@ -111,9 +117,11 @@ jobs:
           done < /tmp/pending.txt
 
       - name: Report
+        env:
+          PENDING: ${{ steps.find.outputs.count }}
         run: |
-          if [ "${{ steps.find.outputs.count }}" = "0" ]; then
+          if [ "$PENDING" = "0" ]; then
             echo "Caught up — nothing to ingest."
           else
-            echo "${{ steps.find.outputs.count }} video(s) pending; issues are open."
+            echo "$PENDING video(s) pending; issues are open."
           fi

@@ -1,0 +1,21 @@
+# Version and security updates as PRs for review (docs/security/security-standard.md §6).
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /app
+    schedule:
+      interval: weekly
+    groups:
+      nuxt:
+        patterns: ['nuxt', '@nuxt/*', '@nuxtjs/*', 'nitropack', 'h3', 'vue', '@vue/*', 'vue-router']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /.github/requirements
+    schedule:
+      interval: weekly
