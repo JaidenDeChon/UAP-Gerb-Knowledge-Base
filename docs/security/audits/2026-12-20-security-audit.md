@@ -15,7 +15,7 @@ Full review of the UAP Gerb Knowledge Base: the live site (https://uapgdb.netlif
 
 | # | Finding | Severity | Status |
 |---|---|---|---|
-| F1 | Anthropic API key written in `uap_gerb_pipeline.py` in a public repo | Blocker | Fixed in code. **Key must be revoked** (Jaiden). |
+| F1 | Anthropic API key written in `uap_gerb_pipeline.py` in a public repo | Blocker | Fixed in code. Key confirmed dead on 21 December. |
 | F2 | YouTube/Google session cookies (`cookies.txt`) in public git history, 12 Apr – 23 Jul 2026 | Blocker | **Session must be signed out** (Jaiden). `.gitignore` now covers it. |
 | F3 | One unauthenticated request to `/__nuxt_content/wiki/query` hangs the server | High | Fixed: query allow-list, plus @nuxt/content 3.17.0 (F5). |
 | F4 | Notes can carry clickable `javascript:` links, iframes, page-wide styles and redirects | High | Fixed: build-time sanitizer and CI check. |
@@ -37,7 +37,7 @@ Full review of the UAP Gerb Knowledge Base: the live site (https://uapgdb.netlif
 `uap_gerb_pipeline.py` line 61 held a full `sk-ant-api03-…` key from the first commit (12 April 2026) until this PR, along with a comment telling the reader to paste their key there. The repo is public, so the key has been readable by anyone and by anything that scans GitHub.
 
 - **Fixed:** the script reads `ANTHROPIC_API_KEY` from the environment only, and the comment says why (§2.2).
-- **Jaiden:** revoke the key in the Anthropic Console (API keys). It stays in history, so removing it from the file doesn't stop it working. Check the account's usage for anything unexpected since April.
+- **Resolved 21 December:** Jaiden tested the key and it no longer works (it wasn't in his Console account, so it was most likely revoked after being reported). It stays in history, but a dead key there does no harm, so history wasn't rewritten.
 
 ### F2 — Google session cookies in history (Blocker)
 
@@ -149,10 +149,9 @@ Names the framework. Accepted: the site is open source.
 
 ## Steps only Jaiden can take
 
-1. Revoke the Anthropic API key (F1).
-2. Sign out the Google session from the committed cookies (F2).
-3. In the `main` ruleset, require **CI / test** (F9).
-4. In Settings → Code security: turn on secret scanning and push protection, Dependabot alerts and security updates, and private vulnerability reporting (§2.6, §7).
-5. Check which lockfile Netlify builds with and delete the other (F12).
-6. Decide what to do with the committed Obsidian plugin (F11).
-7. After deploy, browse the live site with the console open and look for CSP report-only violations (F6).
+1. Sign out the Google session from the committed cookies (F2).
+2. In the `main` ruleset, require **CI / test** (F9).
+3. In Settings → Code security: turn on secret scanning and push protection, Dependabot alerts and security updates, and private vulnerability reporting (§2.6, §7).
+4. Check which lockfile Netlify builds with and delete the other (F12).
+5. Decide what to do with the committed Obsidian plugin (F11).
+6. After deploy, browse the live site with the console open and look for CSP report-only violations (F6).
