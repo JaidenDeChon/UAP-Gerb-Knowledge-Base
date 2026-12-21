@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { nextTick } from 'vue'
+import { computed, nextTick } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { X } from '@lucide/vue'
 

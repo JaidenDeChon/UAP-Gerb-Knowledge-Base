@@ -49,6 +49,10 @@ function page(direction: 1 | -1): void {
       </Button>
     </div>
 
+    <!-- The skeleton is hidden from screen readers; this says what it means.
+         Always mounted, so only its text changes. -->
+    <p class="sr-only" role="status">{{ pending && !videos?.length ? 'Loading recent videos' : '' }}</p>
+
     <ul
       v-if="videos?.length"
       ref="track"
@@ -59,10 +63,6 @@ function page(direction: 1 | -1): void {
         <VideoCard :video="video" />
       </li>
     </ul>
-
-    <!-- The skeleton is hidden from screen readers; this says what it means.
-         Always mounted, so only its text changes. -->
-    <p class="sr-only" role="status">{{ pending && !videos?.length ? 'Loading recent videos' : '' }}</p>
 
     <ul v-else-if="pending" class="recent-track ufo-skeleton" aria-hidden="true">
       <li v-for="n in 3" :key="n" class="recent-item">
