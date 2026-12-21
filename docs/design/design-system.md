@@ -41,17 +41,18 @@ Themes are selected by `data-theme` on `<html>` (`light` default, `sepia`, `dim`
 | `background` / `foreground` | Page surface and body text | |
 | `card` / `card-foreground` | Raised surfaces: cards, panels, the docked player | |
 | `popover` / `popover-foreground` | Floating layers: popovers, menus, dialogs, dock | |
-| `primary` / `primary-foreground` | The green accent: primary buttons, links in prose and `a[data-wiki-link]`, active nav marks, live dots | Light theme's primary is 28% lightness, not the 36.3% of the scale, so prose links and white-on-green clear 4.5:1 (comment in `main.css`). |
+| `primary` / `primary-foreground` | The green accent: primary buttons, links in prose and `a[data-wiki-link]`, active nav marks, live dots | Light theme's primary is 28% lightness, not the 36.3% of the scale, so prose links and white-on-green clear 4.5:1 (comment in `main.css`). Sepia's primary (29%, with `--ring` and `--graph-node` following it) is contrast set by the accessibility standard (`docs/development/accessibility.md`). |
 | `secondary` / `secondary-foreground` | Quiet filled controls | |
-| `muted` / `muted-foreground` | Subdued fills; secondary text, meta, captions | |
+| `muted` / `muted-foreground` | Subdued fills; secondary text, meta, captions | `--muted-foreground` lightness (light 44%, sepia 38%) is contrast set by the accessibility standard (`docs/development/accessibility.md`); it is the floor for text, so never dim it further with opacity. |
 | `accent` / `accent-foreground` | Hover and selected fills for rows and ghost/outline buttons | |
-| `destructive` / `destructive-foreground` | Destructive actions only | Rare in this app (read-only site). |
-| `border`, `input` | Hairlines, dividers, control borders | Use `border-border/50` for the softer shell dividers, as the top bar and sidebar do. |
+| `destructive` / `destructive-foreground` | Destructive actions only, as a fill behind `destructive-foreground` or on an icon; never as text colour | Light value (45%) is contrast set by the accessibility standard (`docs/development/accessibility.md`). Rare in this app (read-only site). |
+| `border` | Hairlines and dividers between surfaces only | Use `border-border/50` for the softer shell dividers, as the top bar and sidebar do. |
+| `input` | Text-field and other form-control borders | Must keep 3:1 against `background` and `card` in every theme; its values are contrast set by the accessibility standard (`docs/development/accessibility.md`). Don't use `border` for a field. |
 | `ring` | Focus ring colour | The global `:focus-visible` rule draws it; don't restyle per component. |
 | `overlay` + `--overlay-opacity` | Scrims behind drawers and dialogs | `hsl(var(--overlay) / var(--overlay-opacity))` |
 | `graph-node`, `graph-edge` | Site-map graph defaults | |
 
-Translucent tints of a role (`hsl(var(--primary) / 0.12)`) are fine and are how hover washes and selections are made. Prefer the steps already in use: 0.04, 0.08, 0.12, 0.16, 0.25, 0.5, 0.6.
+Translucent tints of a role (`hsl(var(--primary) / 0.12)`) are fine for fills, and are how hover washes and selections are made. Don't make text translucent (`text-muted-foreground/70`); the accessibility standard bans it. Prefer the steps already in use: 0.04, 0.08, 0.12, 0.16, 0.25, 0.5, 0.6.
 
 ### 3.3 Domain colours: categories
 
@@ -89,7 +90,7 @@ Surfaces that can't read CSS variables (the Pixi graph, the globe) read the acti
 
 All three load from Google Fonts by the `@import url(...)` that must stay first in `main.css`. Use only weights that are loaded: Chakra Petch has no 800, and JetBrains Mono 600 isn't loaded today, so both render as 700 (see Decision D2).
 
-The site's Content Security Policy must allow the two Google Fonts origins: `https://fonts.googleapis.com` in `style-src` (the stylesheet) and `https://fonts.gstatic.com` in `font-src` (the font files). Any new font host has to be added to the CSP and to the third-party origin list in the security standard's CSP section (`docs/security/security-standard.md`, section 5), which lands with the security audit's PR. As drafted there, the report-only policy doesn't list either Google Fonts origin yet, so enforcing it as is would drop all three families to their fallbacks.
+The site's Content Security Policy must allow the two Google Fonts origins: `https://fonts.googleapis.com` in `style-src` (the stylesheet) and `https://fonts.gstatic.com` in `font-src` (the font files). Any new font host has to be added to the CSP and to the third-party origin list in the security standard's CSP section (`docs/security/security-standard.md`, section 5), which lands with the security audit's PR.
 
 ### 4.2 Roles
 
@@ -171,7 +172,7 @@ The drawer must never sit above `--z-overlay`: overlays opened from inside it (t
 
 ### 6.4 Borders
 
-1 px `border-border` everywhere; `border-border/50` for shell dividers. Category and state accents are a 3 px inset bar (`box-shadow: inset 3px 0 0 <tint>`), not a thicker border.
+1 px `border-border` for dividers and surface edges; `border-border/50` for shell dividers; `border-input` for text fields and other form controls. Category and state accents are a 3 px inset bar (`box-shadow: inset 3px 0 0 <tint>`), not a thicker border.
 
 ## 7. Motion
 
