@@ -17,9 +17,9 @@ Full review of the UAP Gerb Knowledge Base: the live site (https://uapgdb.netlif
 |---|---|---|---|
 | F1 | Anthropic API key written in `uap_gerb_pipeline.py` in a public repo | Blocker | Fixed in code. **Key must be revoked** (Jaiden). |
 | F2 | YouTube/Google session cookies (`cookies.txt`) in public git history, 12 Apr – 23 Jul 2026 | Blocker | **Session must be signed out** (Jaiden). `.gitignore` now covers it. |
-| F3 | One unauthenticated request to `/__nuxt_content/wiki/query` hangs the server | High | Fixed: query allow-list. Dependency upgrade pending (F5). |
+| F3 | One unauthenticated request to `/__nuxt_content/wiki/query` hangs the server | High | Fixed: query allow-list, plus @nuxt/content 3.17.0 (F5). |
 | F4 | Notes can carry clickable `javascript:` links, iframes, page-wide styles and redirects | High | Fixed: build-time sanitizer and CI check. |
-| F5 | Runtime dependencies with known high-severity advisories (`nuxt`, `@nuxt/content`, `vue`); critical dev-only advisories (`@nuxt/devtools`, `vite`) | High | Pending Jaiden's decision on the upgrade. |
+| F5 | Runtime dependencies with known high-severity advisories (`nuxt`, `@nuxt/content`, `vue`); critical dev-only advisories (`@nuxt/devtools`, `vite`) | High | Fixed: upgraded on 21 December. Remaining advisories are build-time only. |
 | F6 | No security headers: site can be framed, no CSP | Medium | Fixed: headers on every response; full CSP report-only. |
 | F7 | `//host` links treated as internal by `ProseA` | Medium | Fixed. |
 | F8 | Notify workflow installs unpinned `yt-dlp` with an `issues: write` token; actions on tags; token persisted | Medium | Fixed. |
@@ -56,7 +56,7 @@ Commit `e17b1f55` (12 April 2026) added a Netscape `cookies.txt` export for `.yo
 This is GHSA-xxrh-5hgg-gj4h (fixed in @nuxt/content 3.15.2). On Netlify each such request burns a function invocation up to its timeout.
 
 - **Fixed:** `app/server/middleware/content-query-guard.ts` allows only the one query the site sends (`queryCollection('wiki').path(p).first()`), up to 2 KB, on any spelling of the route (case, doubled or encoded slashes). Verified on a rebuilt server: the attack returns 400 in 2 ms, pages and the real query still work. 19 tests (§3.3).
-- **Still to do:** upgrade @nuxt/content (F5) so the guard is a second layer, not the only one.
+- **Upgraded (F5):** with the guard removed, @nuxt/content 3.17.0 refuses the `randomblob` query (500 in 10 ms) but still returns the whole database for `SELECT * … ORDER BY stem ASC` (17 MB). So the guard stays: it is the only thing that stops the unbounded dump.
 
 ### F4 — Active markup in notes (High)
 
@@ -85,7 +85,7 @@ Markdown links themselves were safe in every variant tried (mixed case, tabs, en
 | `@nuxt/devtools` | 3.2.4 | Unauthenticated RPC runs commands on the developer's machine (critical) | Jaiden's Mac while `bun run dev` runs (`devtools: { enabled: true }`) |
 | `vite` | 7.3.6 | Network-exposed dev server RCE (critical) | Dev server, if started with `--host` |
 
-- **Pending:** upgrading to `nuxt` 4.7.1, `@nuxt/content` 3.17.0 and `vue` 3.5.48 was put to Jaiden before installing anything new.
+- **Fixed (21 December, on Jaiden's yes):** `nuxt` 4.7.1, `@nuxt/content` 3.17.0 and `vue` 3.5.48, pinned exactly, in both `bun.lock` and `package-lock.json` (F12). `bun audit` now reports no critical advisories and none in `nuxt`, `@nuxt/content`, `vue`, `h3`, `nitropack`, `devalue`, `seroval`, `vite` or devtools. The 46 high and 18 moderate that remain are in build and tooling packages (`tar`, `postcss`, `browserslist`, `js-yaml`, `node-forge`…) and in `@nuxt/content`'s dev-only live-reload client (`socket.io-client`, `ws`), none of which run on the live site. Tests (461), typecheck, a production build, every page type and the probe note were re-checked on the upgraded build.
 
 ### F6 — Security headers (Medium)
 
@@ -151,9 +151,8 @@ Names the framework. Accepted: the site is open source.
 
 1. Revoke the Anthropic API key (F1).
 2. Sign out the Google session from the committed cookies (F2).
-3. Decide on the dependency upgrade (F5).
-4. In the `main` ruleset, require **CI / test** (F9).
-5. In Settings → Code security: turn on secret scanning and push protection, Dependabot alerts and security updates, and private vulnerability reporting (§2.6, §7).
-6. Check which lockfile Netlify builds with and delete the other (F12).
-7. Decide what to do with the committed Obsidian plugin (F11).
-8. After deploy, browse the live site with the console open and look for CSP report-only violations (F6).
+3. In the `main` ruleset, require **CI / test** (F9).
+4. In Settings → Code security: turn on secret scanning and push protection, Dependabot alerts and security updates, and private vulnerability reporting (§2.6, §7).
+5. Check which lockfile Netlify builds with and delete the other (F12).
+6. Decide what to do with the committed Obsidian plugin (F11).
+7. After deploy, browse the live site with the console open and look for CSP report-only violations (F6).
