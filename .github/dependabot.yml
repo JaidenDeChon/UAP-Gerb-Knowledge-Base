@@ -8,6 +8,11 @@ updates:
     groups:
       nuxt:
         patterns: ['nuxt', '@nuxt/*', '@nuxtjs/*', 'nitropack', 'h3', 'vue', '@vue/*', 'vue-router']
+      # tailwindcss and its Vite plugin must move together: @tailwindcss/vite
+      # pins its own exact tailwindcss, so bumping one alone leaves the site
+      # compiled by the old version.
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
