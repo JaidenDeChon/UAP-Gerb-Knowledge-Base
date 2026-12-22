@@ -40,7 +40,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
-    "@types/node": "^22",
+    "@types/node": "^26",
     "@types/three": "^0.186.0",
     "@types/topojson-client": "^3.1.5",
     "shadcn-nuxt": "^2.7.4",
