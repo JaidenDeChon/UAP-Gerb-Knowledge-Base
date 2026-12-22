@@ -1,5 +1,5 @@
 {
-  "before_url": "https://uapgdb.netlify.app",
+  "before_url": "https://main--uapgdb.netlify.app",
   "after_url": "https://deploy-preview-{pr}--uapgdb.netlify.app",
   "wait_for": [
     "deploy/netlify"
