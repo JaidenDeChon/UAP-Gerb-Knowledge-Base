@@ -64,7 +64,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr) }}
           fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
-      - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@claude/ui-screenshots
+      - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
         with:
           pr: ${{ inputs.pr }}
           # Build mode: the published site can lag behind main, so the runner builds
