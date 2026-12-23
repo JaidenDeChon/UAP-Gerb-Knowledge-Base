@@ -1,7 +1,7 @@
 # One-off: takes PR 44's before and after screenshots with the shared step, because
 # the UI screenshots workflow (PR 65) isn't on main yet. Delete this branch afterwards.
-# Run 2 (Dec 23): decisions D2 and D3.
-name: PR 44 screenshots (one-off)
+# Run 3 (Dec 23): PR 77, the six design decisions.
+name: PR 77 screenshots (one-off)
 on:
   push:
     branches: [claude/pr44-screenshots]
@@ -25,7 +25,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
         with:
-          pr: "44"
+          pr: "77"
           mode: build
           working_directory: app
           install_command: bun install --frozen-lockfile
