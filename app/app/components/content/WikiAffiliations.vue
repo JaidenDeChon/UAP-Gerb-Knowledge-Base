@@ -123,7 +123,7 @@ function category(label: string, linked: boolean): Category | undefined {
 .ufo-aff-grid {
   padding: 12px 14px;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
 }
 

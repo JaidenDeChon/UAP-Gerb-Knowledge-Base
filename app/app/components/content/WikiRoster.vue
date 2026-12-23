@@ -102,7 +102,7 @@ const { root, layout, cardStyle, setCard, pending } = useMosaic(
             <component :is="iconFor(entry.name)" aria-hidden="true" />
             {{ categoryOf(entry.name) }}
           </Badge>
-          <h4 class="mt-2 font-display text-[17px] font-semibold leading-6">
+          <h4 class="mt-2 font-display text-lg font-semibold leading-6">
             <WikiEntityLink :name="entry.name" :ref-data="refs.get(entry.name.trim())" />
           </h4>
           <p v-if="entry.role" class="mt-0.5 font-sans text-[13px] leading-5 text-muted-foreground">

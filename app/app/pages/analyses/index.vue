@@ -104,7 +104,7 @@ useHead({ title: 'Analyses' })
       class="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-14 text-center"
     >
       <Lightbulb class="size-6 text-muted-foreground" />
-      <p class="font-display text-[17px] font-bold uppercase tracking-[0.015em] text-foreground">
+      <p class="font-display text-lg font-bold uppercase tracking-[0.015em] text-foreground">
         No analyses yet
       </p>
       <p class="max-w-[420px] font-sans text-[14px] leading-[22px] text-muted-foreground">

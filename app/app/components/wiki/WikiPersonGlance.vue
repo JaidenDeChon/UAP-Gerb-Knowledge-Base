@@ -176,7 +176,7 @@ const show = computed(() => hasPersonDates(dates.value) || videoCount.value > 0)
   gap: 1px;
   overflow: hidden;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--border));
 }
 .ufo-glance-figure {
@@ -211,7 +211,7 @@ const show = computed(() => hasPersonDates(dates.value) || videoCount.value > 0)
   margin-top: 14px;
   padding: 14px 14px 10px;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
 }
 .ufo-glance-rows {

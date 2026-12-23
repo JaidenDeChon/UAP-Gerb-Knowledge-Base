@@ -227,6 +227,7 @@ const MODES = [
 </template>
 
 <style scoped>
+@reference "../../assets/css/main.css";
 /* -- hero: globe beside the list ------------------------------------------- */
 
 .ufo-world-hero {
@@ -353,9 +354,9 @@ const MODES = [
   background: hsl(var(--card));
 }
 
-/* -- narrow: the shell's 900px breakpoint ------------------------------------- */
+/* -- narrow: the shell breakpoint ------------------------------------- */
 
-@media (max-width: 900px) {
+@media (width < theme(--breakpoint-shell)) {
   .ufo-world {
     padding-left: 16px;
     padding-right: 16px;

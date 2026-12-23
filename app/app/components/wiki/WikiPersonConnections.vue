@@ -168,7 +168,7 @@ function together(c: PersonConnection): string {
   gap: 4px;
   padding: 8px 10px;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
 }
 .ufo-pc-strength {

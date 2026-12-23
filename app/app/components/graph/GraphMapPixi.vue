@@ -1683,7 +1683,7 @@ watch(theme, async () => {
 onMounted(() => {
   // Phone-sized screens start with both overlay cards collapsed to their
   // icon buttons — open panels would cover most of the map.
-  const small = window.innerWidth <= 900
+  const small = window.matchMedia(BELOW_SHELL_QUERY).matches
   controlsOpen.value = !small
   legendOpen.value = !small
   reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false

@@ -230,7 +230,7 @@ function count(kind: RecordKind): number {
   padding: 10px 14px 12px;
   border: 1px solid hsl(var(--border));
   border-left: 3px solid hsl(var(--graph-cat-concepts) / 0.85);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
 }
 .ufo-rec-kind {
@@ -253,7 +253,7 @@ function count(kind: RecordKind): number {
 .ufo-rec-title {
   margin: 4px 0 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 21px;
   color: hsl(var(--foreground));

@@ -2,10 +2,10 @@
 import { computed } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 
-// The rail only exists on desktop: under 900px the sidebar is the full-width
+// The rail only exists on desktop: under the shell breakpoint the sidebar is the full-width
 // drawer whatever the setting (see the layout's mobile shell CSS).
 const { collapsed } = useSidebarCollapsed()
-const mobile = useMediaQuery('(max-width: 900px)')
+const mobile = useMediaQuery(BELOW_SHELL_QUERY)
 const rail = computed(() => collapsed.value && !mobile.value)
 </script>
 

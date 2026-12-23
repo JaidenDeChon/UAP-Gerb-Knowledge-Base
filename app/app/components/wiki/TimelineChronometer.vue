@@ -530,7 +530,7 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
 .ufo-chrono-era-label {
   min-width: 0;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.02em;

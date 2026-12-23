@@ -43,7 +43,7 @@ const interacting = ref(false)
 
 const isMobile = ref(false)
 function syncViewport(): void {
-  isMobile.value = window.innerWidth <= 900
+  isMobile.value = window.matchMedia(BELOW_SHELL_QUERY).matches
   // A rect saved on a large display must not reopen offscreen on a smaller
   // one, so re-clamp against the live viewport on every resize too.
   dock.rect.value = fit(dock.rect.value)
@@ -386,7 +386,7 @@ const style = computed(() => isMobile.value
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));
@@ -452,7 +452,7 @@ const style = computed(() => isMobile.value
   );
 }
 
-/* Below the shell's own 900px breakpoint the dock is bottom-docked and fixed.
+/* Below the shell breakpoint the dock is bottom-docked and fixed.
    A draggable window on a phone fights the sidebar overlay at the same width. */
 .ufo-dock.is-mobile {
   inset: auto 0 0 0;

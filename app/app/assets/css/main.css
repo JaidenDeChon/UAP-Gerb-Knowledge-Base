@@ -3,7 +3,7 @@
    of rules at build time, so a font @import placed after it lands mid-stylesheet
    and the browser silently drops it — which fell every face back to a system
    font (the display face read as .SF NS, not Chakra Petch). */
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -12,29 +12,9 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="dim"], [data-theme="dim"] *));
 
 /* ============================================================
-   Raw scales + the four themes (verbatim from ds/tokens.css)
+   The four themes. This file is the source of the colour tokens; the
+   outside ds/tokens.css kit they were first copied from is retired.
    ============================================================ */
-:root {
-  /* --- raw slate scale --- */
-  --slate-50: 210 40% 98%;
-  --slate-100: 210 40% 96.1%;
-  --slate-200: 214.3 31.8% 91.4%;
-  --slate-300: 213 27% 84%;
-  --slate-400: 215 20.2% 65.1%;
-  --slate-500: 215.4 16.3% 46.9%;
-  --slate-600: 215.3 19.3% 34.5%;
-  --slate-700: 215.3 25% 26.7%;
-  --slate-800: 217.2 32.6% 17.5%;
-  --slate-900: 222.2 47.4% 11.2%;
-  --slate-950: 222.2 84% 4.9%;
-
-  /* --- raw green scale (primary accent family) --- */
-  --green-400: 141.9 69.2% 58%;
-  --green-500: 142.1 70.6% 45.3%;
-  --green-600: 142.1 76.2% 36.3%;
-  --green-700: 142.4 71.8% 29.2%;
-}
-
 /* ============ THEME: LIGHT (default, high contrast) ============ */
 :root,
 [data-theme="light"] {
@@ -239,10 +219,14 @@
   --font-display: "Chakra Petch", "Inter", var(--font-sans);
   --font-mono: "JetBrains Mono", "Menlo", ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  /* The shell breakpoint: under it the sidebar is a drawer, from it up a rail.
+     901px at the default root size. utils/breakpoints.ts mirrors it for JS. */
+  --breakpoint-shell: 56.3125rem;
+
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.1875rem; /* 3px */
+  --radius-lg: 0.25rem; /* 4px: cards, panels, dialogs */
+  --radius-xl: 0.375rem; /* 6px */
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.09), 0 1px 2px -1px rgba(0, 0, 0, 0.09);
@@ -271,6 +255,8 @@
   --text-sm--line-height: 20px;
   --text-base: 16px;
   --text-base--line-height: 28px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
 
   /* Type roles below text-xs and between xs and sm (docs/design/design-system.md,
      "Typography"). The UI uses these sizes in ~150 places as one-off
@@ -303,7 +289,7 @@
    so those are intentionally absent here.
    ============================================================ */
 :root {
-  --radius: 3px;
+  --radius: 0.1875rem;
 
   --dur-fast: var(--duration-fast);
   --dur-base: var(--duration-base);
@@ -534,7 +520,7 @@ html[data-sidebar='rail'] {
 }
 
 /* Centred in the visible content area: below the 56px top bar, beside the
-   sidebar from 901px up. At rest it's gone the way it leaves:
+   sidebar from the shell breakpoint up. At rest it's gone the way it leaves:
    blurred, a touch larger, transparent. */
 .ufo-loading-mark {
   --ufo-rail: 0px;
@@ -554,7 +540,7 @@ html[data-sidebar='rail'] {
     transform 460ms cubic-bezier(0.4, 0, 1, 1),
     visibility 0s linear 460ms;
 }
-@media (min-width: 901px) {
+@media (width >= theme(--breakpoint-shell)) {
   .ufo-loading-mark {
     --ufo-rail: var(--ufo-sidebar-w);
   }
@@ -597,7 +583,7 @@ html:not([data-page-loading]):not([data-page-revealing]) .ufo-loading-mark * {
   left: var(--ufo-rail);
   pointer-events: none;
 }
-@media (min-width: 901px) {
+@media (width >= theme(--breakpoint-shell)) {
   .ufo-reveal-veil {
     --ufo-rail: var(--ufo-sidebar-w);
   }
