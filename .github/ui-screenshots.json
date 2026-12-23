@@ -38,7 +38,7 @@
   ],
   "wait_ms": 1500,
   "idle_seconds": 6,
-  "min_changed_pixels": 100,
+  "min_changed_pixels": 300,
   "routes": [
     {
       "name": "Home",
