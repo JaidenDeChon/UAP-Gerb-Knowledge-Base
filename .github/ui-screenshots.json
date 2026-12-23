@@ -199,5 +199,9 @@
       ]
     }
   ],
-  "max_pairs": 80
+  "max_pairs": 80,
+  "loading_selectors": [
+    "[data-page-loading] .ufo-loading-mark"
+  ],
+  "loading_seconds": 45
 }

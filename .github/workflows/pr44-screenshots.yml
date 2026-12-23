@@ -1,6 +1,6 @@
 # One-off: takes PR 44's before and after screenshots with the shared step, because
 # the UI screenshots workflow (PR 65) isn't on main yet. Delete this branch afterwards.
-# Run 3 (Dec 23): PR 77, the six design decisions.
+# Run 4 (Dec 23): PR 77, wait for the page loader to clear.
 name: PR 77 screenshots (one-off)
 on:
   push:
