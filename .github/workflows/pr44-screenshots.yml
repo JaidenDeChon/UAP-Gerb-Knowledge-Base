@@ -1,0 +1,32 @@
+# One-off: takes PR 44's before and after screenshots with the shared step, because
+# the UI screenshots workflow (PR 65) isn't on main yet. Delete this branch afterwards.
+name: PR 44 screenshots (one-off)
+on:
+  push:
+    branches: [claude/pr44-screenshots]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
+        with:
+          pr: "44"
+          mode: build
+          working_directory: app
+          install_command: bun install --frozen-lockfile
+          build_command: bun run build
+          start_command: node .output/server/index.mjs
+          ready_gate: "false"
