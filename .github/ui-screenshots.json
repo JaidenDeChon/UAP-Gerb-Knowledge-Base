@@ -1,0 +1,168 @@
+{
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    },
+    {
+      "name": "tablet",
+      "width": 600,
+      "height": 900
+    }
+  ],
+  "themes": [
+    {
+      "name": "light",
+      "color_scheme": "light",
+      "cookies": {
+        "uapgdb-theme": "light"
+      }
+    },
+    {
+      "name": "dark",
+      "color_scheme": "dark",
+      "cookies": {
+        "uapgdb-theme": "dark"
+      }
+    }
+  ],
+  "mask": [
+    "canvas"
+  ],
+  "wait_ms": 1500,
+  "idle_seconds": 6,
+  "min_changed_pixels": 100,
+  "routes": [
+    {
+      "name": "Home",
+      "path": "/",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Videos",
+      "path": "/videos",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Video page",
+      "path": "/videos",
+      "actions": [
+        {
+          "click": "main a[href^='/wiki/videos/']"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Entry page",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "World",
+      "path": "/world",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Map",
+      "path": "/map",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Analyses",
+      "path": "/analyses",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Menu drawer",
+      "path": "/",
+      "viewports": [
+        "phone"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Theme picker from the menu",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[aria-label='Change the color theme'] >> visible=true"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Search with the menu open",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "press": "Control+k"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    }
+  ]
+}
