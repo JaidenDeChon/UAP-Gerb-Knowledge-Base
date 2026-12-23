@@ -1,0 +1,18 @@
+# One-off: posts PR 44's hand-taken pairs as images in a comment, since text written
+# from a Claude session loses its images. Delete this branch afterwards.
+name: PR 44 hand-taken pairs (one-off)
+on:
+  push:
+    branches: [claude/pr44-screenshots]
+    paths: [.github/pr44-hand-pairs.md]
+permissions:
+  pull-requests: write
+  issues: write
+jobs:
+  comment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment 44 --repo "$GITHUB_REPOSITORY" --body-file .github/pr44-hand-pairs.md

@@ -4,6 +4,7 @@ name: PR 44 screenshots (one-off)
 on:
   push:
     branches: [claude/pr44-screenshots]
+    paths: [.github/workflows/pr44-screenshots.yml]
 permissions:
   contents: write
   pull-requests: write
