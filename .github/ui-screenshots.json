@@ -10,6 +10,11 @@
       "width": 390,
       "height": 844,
       "mobile": true
+    },
+    {
+      "name": "tablet",
+      "width": 600,
+      "height": 900
     }
   ],
   "themes": [
@@ -37,11 +42,19 @@
   "routes": [
     {
       "name": "Home",
-      "path": "/"
+      "path": "/",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "Videos",
-      "path": "/videos"
+      "path": "/videos",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "Video page",
@@ -53,23 +66,43 @@
         {
           "wait": 1500
         }
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
       ]
     },
     {
       "name": "Entry page",
-      "path": "/wiki/people/aj-hartley"
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "World",
-      "path": "/world"
+      "path": "/world",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "Map",
-      "path": "/map"
+      "path": "/map",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "Analyses",
-      "path": "/analyses"
+      "path": "/analyses",
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
     },
     {
       "name": "Menu drawer",
@@ -81,6 +114,50 @@
       "actions": [
         {
           "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Theme picker from the menu",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[aria-label='Change the color theme'] >> visible=true"
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Search with the menu open",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "press": "Control+k"
         },
         {
           "wait": 600
