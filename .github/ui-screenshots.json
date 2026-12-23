@@ -31,6 +31,13 @@
       "cookies": {
         "uapgdb-theme": "dark"
       }
+    },
+    {
+      "name": "sepia",
+      "color_scheme": "light",
+      "cookies": {
+        "uapgdb-theme": "sepia"
+      }
     }
   ],
   "mask": [
@@ -46,6 +53,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -54,6 +65,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -70,6 +85,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -78,6 +97,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -86,6 +109,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -94,6 +121,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -102,6 +133,10 @@
       "viewports": [
         "desktop",
         "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -118,6 +153,10 @@
         {
           "wait": 600
         }
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -135,11 +174,15 @@
           "wait": 600
         },
         {
-          "click": "[aria-label='Change the color theme'] >> visible=true"
+          "click": "[aria-label='Change the color theme'], [aria-label^='Color theme'] >> visible=true"
         },
         {
           "wait": 600
         }
+      ],
+      "themes": [
+        "light",
+        "dark"
       ]
     },
     {
@@ -162,6 +205,174 @@
         {
           "wait": 600
         }
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Home, sepia",
+      "path": "/",
+      "themes": [
+        "sepia"
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Entry page, sepia",
+      "path": "/wiki/people/aj-hartley",
+      "themes": [
+        "sepia"
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Skip link",
+      "path": "/",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "press": "Tab"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "name": "Record filters",
+      "path": "/wiki/people/michael-herrera",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light",
+        "dark",
+        "sepia"
+      ],
+      "selector": ".ufo-rec",
+      "actions": [
+        {
+          "scroll_to": ".ufo-rec"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Org chart",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light",
+        "dark",
+        "sepia"
+      ],
+      "selector": ".ufo-org",
+      "actions": [
+        {
+          "scroll_to": ".ufo-org"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Mini-player open",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "text=Play in mini-player"
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "mask": [
+        ".ufo-dock-stage"
+      ]
+    },
+    {
+      "name": "Enlarged local map",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Enlarge the map to show every linked entry']"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Map search results",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "fill": [
+            "[aria-label='Find a page on the map']",
+            "ros"
+          ]
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Search palette",
+      "path": "/",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "press": "Control+k"
+        },
+        {
+          "fill": [
+            "[cmdk-input], [data-slot='command-input']",
+            "zzzz"
+          ]
+        },
+        {
+          "wait": 600
+        }
+      ]
+    },
+    {
+      "name": "Page not found",
+      "path": "/wiki/no-such-entry",
+      "viewports": [
+        "desktop"
       ]
     }
   ]
