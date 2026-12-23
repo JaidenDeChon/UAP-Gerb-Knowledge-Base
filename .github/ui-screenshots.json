@@ -33,9 +33,6 @@
       }
     }
   ],
-  "mask": [
-    "canvas"
-  ],
   "wait_ms": 1500,
   "idle_seconds": 6,
   "min_changed_pixels": 300,
