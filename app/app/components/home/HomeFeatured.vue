@@ -72,7 +72,7 @@ function onThumbError(): void {
           {{ entry.title }}
         </h3>
 
-        <p v-if="lead" class="mt-2.5 line-clamp-3 font-sans text-[15px] leading-6 text-muted-foreground">
+        <p v-if="lead" class="mt-2.5 line-clamp-3 font-sans text-base leading-6 text-muted-foreground">
           {{ lead }}
         </p>
 

@@ -300,7 +300,7 @@ function play(): void {
 }
 
 /* -- mobile: the field is a band above the text, never behind it -- */
-@media (max-width: 900px) {
+@media (width < theme(--breakpoint-shell)) {
   .ufo-hero-content::before {
     display: none;
   }

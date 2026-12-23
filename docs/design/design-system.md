@@ -16,7 +16,7 @@ The standard for the web app in `app/` (uapgdb.netlify.app). It describes the sy
 | Token source | `app/app/assets/css/main.css` (the only theme file) |
 | Size | 144 Vue files; about 6,200 lines of scoped `<style>` across 58 of them |
 
-Sources used: the code. Not used: Figma (no connector in this session and no Figma link in the repo); Claude Design artifacts (none found for this site). `main.css` says its themes were copied "verbatim from ds/tokens.css" and the layout mentions "the design system's kit"; that kit isn't in the repo, so where it and the code might differ is unknown (see Decision D6).
+Sources used: the code. Not used: Figma (no connector in this session and no Figma link in the repo); Claude Design artifacts (none found for this site). The themes were first copied from an outside `ds/tokens.css` kit that isn't in the repo. Since Decision D6, `main.css` is the source of every token and the kit is retired.
 
 ## 2. Principles
 
@@ -76,7 +76,7 @@ Surfaces that can't read CSS variables (the Pixi graph, the globe) read the acti
 
 - No hex, `rgb()`, `hsl(<literal>)` or Tailwind palette classes (`text-gray-500`) in components. Exceptions must say why in a comment: an image mask (`rgb(0 0 0 / a)` stops in `.ufo-fade`), the white "paper" behind a scanned document thumbnail, pdf.js's text-selection tint.
 - No light-theme-only (or any single-theme) overrides of a semantic role in a component. If a role is wrong in one theme, fix the token in `main.css` for that theme.
-- Raw scales (`--slate-*`, `--green-*`) are not used by anything; don't start using them (see Decision D5).
+- There are no raw colour scales: the unused `--slate-*` and `--green-*` scales were deleted (Decision D5). Colours come only from the four theme blocks.
 
 ## 4. Typography
 
@@ -124,8 +124,8 @@ Sizes are px because the code is px; line-heights are fixed. Tailwind's `text-xs
 
 - **Scale:** Tailwind's 4 px step (`--spacing` default). Used steps: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10, 12, 14, 32. Scoped CSS uses the same px values (2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32). Odd px (5, 7, 9, 13) are off-scale; 1 and 3 px are fine for hairline offsets.
 - **Page container:** `mx-auto px-8 pt-10 pb-32`, at one of three widths: reading 760 px (home, wiki entries), wide 1100 px (videos, analyses lists), reading plus table-of-contents rail 1180 px (wiki entries at `xl`). Use these three only (audit T5 proposes tokens).
-- **Shell:** sticky top bar `h-14` (56 px, `scroll-padding-top: 3.5rem` matches); sidebar 280 px, or 64 px as an icon rail (`--ufo-sidebar-w`, set from `data-sidebar` on `<html>`); below 901 px the sidebar becomes a drawer over a scrim.
-- **Breakpoints:** Tailwind defaults (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536) for content, plus the shell breakpoint at 900/901 px, which today lives in raw media queries (audit W6). Container queries (`@container`) are preferred for card grids and are already used in 36 places.
+- **Shell:** sticky top bar `h-14` (56 px, `scroll-padding-top: 3.5rem` matches); sidebar 280 px, or 64 px as an icon rail (`--ufo-sidebar-w`, set from `data-sidebar` on `<html>`); below the shell breakpoint the sidebar becomes a drawer over a scrim.
+- **Breakpoints:** Tailwind defaults (`sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536) for content, plus the shell breakpoint `--breakpoint-shell` (56.3125 rem, 901 px), where the sidebar switches between drawer and rail (Decision D4). Use `shell:` / `max-shell:` in classes and `@media (width >= theme(--breakpoint-shell))` or `(width < theme(--breakpoint-shell))` in a style block (with `@reference` to `main.css`); script uses `BELOW_SHELL_QUERY` from `utils/breakpoints.ts`. Never write 900 or 901. Container queries (`@container`) are preferred for card grids and are already used in 36 places.
 
 ## 6. Radius, elevation, z-index, borders
 
@@ -224,18 +224,21 @@ Missing composites (patterns built by hand three or more times): a page title, a
 - **Adding a colour role:** add it to all four theme blocks, map it in `@theme inline`, use it as a utility.
 - **Adding a variant:** extend the `cva` map in the component's `index.ts`; don't fork the component.
 - **Banned in feature code:** colour literals and palette classes (section 3.5); font sizes, tracking, radius or z-index values that aren't tokens; `duration-[...]` and raw ms values outside documented choreography; static `style=` attributes; single-theme overrides of a semantic role.
+- **No magic numbers** (Jaiden's rule for all code, Dec 23): a size, breakpoint, duration, weight, radius, z-index or colour that means something gets a named token or constant, and code uses the name. A literal is fine only for pure geometry that means nothing outside its line (a `calc()` offset, an SVG path) and then it gets a short comment. Existing literals are tracked in the audit and moved to tokens batch by batch.
 - **Arbitrary values** (`w-[calc(...)]`, `max-h-[42%]`) are fine for layout geometry. For type, colour, radius, z-index and motion they need a comment saying why no token fits.
 
-## 11. Decisions and open questions
+## 11. Decisions
 
-| # | Question | Options | Recommendation |
+All six were settled on Dec 23.
+
+| # | Question | Options | Decision |
 |---|---|---|---|
-| D1 | 15 px text (14 uses) and 17 px (5) sit between roles | Snap 15 to 14 or 16, 17 to 18; or add a 15 px role | Snap 15 to 16 in body contexts and 14 in UI, 17 to 18. |
+| D1 | 15 px text (14 uses) and 17 px (5) sat between roles | Round to the scale, or add a 15 px role | **Decided Dec 23 (Jaiden):** round. 15 px is now `text-base` / `var(--text-base)` (16 px), the one UI glyph at 15 px is `text-sm` (14), and 17 px is `text-lg` / `var(--text-lg)` (18). |
 | D2 | Small uppercase mono labels: JetBrains Mono 600 was written about 70 times but not loaded, so it rendered 700 | Load mono 600, or write 700 | **Decided Dec 23 (Jaiden):** semibold. Mono 600 is loaded; uppercase labels written as bold now use semibold. Chakra Petch titles written as 800 still render 700. |
 | D3 | Hand-built cards used 4 px (21 places) and 8 px (12) corners | One card radius, or add an 8 px panel radius | **Decided Dec 23 (Jaiden):** every card uses `--radius-lg`, 0.25 rem, and radius tokens are written in rem. |
-| D4 | The shell breakpoint (900/901 px) isn't a Tailwind breakpoint | Add `--breakpoint-shell: 901px` and use `shell:` / `max-shell:` | Add it; it puts the shell switch where Tailwind can see it. |
-| D5 | Raw `--slate-*` and `--green-*` scales are defined and unused | Delete, or wire the themes to them | Delete; the theme blocks are the source. |
-| D6 | The themes were copied from an external `ds/tokens.css` kit that isn't in the repo | Add the kit (or a link) to `docs/design/`, or treat `main.css` as the source from now on | Treat `main.css` as the source; link the kit if it still exists. |
+| D4 | The shell breakpoint (900/901 px) wasn't a Tailwind breakpoint | Name it, or leave raw media queries | **Decided Dec 23 (Jaiden):** named. `--breakpoint-shell: 56.3125rem` in `@theme`, `theme(--breakpoint-shell)` in style blocks, `BELOW_SHELL_QUERY` in script. |
+| D5 | Raw `--slate-*` and `--green-*` scales were defined and unused | Delete, or wire the themes to them | **Decided Dec 23 (Jaiden):** deleted. |
+| D6 | The themes were copied from an outside `ds/tokens.css` kit that isn't in the repo | Add the kit, or make `main.css` the source | **Decided Dec 23:** `main.css` is the source of every token from now on; the kit is retired. |
 
 ## 12. What this standard changes
 
@@ -245,4 +248,5 @@ Missing composites (patterns built by hand three or more times): a page title, a
 - Adds three type roles, `text-ui`, `text-label` and `text-micro`, and asks new code to use them (tokens added in this PR; migration is audit batch 2).
 - Loads JetBrains Mono 600 and moves the small uppercase labels to semibold (D2, done in this PR).
 - Puts all 12 hand-built 8 px cards on `--radius-lg` (0.25 rem) and writes the radius tokens in rem (D3, done in this PR).
-- Sets one tracking scale for uppercase text, a card radius, three page widths, and the open decisions above.
+- Rounds the in-between 15 px and 17 px text to 16 px and 18 px (D1), names the shell breakpoint (D4), deletes the unused raw colour scales (D5) and makes `main.css` the only token source (D6), all done in this PR.
+- Sets one tracking scale for uppercase text, a card radius, three page widths, and the no-magic-numbers rule.

@@ -52,7 +52,7 @@ const heading = computed(() => pageTitle.value || 'UAP Gerb Knowledge Base')
         <span
           :key="heading"
           data-allow-mismatch="text"
-          class="block truncate font-display text-[15px] font-semibold tracking-[0.04em] text-foreground"
+          class="block truncate font-display text-base font-semibold tracking-[0.04em] text-foreground"
         >
           {{ heading }}
         </span>

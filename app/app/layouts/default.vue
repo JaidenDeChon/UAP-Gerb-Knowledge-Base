@@ -84,8 +84,9 @@ router.beforeEach((to, from) => {
 </template>
 
 <style>
+@reference "../assets/css/main.css";
 /* Mobile shell — unlayered so these win over Tailwind's utility layer.
-   The 900px breakpoint matches the design system's kit. */
+   The shell breakpoint is the --breakpoint-shell theme token. */
 .ufo-scrim {
   position: fixed;
   inset: 0;
@@ -103,7 +104,7 @@ router.beforeEach((to, from) => {
   width: 280px;
 }
 
-@media (max-width: 900px) {
+@media (width < theme(--breakpoint-shell)) {
   .ufo-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -131,7 +132,7 @@ router.beforeEach((to, from) => {
   }
 }
 
-@media (min-width: 901px) {
+@media (width >= theme(--breakpoint-shell)) {
   .ufo-sidebar {
     position: sticky;
     top: 0;

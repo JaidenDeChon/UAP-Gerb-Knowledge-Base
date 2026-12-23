@@ -44,7 +44,7 @@ const thumb = computed(() =>
     </div>
 
     <div class="flex flex-1 flex-col px-3.5 pb-3.5 pt-3">
-      <h3 class="line-clamp-3 font-display text-[15px] font-bold uppercase leading-5 tracking-[0.015em] text-foreground transition-colors group-hover:text-primary">
+      <h3 class="line-clamp-3 font-display text-base font-bold uppercase leading-5 tracking-[0.015em] text-foreground transition-colors group-hover:text-primary">
         {{ video.title }}
       </h3>
       <p v-if="video.lead" class="mt-2 line-clamp-2 font-sans text-[13px] leading-5 text-muted-foreground">
