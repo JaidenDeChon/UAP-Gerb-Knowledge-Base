@@ -35,7 +35,7 @@
   ],
   "wait_ms": 1500,
   "idle_seconds": 6,
-  "min_changed_pixels": 300,
+  "min_changed_pixels": 40,
   "routes": [
     {
       "name": "Home",
@@ -160,6 +160,44 @@
           "wait": 600
         }
       ]
+    },
+    {
+      "name": "Most-referenced cards",
+      "path": "/",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": ".ufo-top-card"
+    },
+    {
+      "name": "Person at a glance",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": ".ufo-glance-figures"
+    },
+    {
+      "name": "Person with affiliations and record",
+      "path": "/wiki/people/barry-goldwater",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Event with a document card",
+      "path": "/wiki/events/condon-report-publication",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Document page",
+      "path": "/wiki/documents/hottel-memo",
+      "viewports": [
+        "desktop"
+      ]
     }
-  ]
+  ],
+  "max_pairs": 80
 }
