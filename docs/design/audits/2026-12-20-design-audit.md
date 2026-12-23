@@ -59,6 +59,8 @@ Counts before this PR, so a re-run can show progress. Template counts are from `
 ## In the way (fix next)
 
 ### W1. Type sizes and tracking drift
+
+*Dec 23: the 15 px and 17 px sizes are done in PR #44 (Decision D1). The other one-off sizes stay for batch 2, under the no-magic-numbers rule.*
 - **Where:** 130 `text-[Npx]` in 44 files (`text-[11px]` ×38, `[10px]` ×26, `[13px]` ×21, `[14px]` ×10, then 12 more values); 164 `font-size: Npx` in scoped CSS (13 px ×26, 10.5 ×21, 11 ×20, 10 ×19, 14 ×14, 12 ×11, 15 ×9, 12.5 ×8, 9 ×6, 13.5 ×6, and 12 more). The uppercase mono label appears about 85 times at 9, 10, 10.5, 11, 11.5 and 13 px with tracking from 0.04 to 0.14em.
 - **Costs:** labels that should match don't (10 vs 10.5 vs 11 px side by side), and every new component picks again.
 - **Fix:** `font-mono text-label uppercase` and `font-mono text-micro uppercase`, `text-ui` for 13 px, `text-xs`/`text-sm` for 12/14 px; snap per standard section 4.3. Tokens are in `main.css` as of this PR.
@@ -89,6 +91,7 @@ Counts before this PR, so a re-run can show progress. Template counts are from `
 ### W6. Shell breakpoint outside Tailwind
 - **Where:** `@media (max-width: 900px)` / `(min-width: 901px)` in `layouts/default.vue` and `main.css` (×6), plus 640 px, 479 px and 30rem queries in components, while templates use `sm`/`md`/`lg`/`xl`.
 - **Fix:** `--breakpoint-shell: 901px` in `@theme` (Decision D4), then `shell:`/`max-shell:` variants or `@media (width >= theme(--breakpoint-shell))`.
+- **Status (Dec 23):** done in PR #44. D4 decided; `--breakpoint-shell: 56.3125rem`, every 900/901 media query and the three script checks now use it.
 - **Effort:** small.
 
 ### W7. Weights used that aren't loaded
@@ -121,7 +124,7 @@ Counts before this PR, so a re-run can show progress. Template counts are from `
 ## Not checked
 
 - Figma: not reachable, so no comparison with designed screens.
-- The external `ds/tokens.css` kit the themes came from: not in the repo (Decision D6).
+- The external `ds/tokens.css` kit the themes came from: not in the repo. Decision D6 (Dec 23): retired; `main.css` is the source.
 - Live site: only the home page and drawer at 600 px, light theme. Other screens were read from code.
 - The changes in this PR weren't built locally (that needs `npm install`); the CSS changes were compiled with Tailwind 4.3.2 to confirm the new utilities and tokens resolve. The Netlify deploy preview is the build check.
 

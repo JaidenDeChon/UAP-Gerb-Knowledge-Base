@@ -273,7 +273,7 @@ tbody tr:last-child > .ufo-cmp-cell.ufo-cmp-cell {
 .ufo-cmp-subject-name {
   display: block;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.3;
   color: hsl(var(--foreground));

@@ -210,7 +210,7 @@ function onCloseAutoFocus(e: Event): void {
 }
 .ufo-tdlg-title {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 22px;
   color: hsl(var(--foreground));
@@ -314,7 +314,7 @@ function onCloseAutoFocus(e: Event): void {
 .ufo-tdlg-error {
   padding-top: 24px;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.5;
   color: hsl(var(--foreground));
 }

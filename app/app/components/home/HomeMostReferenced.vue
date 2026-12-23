@@ -263,7 +263,7 @@ function counts(entry: TopEntry): string {
 .ufo-top-title {
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 24px;
   color: hsl(var(--foreground));

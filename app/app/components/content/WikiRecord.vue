@@ -253,7 +253,7 @@ function count(kind: RecordKind): number {
 .ufo-rec-title {
   margin: 4px 0 0;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 21px;
   color: hsl(var(--foreground));

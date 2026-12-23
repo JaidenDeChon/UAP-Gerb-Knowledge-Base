@@ -8,7 +8,7 @@ export function usePageTitle() {
   return useState<string>('shell:title', () => '')
 }
 
-/** Mobile only — the sidebar is an overlay under 900px. */
+/** Mobile only — the sidebar is an overlay under the shell breakpoint. */
 export function useSidebarOpen() {
   return useState<boolean>('shell:sidebar', () => false)
 }

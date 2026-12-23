@@ -170,7 +170,7 @@ const nodeSurface = computed(() => categorySurface(category.value))
 }
 .ufo-org-name {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 20px;
 }
