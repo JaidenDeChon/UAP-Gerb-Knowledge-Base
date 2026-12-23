@@ -386,7 +386,7 @@ const style = computed(() => isMobile.value
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));

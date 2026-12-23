@@ -219,7 +219,7 @@ function onTranscriptClosed(): void {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid hsl(var(--border));
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: hsl(var(--card));
   font-family: var(--font-sans);
   font-size: 13px;
@@ -249,7 +249,7 @@ function onTranscriptClosed(): void {
 .ufo-wdoc-frame {
   overflow: hidden;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
 }
 @media (prefers-reduced-motion: reduce) {
   .ufo-wdoc-btn {
@@ -290,7 +290,7 @@ function onTranscriptClosed(): void {
   margin: 1.75rem 0;
   padding: 12px 16px 14px;
   border: 1px dashed hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: 13.5px;
   line-height: 1.5;

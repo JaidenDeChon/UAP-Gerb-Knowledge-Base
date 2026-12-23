@@ -230,7 +230,7 @@ function count(kind: RecordKind): number {
   padding: 10px 14px 12px;
   border: 1px solid hsl(var(--border));
   border-left: 3px solid hsl(var(--graph-cat-concepts) / 0.85);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
 }
 .ufo-rec-kind {

@@ -849,7 +849,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   padding: 0 5px;
   font-family: var(--font-mono);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: hsl(var(--foreground));
@@ -866,7 +866,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   background: hsl(var(--primary) / 0.1);
   font-family: var(--font-mono);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: hsl(var(--foreground));

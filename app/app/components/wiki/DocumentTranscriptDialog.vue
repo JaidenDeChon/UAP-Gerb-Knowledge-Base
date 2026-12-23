@@ -238,7 +238,7 @@ function onCloseAutoFocus(e: Event): void {
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid hsl(var(--border));
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: hsl(var(--card));
   font-family: var(--font-sans);
   font-size: 13px;
