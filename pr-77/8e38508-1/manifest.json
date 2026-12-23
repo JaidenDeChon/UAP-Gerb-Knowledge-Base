@@ -102,7 +102,7 @@
       "after": "map__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 349,
+      "changed_pixels": 413,
       "diff": "map__desktop__light__diff.png",
       "result": "changed"
     },
@@ -391,7 +391,7 @@
       "after": "home__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 38898,
+      "changed_pixels": 38957,
       "diff": "home__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -476,7 +476,7 @@
       "after": "map__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 383,
+      "changed_pixels": 445,
       "diff": "map__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -612,7 +612,7 @@
       "after": "videos__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 425952,
+      "changed_pixels": 425954,
       "diff": "videos__phone__dark__diff.png",
       "result": "changed"
     },
