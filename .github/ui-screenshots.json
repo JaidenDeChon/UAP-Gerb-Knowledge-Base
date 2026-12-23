@@ -249,7 +249,7 @@
     },
     {
       "name": "Record filters",
-      "path": "/wiki/people/michael-herrera",
+      "path": "/wiki/people/steven-greer",
       "viewports": [
         "desktop"
       ],
@@ -258,10 +258,13 @@
         "dark",
         "sepia"
       ],
-      "selector": ".ufo-rec",
+      "selector": ".ufo-rec-filters",
       "actions": [
         {
-          "scroll_to": ".ufo-rec"
+          "scroll_to": ".ufo-rec-filters"
+        },
+        {
+          "click": ".ufo-rec-filter >> nth=1"
         },
         {
           "wait": 800
