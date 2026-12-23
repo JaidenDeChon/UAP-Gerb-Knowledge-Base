@@ -8,6 +8,17 @@ updates:
     groups:
       nuxt:
         patterns: ['nuxt', '@nuxt/*', '@nuxtjs/*', 'nitropack', 'h3', 'vue', '@vue/*', 'vue-router']
+      # tailwindcss and its Vite plugin must move together: @tailwindcss/vite
+      # pins its own exact tailwindcss, so bumping one alone leaves the site
+      # compiled by the old version.
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*']
+    ignore:
+      # @types/node tracks the Node major the site runs on (22). Types for a
+      # newer Node would let code use APIs that don't exist at runtime. Bump
+      # the major by hand, together with the runtime.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
