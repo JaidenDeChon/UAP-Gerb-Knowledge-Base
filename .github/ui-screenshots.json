@@ -111,9 +111,6 @@
       "themes": [
         "light",
         "dark"
-      ],
-      "mask": [
-        "canvas"
       ]
     },
     {
@@ -126,9 +123,6 @@
       "themes": [
         "light",
         "dark"
-      ],
-      "mask": [
-        "canvas"
       ]
     },
     {
@@ -310,9 +304,6 @@
         {
           "wait": 2500
         }
-      ],
-      "mask": [
-        ".ufo-dock-stage"
       ]
     },
     {
