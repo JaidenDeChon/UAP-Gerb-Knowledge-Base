@@ -114,7 +114,7 @@ function play(): void {
         </nav>
 
         <div class="mt-3.5 flex flex-wrap gap-2">
-          <Badge class="ufo-category-badge">{{ category }}</Badge>
+          <Badge>{{ category }}</Badge>
           <Badge v-for="tag in tags" :key="tag" variant="outline">
             {{ tag }}
           </Badge>
@@ -326,10 +326,4 @@ function play(): void {
     max-width: none;
   }
 }
-
-/* -- light-theme category badge: same measured override as the page's -- */
-:where([data-theme="light"]) .ufo-category-badge {
-  color: hsl(var(--foreground));
-}
-
 </style>
