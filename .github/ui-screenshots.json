@@ -40,12 +40,10 @@
       }
     }
   ],
-  "mask": [
-    "canvas"
-  ],
+  "mask": [],
   "wait_ms": 1500,
   "idle_seconds": 6,
-  "min_changed_pixels": 100,
+  "min_changed_pixels": 40,
   "routes": [
     {
       "name": "Home",
@@ -113,6 +111,9 @@
       "themes": [
         "light",
         "dark"
+      ],
+      "mask": [
+        "canvas"
       ]
     },
     {
@@ -125,6 +126,9 @@
       "themes": [
         "light",
         "dark"
+      ],
+      "mask": [
+        "canvas"
       ]
     },
     {
@@ -328,12 +332,44 @@
       ]
     },
     {
-      "name": "Map search results",
+      "name": "Site map key",
       "path": "/map",
       "viewports": [
         "desktop"
       ],
-      "full_page": false,
+      "selector": "[class*='w-[216px]']:has([aria-label='Close the map key'])",
+      "actions": [
+        {
+          "wait_for": "[aria-label='Close the map key']"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Site map view controls",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": "[class*='w-[216px]']:has([aria-label='Close the view controls'])",
+      "actions": [
+        {
+          "wait_for": "[aria-label='Close the view controls']"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Site map search results",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": "div:has(> div > input[aria-label='Find a page on the map'])",
       "actions": [
         {
           "fill": [
@@ -342,37 +378,24 @@
           ]
         },
         {
-          "wait": 600
+          "wait": 800
         }
       ]
     },
     {
-      "name": "Search palette",
-      "path": "/",
+      "name": "Globe controls",
+      "path": "/world",
       "viewports": [
         "desktop"
       ],
-      "full_page": false,
+      "selector": ".ufo-globe-controls",
       "actions": [
         {
-          "press": "Control+k"
+          "wait_for": ".ufo-globe-controls"
         },
         {
-          "fill": [
-            "[cmdk-input], [data-slot='command-input']",
-            "zzzz"
-          ]
-        },
-        {
-          "wait": 600
+          "wait": 800
         }
-      ]
-    },
-    {
-      "name": "Page not found",
-      "path": "/wiki/no-such-entry",
-      "viewports": [
-        "desktop"
       ]
     }
   ]
