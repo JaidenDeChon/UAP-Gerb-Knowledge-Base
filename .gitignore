@@ -5,3 +5,14 @@ __pycache__/
 
 # Analysis scouting packets and leads files, passed between scripts/analyses.py and the agents.
 .analysis_inbox/
+
+# Secrets and session files. Never commit these: the repo is public.
+# (docs/security/security-standard.md §2)
+cookies.txt
+*cookies*.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12

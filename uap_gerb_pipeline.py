@@ -54,11 +54,11 @@ CHANNEL_URL = "https://www.youtube.com/@UAPGerb/videos"
 # Absolute path to your Obsidian vault root
 VAULT_PATH = Path(__file__).parent / "UAP Gerb Knowledge Base"
 
-# Anthropic API key — three ways to set this (in order of preference):
-#   1. Paste your key directly here:  ANTHROPIC_API_KEY = "sk-ant-..."
-#   2. Add to ~/.zshrc:               echo 'export ANTHROPIC_API_KEY=sk-ant-...' >> ~/.zshrc
-#   3. Export in current terminal:    export ANTHROPIC_API_KEY=sk-ant-...
-ANTHROPIC_API_KEY = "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"
+# Anthropic API key. Read from the environment, never written in this file:
+# the repo is public, so a key pasted here is published with the next push.
+#   Add to ~/.zshrc:             echo 'export ANTHROPIC_API_KEY=sk-ant-...' >> ~/.zshrc
+#   Or export in this terminal:  export ANTHROPIC_API_KEY=sk-ant-...
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
 # Claude model to use for extraction
 EXTRACTION_MODEL = "claude-sonnet-4-6"           # best quality for UAP entity extraction
