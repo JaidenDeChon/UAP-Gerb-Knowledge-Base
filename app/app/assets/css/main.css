@@ -3,7 +3,7 @@
    of rules at build time, so a font @import placed after it lands mid-stylesheet
    and the browser silently drops it — which fell every face back to a system
    font (the display face read as .SF NS, not Chakra Petch). */
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..600&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -239,10 +239,10 @@
   --font-display: "Chakra Petch", "Inter", var(--font-sans);
   --font-mono: "JetBrains Mono", "Menlo", ui-monospace, SFMono-Regular, monospace;
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.1875rem; /* 3px */
+  --radius-lg: 0.25rem; /* 4px: cards, panels, dialogs */
+  --radius-xl: 0.375rem; /* 6px */
 
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.09), 0 1px 2px -1px rgba(0, 0, 0, 0.09);
@@ -303,7 +303,7 @@
    so those are intentionally absent here.
    ============================================================ */
 :root {
-  --radius: 3px;
+  --radius: 0.1875rem;
 
   --dur-fast: var(--duration-fast);
   --dur-base: var(--duration-base);

@@ -22,7 +22,7 @@ Sources used: the code. Not used: Figma (no connector in this session and no Fig
 
 1. **Feature code uses roles, never values.** Colours through semantic tokens (`bg-card`, `hsl(var(--muted-foreground))`), sizes through the type, radius, motion and z-index tokens below.
 2. **Four themes, one token set.** Every colour role has a value in `light`, `sepia`, `dim` and `dark`. Nothing hard-codes a surface or text colour.
-3. **The look is "declassified file":** Chakra Petch display caps, JetBrains Mono uppercase labels, Inter body, tight 2 to 6 px corners, one green accent, category tints for entity types.
+3. **The look is "declassified file":** Chakra Petch display caps, JetBrains Mono uppercase labels, Inter body, tight 2 to 6 px (0.125 to 0.375 rem) corners, one green accent, category tints for entity types.
 4. **Tailwind utilities in templates; scoped CSS only where utilities can't reach** (rendered Markdown, SVG/canvas styling, complex state selectors). Both use the same tokens.
 5. **Shared patterns become components.** A pattern built by hand a third time gets a component.
 
@@ -86,9 +86,9 @@ Surfaces that can't read CSS variables (the Pixi graph, the globe) read the acti
 |---|---|---|
 | `--font-display` / `font-display` | Chakra Petch 400 to 700 | Headings, page titles, card titles, brand. Usually uppercase. |
 | `--font-sans` / `font-sans` | Inter (variable 400 to 800, italic 400 to 600) | Body, UI text, buttons |
-| `--font-mono` / `font-mono` | JetBrains Mono 400, 500, 700 | Labels, eyebrows, counts, timestamps, badges, code |
+| `--font-mono` / `font-mono` | JetBrains Mono 400, 500, 600, 700 | Labels, eyebrows, counts, timestamps, badges, code |
 
-All three load from Google Fonts by the `@import url(...)` that must stay first in `main.css`. Use only weights that are loaded: Chakra Petch has no 800, and JetBrains Mono 600 isn't loaded today, so both render as 700 (see Decision D2).
+All three load from Google Fonts by the `@import url(...)` that must stay first in `main.css`. Use only weights that are loaded: Chakra Petch has no 800, so an 800 title renders as 700. Small uppercase mono labels and micro text are semibold (600), decided in D2; 700 in mono is only for single glyphs and short codes such as map pin numbers, chain keys and the search prompt mark.
 
 The site's Content Security Policy must allow the two Google Fonts origins: `https://fonts.googleapis.com` in `style-src` (the stylesheet) and `https://fonts.gstatic.com` in `font-src` (the font files). Any new font host has to be added to the CSP and to the third-party origin list in the security standard's CSP section (`docs/security/security-standard.md`, section 5), which lands with the security audit's PR.
 
@@ -131,17 +131,17 @@ Sizes are px because the code is px; line-heights are fixed. Tailwind's `text-xs
 
 ### 6.1 Radius
 
-The corners are deliberately tight. Tailwind's names are remapped, so `rounded-lg` is 4 px here, not 8.
+The corners are deliberately tight. Tailwind's names are remapped, so `rounded-lg` is 0.25 rem (4 px) here, not 8 px. Radius tokens are written in rem.
 
 | Token | Value | Used for |
 |---|---|---|
-| `rounded-sm` / `--radius-sm` | 2 px | Badges, sidebar rows, small chips, inline marks |
-| `rounded-md` / `--radius-md` | 3 px | Buttons, inputs, popovers, menu items |
-| `rounded-lg` / `--radius-lg` | 4 px | Cards, panels, dialogs, the dock |
-| `rounded-xl` / `--radius-xl` | 6 px | Large floating panels (graph legend sheet) |
+| `rounded-sm` / `--radius-sm` | 0.125 rem (2 px) | Badges, sidebar rows, small chips, inline marks |
+| `rounded-md` / `--radius-md` | 0.1875 rem (3 px) | Buttons, inputs, popovers, menu items |
+| `rounded-lg` / `--radius-lg` | 0.25 rem (4 px) | Every card and panel (one card radius, decided in D3), dialogs, the dock |
+| `rounded-xl` / `--radius-xl` | 0.375 rem (6 px) | Large floating panels (graph legend sheet) |
 | `rounded-full` | pill | Dots, progress tracks, avatars, the theme swatch check |
 
-`--radius` (3 px) is the shadcn base value; don't use it directly. 8 px and 5 px corners are off-scale (Decision D3).
+`--radius` (0.1875 rem) is the shadcn base value; don't use it directly. A card written in scoped CSS uses `border-radius: var(--radius-lg)`, never a px or rem literal. 8 px and 5 px corners are off-scale.
 
 ### 6.2 Elevation
 
@@ -203,7 +203,7 @@ These are deliberately customised away from upstream; the customisations are the
 |---|---|---|
 | Button | Inter 13 px semibold uppercase, 0.04em tracking, 3 px corners, `h-10` (`sm` `h-9`, `lg` `h-11`, `icon` `size-10`) | `default` (one per view), `outline` (most actions), `ghost` (icon and toolbar buttons). `secondary`, `destructive` and `link` are defined but unused. |
 | Badge | JetBrains Mono 11 px semibold uppercase, 2 px corners | `default` only for the page's category badge; `outline` for tags |
-| Card | Border, `bg-card`, 4 px corners, no shadow, no built-in padding | Imported once; most cards are scoped-CSS components (audit W3) |
+| Card | Border, `bg-card`, `--radius-lg` (0.25 rem) corners, no shadow, no built-in padding | Imported once; most cards are scoped-CSS components (audit W3) |
 | Dialog, Popover, DropdownMenu, Tooltip, HoverCard, Command, Collapsible, Separator | Upstream structure, house radius and `shadow-popover` | |
 | Input, Table, ScrollArea | Installed, not used (audit T1) | |
 
@@ -231,8 +231,8 @@ Missing composites (patterns built by hand three or more times): a page title, a
 | # | Question | Options | Recommendation |
 |---|---|---|---|
 | D1 | 15 px text (14 uses) and 17 px (5) sit between roles | Snap 15 to 14 or 16, 17 to 18; or add a 15 px role | Snap 15 to 16 in body contexts and 14 in UI, 17 to 18. |
-| D2 | JetBrains Mono 600 is used about 70 times (Badge included) but isn't loaded, so it renders 700; Chakra Petch has no 800, so page titles render 700 | Load mono 600 (labels get lighter), or write 700 where 600/800 is written today (no visual change) | Write what renders: 700 for display titles; ask whether labels should stay 700 or move to 600 before loading it. |
-| D3 | Hand-built cards use 4 px (21 places), 8 px (12) and 6 px (5) corners | Snap all cards to 4 px (`rounded-lg`), or add an 8 px "panel" radius | Snap to 4 px: it is the Card primitive's radius and the majority. |
+| D2 | Small uppercase mono labels: JetBrains Mono 600 was written about 70 times but not loaded, so it rendered 700 | Load mono 600, or write 700 | **Decided Dec 23 (Jaiden):** semibold. Mono 600 is loaded; uppercase labels written as bold now use semibold. Chakra Petch titles written as 800 still render 700. |
+| D3 | Hand-built cards used 4 px (21 places) and 8 px (12) corners | One card radius, or add an 8 px panel radius | **Decided Dec 23 (Jaiden):** every card uses `--radius-lg`, 0.25 rem, and radius tokens are written in rem. |
 | D4 | The shell breakpoint (900/901 px) isn't a Tailwind breakpoint | Add `--breakpoint-shell: 901px` and use `shell:` / `max-shell:` | Add it; it puts the shell switch where Tailwind can see it. |
 | D5 | Raw `--slate-*` and `--green-*` scales are defined and unused | Delete, or wire the themes to them | Delete; the theme blocks are the source. |
 | D6 | The themes were copied from an external `ds/tokens.css` kit that isn't in the repo | Add the kit (or a link) to `docs/design/`, or treat `main.css` as the source from now on | Treat `main.css` as the source; link the kit if it still exists. |
@@ -243,4 +243,6 @@ Missing composites (patterns built by hand three or more times): a page title, a
 - Makes `duration-fast` / `duration-base` / `duration-slow` real utilities (done in this PR).
 - Removes the two light-theme-only category badge overrides; the light `--primary` token already handles contrast (done in this PR).
 - Adds three type roles, `text-ui`, `text-label` and `text-micro`, and asks new code to use them (tokens added in this PR; migration is audit batch 2).
-- Sets one tracking scale for uppercase text, a card radius, three page widths, and the six open decisions above.
+- Loads JetBrains Mono 600 and moves the small uppercase labels to semibold (D2, done in this PR).
+- Puts all 12 hand-built 8 px cards on `--radius-lg` (0.25 rem) and writes the radius tokens in rem (D3, done in this PR).
+- Sets one tracking scale for uppercase text, a card radius, three page widths, and the open decisions above.

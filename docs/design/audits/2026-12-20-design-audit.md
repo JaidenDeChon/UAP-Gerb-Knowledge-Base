@@ -74,6 +74,7 @@ Counts before this PR, so a re-run can show progress. Template counts are from `
 - **Costs:** cards side by side on an entry page have visibly different corners.
 - **Fix:** `var(--radius-lg)` for cards (Decision D3); 6 px as `var(--radius-xl)`; swatches `rounded-sm`.
 - **Effort:** mechanical once D3 is decided.
+- **Status (Dec 23):** done in PR #44. D3 decided (one card radius, 0.25 rem); the 12 cards use `var(--radius-lg)` and the five raw 6 px corners use `var(--radius-xl)`. The `rounded-[5px]` swatches are left for batch 2.
 
 ### W4. Section eyebrow heading copied four times
 - **Where:** `HomeFeatured.vue:37`, `HomeRecentVideos.vue:39`, `HomeRecentAnalyses.vue:25`, `HomeMostReferenced.vue:66` (identical `font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary`).
@@ -94,6 +95,7 @@ Counts before this PR, so a re-run can show progress. Template counts are from `
 - **Where:** the Google Fonts URL in `main.css` loads JetBrains Mono 400/500/700 and Chakra Petch 400 to 700. Mono is set to 600 about 70 times (including the Badge base), display to 800 about ten times (`--fw-h1`, `font-extrabold` page titles).
 - **Costs:** the code says one weight and the screen shows another (700 in both cases).
 - **Fix:** Decision D2.
+- **Status (Dec 23):** done in PR #44. D2 decided (semibold): mono 600 is loaded and uppercase labels written as bold use semibold. Display 800 still renders 700.
 - **Effort:** a URL change or a find-and-replace, once decided.
 
 ## Taste (tidy when touching the file)
