@@ -36,18 +36,29 @@ const marks = computed(() => {
 })
 
 const failed = ref(new Set<string>())
+
+const titleId = useId()
+const listId = useId()
+
+// Spoken when the list grows or shrinks; starts empty so the region is in the
+// page before its first text arrives.
+const countText = ref('')
+watch(() => [shown.value.length, videos.value.length], ([n, m]) => {
+  countText.value = `Showing ${n} of ${m} videos`
+})
 </script>
 
 <template>
-  <section v-if="videos.length" class="ufo-pv" aria-labelledby="ufo-pv-title">
-    <h2 id="ufo-pv-title" class="mb-2 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
+  <section v-if="videos.length" class="ufo-pv" :aria-labelledby="titleId">
+    <h2 :id="titleId" class="mb-2 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
       Videos about {{ name }}
     </h2>
     <p class="mb-4 font-sans text-[14px] leading-6 text-muted-foreground">
       {{ name }} comes up in {{ videos.length }} of Gerb's {{ profile?.channelVideos }} videos.
-      <template v-if="marks.length > 1">
+      <!-- Describes the strip below, which is hidden from screen readers. -->
+      <span v-if="marks.length > 1" aria-hidden="true">
         Each dot on the line below is one of them, placed by the date it came out. The line runs from Gerb's first video to the latest.
-      </template>
+      </span>
     </p>
 
     <div v-if="span && marks.length" class="ufo-pv-strip" aria-hidden="true">
@@ -66,7 +77,7 @@ const failed = ref(new Set<string>())
       </div>
     </div>
 
-    <ol class="ufo-pv-list">
+    <ol :id="listId" class="ufo-pv-list">
       <li v-for="video in shown" :key="video.path" class="ufo-pv-item">
         <NuxtLink :to="video.path" class="ufo-pv-link">
           <span class="ufo-pv-thumb">
@@ -80,7 +91,7 @@ const failed = ref(new Set<string>())
               height="54"
               @error="failed = new Set([...failed, video.path])"
             >
-            <Clapperboard v-else class="size-4 text-muted-foreground" />
+            <Clapperboard v-else class="size-4 text-muted-foreground" aria-hidden="true" />
           </span>
           <span class="min-w-0">
             <span class="ufo-pv-title">{{ video.title }}</span>
@@ -95,10 +106,15 @@ const failed = ref(new Set<string>())
       variant="ghost"
       size="sm"
       class="mt-3"
+      :aria-expanded="showAll"
+      :aria-controls="listId"
       @click="showAll = !showAll"
     >
       {{ showAll ? 'Show fewer' : `Show all ${videos.length} videos` }}
     </Button>
+    <p class="sr-only" aria-live="polite">
+      {{ countText }}
+    </p>
   </section>
 </template>
 

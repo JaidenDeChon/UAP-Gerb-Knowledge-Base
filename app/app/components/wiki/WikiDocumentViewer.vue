@@ -49,7 +49,7 @@ const sizeLabel = computed(() => {
   <figure v-if="file" class="ufo-doc" :aria-label="`${title}, ${pageLabel}`">
     <WikiDocumentPdfFrame :file="file" :title="title" read-hash>
       <template #kicker>
-        Document · {{ pageLabel }} · {{ sizeLabel }}
+        Document <span aria-hidden="true">·</span> {{ pageLabel }} <span aria-hidden="true">·</span> {{ sizeLabel }}
       </template>
       <template #actions>
         <NuxtLink v-if="document.transcription" class="ufo-doc-btn" :to="document.transcription">
@@ -60,8 +60,8 @@ const sizeLabel = computed(() => {
     </WikiDocumentPdfFrame>
 
     <figcaption v-if="document.source" class="ufo-doc-caption">
-      Retrieved {{ file.retrieved }} from <a :href="document.source" target="_blank" rel="noopener noreferrer">{{ sourceHost }}<ExternalLink class="ufo-doc-icon-inline" aria-hidden="true" /></a><template v-if="file.fetchedFrom !== document.source">
-        (via <a :href="file.fetchedFrom" target="_blank" rel="noopener noreferrer">an archived copy</a>)</template><template v-if="file.fromImages">, where it is served as page images. They are bound here into one PDF, each page re-encoded at a smaller size</template>.
+      Retrieved {{ file.retrieved }} from <a :href="document.source" target="_blank" rel="noopener noreferrer">{{ sourceHost }}<ExternalLink class="ufo-doc-icon-inline" aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span></a><template v-if="file.fetchedFrom !== document.source">
+        (via <a :href="file.fetchedFrom" target="_blank" rel="noopener noreferrer">an archived copy<span class="sr-only"> (opens in a new tab)</span></a>)</template><template v-if="file.fromImages">, where it is served as page images. They are bound here into one PDF, each page re-encoded at a smaller size</template>.
       <template v-if="file.ocr">
         The selectable text was added by OCR and may misread the scan<template v-if="document.transcription">; the <NuxtLink :to="document.transcription">transcription</NuxtLink> is checked against the page images</template>.
       </template>
@@ -74,7 +74,7 @@ const sizeLabel = computed(() => {
     </p>
     <p>{{ missingReason }}</p>
     <a v-if="document.source" :href="document.source" target="_blank" rel="noopener noreferrer">
-      Read it at {{ sourceHost }}<ExternalLink class="ufo-doc-icon-inline" aria-hidden="true" />
+      Read it at {{ sourceHost }}<ExternalLink class="ufo-doc-icon-inline" aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span>
     </a>
   </aside>
 </template>

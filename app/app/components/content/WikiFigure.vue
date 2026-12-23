@@ -4,7 +4,8 @@ const props = withDefaults(defineProps<{ caption?: string }>(), { caption: '' })
 
 <template>
   <figure class="my-7">
-    <div class="overflow-x-auto">
+    <!-- Focusable so a keyboard user can scroll a wide figure sideways. -->
+    <div class="overflow-x-auto" tabindex="0" role="region" :aria-label="props.caption || 'Figure'">
       <slot />
     </div>
     <figcaption

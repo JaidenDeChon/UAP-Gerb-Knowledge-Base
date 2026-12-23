@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<{ stats?: Stat[] }>(), { stats: () => [] 
       <div class="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.09em] text-muted-foreground">
         {{ stat.label }}
       </div>
-      <div v-if="stat.hint" class="mt-1 font-mono text-[11px] leading-4 text-muted-foreground/80">
+      <div v-if="stat.hint" class="mt-1 font-mono text-[11px] leading-4 text-muted-foreground">
         {{ stat.hint }}
       </div>
     </div>

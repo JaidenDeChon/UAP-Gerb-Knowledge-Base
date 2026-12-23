@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Minus, Square, X } from '@lucide/vue'
+import { Minus, Move, Square, X } from '@lucide/vue'
 import { useDraggable } from '@vueuse/core'
 import { clampRect, persistDock } from '@/composables/useVideoDock'
 
@@ -20,6 +20,10 @@ const handle = ref<HTMLElement | null>(null)
 // created fresh imperatively on every call (see mountPlayer), never reused
 // via a template ref, since the previous one may already be gone.
 const stage = ref<HTMLElement | null>(null)
+/** The dock's root box, measured to keep focused content clear of it. */
+const dockEl = ref<HTMLElement | null>(null)
+/** Links the minimise button to the body it shows and hides. */
+const bodyId = useId()
 
 /** Everything the dock stacks around the video: title bar and borders. */
 function chromeHeight(): number {
@@ -136,6 +140,7 @@ function startResize(event: PointerEvent): void {
 
 interface Player {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void
+  getIframe: () => HTMLIFrameElement
   getCurrentTime: () => number
   getPlayerState: () => number
   destroy: () => void
@@ -178,6 +183,17 @@ function setPolling(on: boolean): void {
   if (!on && poll) {
     clearInterval(poll)
     poll = null
+  }
+}
+
+/** YouTube leaves its iframe untitled; screen readers then announce a bare "frame". */
+function labelIframe(): void {
+  if (!player || !ready) return
+  try {
+    player.getIframe().title = `YouTube video: ${dock.title.value || 'Now playing'}`
+  }
+  catch {
+    // Mid-teardown — the next player labels itself in its own onReady.
   }
 }
 
@@ -231,6 +247,7 @@ async function mountPlayer(id: string): Promise<void> {
     events: {
       onReady() {
         ready = true
+        labelIframe()
         // Atomic consume: a seek queued before the player was ready is picked
         // up exactly once here, never re-applied by the watcher below.
         const seconds = dock.takePendingSeek()
@@ -269,6 +286,8 @@ watch(() => dock.pendingSeek.value, (seconds) => {
   if (taken !== null) seekPlayer(taken)
 })
 
+watch(() => dock.title.value, labelIframe)
+
 // The title bar only exists once the dock opens (it sits behind a v-if), so
 // re-fit then too, now that its height can be measured.
 watch(handle, (el) => {
@@ -290,7 +309,47 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('resize', syncViewport)
   destroyPlayer()
+  observer?.disconnect()
+  clearScrollPadding()
 })
+
+/* ------------------------------------------- keep focus clear of it -- */
+
+// The dock floats over the page, so a control scrolled into view by Tab could
+// land underneath it (WCAG 2.4.11). While it is open, scroll padding keeps a
+// dock's height (plus a gap) clear at the bottom of the viewport; on a phone,
+// where it is pinned across the bottom, <main> also gets the same padding so
+// the last of the content can scroll out from under it.
+let observer: ResizeObserver | null = null
+
+function clearScrollPadding(): void {
+  document.documentElement.style.scrollPaddingBottom = ''
+  const main = document.querySelector('main')
+  if (main) main.style.paddingBottom = ''
+}
+
+function syncScrollPadding(): void {
+  const el = dockEl.value
+  if (!el || !dock.visible.value) {
+    clearScrollPadding()
+    return
+  }
+  const clear = `${el.offsetHeight + 16}px`
+  document.documentElement.style.scrollPaddingBottom = clear
+  const main = document.querySelector('main')
+  if (main) main.style.paddingBottom = isMobile.value ? clear : ''
+}
+
+watch(dockEl, (el) => {
+  observer?.disconnect()
+  observer = null
+  if (el && typeof ResizeObserver !== 'undefined') {
+    observer = new ResizeObserver(syncScrollPadding)
+    observer.observe(el)
+  }
+  syncScrollPadding()
+})
+watch([() => dock.visible.value, isMobile], syncScrollPadding, { flush: 'post' })
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') dock.close()
@@ -305,15 +364,63 @@ function nudge(dx: number, dy: number): void {
   persistDock(dock.rect.value, dock.minimised.value)
 }
 
+/** Plus/equals and minus resize the dock from the keyboard, like the grip. */
+function onBarKeydown(event: KeyboardEvent): void {
+  if (isMobile.value) return
+  const step = event.key === '+' || event.key === '=' ? 32 : event.key === '-' ? -32 : 0
+  if (!step) return
+  event.preventDefault()
+  dock.rect.value = fit({ ...dock.rect.value, x: x.value, y: y.value, w: dock.rect.value.w + step })
+  x.value = dock.rect.value.x
+  y.value = dock.rect.value.y
+  persistDock(dock.rect.value, dock.minimised.value)
+}
+
+/**
+ * Moves the dock to the next corner, clockwise: a single-click alternative to
+ * dragging it (WCAG 2.5.7) that works with any pointer.
+ */
+function moveToNextCorner(): void {
+  if (isMobile.value) return
+  const margin = 24
+  const { w } = dock.rect.value
+  const h = dockEl.value?.offsetHeight ?? dock.rect.value.h
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const right = x.value + w / 2 > vw / 2
+  const bottom = y.value + h / 2 > vh / 2
+  // top-left → top-right → bottom-right → bottom-left → top-left
+  const next = !right && !bottom
+    ? { x: vw - w - margin, y: margin }
+    : right && !bottom
+      ? { x: vw - w - margin, y: vh - h - margin }
+      : right && bottom
+        ? { x: margin, y: vh - h - margin }
+        : { x: margin, y: margin }
+  dock.rect.value = fit({ ...dock.rect.value, ...next })
+  x.value = dock.rect.value.x
+  y.value = dock.rect.value.y
+  persistDock(dock.rect.value, dock.minimised.value)
+}
+
+/** Text for the always-mounted status region, so opening the dock is announced. */
+const statusText = computed(() => dock.visible.value && dock.videoId.value
+  ? `Playing ${dock.title.value || 'a video'} in the mini-player`
+  : '')
+
 const style = computed(() => isMobile.value
   ? {}
   : { left: `${x.value}px`, top: `${y.value}px`, width: `${dock.rect.value.w}px` })
 </script>
 
 <template>
+  <!-- Mounted for the component's whole life (outside the v-if) so a change
+       of its text is announced; a region mounted with its text is not. -->
+  <p class="sr-only" role="status">{{ statusText }}</p>
   <Transition name="ufo-dock">
     <div
       v-if="dock.visible.value && dock.videoId.value"
+      ref="dockEl"
       class="ufo-dock"
       :class="{ 'is-mobile': isMobile, 'is-min': dock.minimised.value, 'is-interacting': interacting }"
       :style="style"
@@ -325,21 +432,41 @@ const style = computed(() => isMobile.value
         ref="handle"
         class="ufo-dock-bar"
         :tabindex="isMobile ? -1 : 0"
+        :role="isMobile ? undefined : 'group'"
+        :aria-label="isMobile ? undefined : 'Mini-player title bar. Arrow keys move it, plus and minus resize it'"
+        @keydown="onBarKeydown"
         @keydown.up.prevent="nudge(0, -16)"
         @keydown.down.prevent="nudge(0, 16)"
         @keydown.left.prevent="nudge(-16, 0)"
         @keydown.right.prevent="nudge(16, 0)"
       >
         <span class="ufo-dock-title">{{ dock.title.value || 'Now playing' }}</span>
-        <button type="button" class="ufo-dock-btn" aria-label="Minimise or restore the mini-player" @click="dock.toggleMinimise()">
-          <component :is="dock.minimised.value ? Square : Minus" class="size-3.5" />
+        <button
+          v-if="!isMobile"
+          type="button"
+          class="ufo-dock-btn"
+          aria-label="Move the mini-player to the next corner"
+          title="Move to the next corner"
+          @click="moveToNextCorner"
+        >
+          <Move class="size-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="ufo-dock-btn"
+          :aria-label="dock.minimised.value ? 'Restore the mini-player' : 'Minimise the mini-player'"
+          :aria-expanded="!dock.minimised.value"
+          :aria-controls="bodyId"
+          @click="dock.toggleMinimise()"
+        >
+          <component :is="dock.minimised.value ? Square : Minus" class="size-3.5" aria-hidden="true" />
         </button>
         <button type="button" class="ufo-dock-btn" aria-label="Close the mini-player" @click="dock.close()">
-          <X class="size-3.5" />
+          <X class="size-3.5" aria-hidden="true" />
         </button>
       </header>
 
-      <div v-show="!dock.minimised.value" class="ufo-dock-body">
+      <div v-show="!dock.minimised.value" :id="bodyId" class="ufo-dock-body">
         <div ref="stage" class="ufo-dock-stage" />
         <span
           v-if="!isMobile"
@@ -376,6 +503,8 @@ const style = computed(() => isMobile.value
   user-select: none;
 }
 .ufo-dock-bar:active { cursor: grabbing; }
+/* Inset: .ufo-dock's overflow:hidden clips the global outer focus ring. */
+.ufo-dock-bar:focus-visible { box-shadow: inset 0 0 0 2px hsl(var(--ring)); }
 .ufo-dock.is-mobile .ufo-dock-bar { cursor: default; }
 
 .ufo-dock-title {
@@ -395,8 +524,8 @@ const style = computed(() => isMobile.value
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border-radius: var(--radius-sm);
   color: hsl(var(--muted-foreground));

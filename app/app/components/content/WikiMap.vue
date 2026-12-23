@@ -762,6 +762,8 @@ function openPin(i: number) {
               <circle class="ufo-map-spot" :cx="p.x0" :cy="p.y0" r="2.5" />
             </template>
           </g>
+          <!-- a11y-pointer-only: the legend below lists every pin as a link or
+               cue, and is the keyboard path; the SVG is role="img". -->
           <g
             v-for="p in drawn"
             :key="p.i"
@@ -808,7 +810,7 @@ function openPin(i: number) {
       </svg>
     </div>
 
-    <ol class="ufo-map-legend" :aria-label="caption ? `${kicker}: ${caption}` : `${kicker}: places`">
+    <ol class="ufo-map-legend" role="list" :aria-label="caption ? `${kicker}: ${caption}` : `${kicker}: places`">
       <li
         v-for="(pin, i) in model.pins"
         :key="i"
@@ -848,7 +850,7 @@ function openPin(i: number) {
       </li>
     </ol>
 
-    <ul v-if="model.routes.length" class="ufo-map-routes-list" aria-label="Routes">
+    <ul v-if="model.routes.length" class="ufo-map-routes-list" role="list" aria-label="Routes">
       <li v-for="(r, k) in model.routes" :key="k" class="ufo-map-route-item">
         <svg class="ufo-map-swatch" width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
           <path :class="['ufo-map-swatch-line', { 'is-dashed': r.dashed }]" d="M1,5 H27" />
@@ -930,13 +932,19 @@ function openPin(i: number) {
   stroke-linejoin: round;
 }
 
-/* Country names: quiet, spaced capitals, under everything else. */
+/* Country names: quiet, spaced capitals, under everything else. The water-
+   coloured halo (as on the pin labels) lifts them off the land wash, which
+   alone leaves muted text under 4.5:1. */
 .ufo-map-country-label {
   fill: hsl(var(--muted-foreground));
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.14em;
+  stroke: var(--map-water);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
   pointer-events: none;
 }
 

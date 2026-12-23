@@ -2,7 +2,7 @@
 import type { GlobeInstance } from 'globe.gl'
 import type { WorldPlace } from '#shared/types/wiki'
 import type { WorldMode } from '@/composables/useWorldView'
-import { Minus, Plus, RotateCcw } from '@lucide/vue'
+import { Minus, Pause, Play, Plus, RotateCcw } from '@lucide/vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { colorizeDensity, globeOutlines, HEAT_KERNEL, heatLut, type Hsl, hslString, placeSlug, rgbaString } from '@/utils/world'
 
@@ -45,6 +45,9 @@ const failed = ref(false)
 const { tokens, isDark } = useThemeTokens(['primary', 'card', 'muted', 'foreground', 'muted-foreground', 'background'] as const)
 const reducedMotion = usePreferredReducedMotion()
 const still = computed(() => reducedMotion.value === 'reduce')
+/** The reader's Pause motion toggle: no auto-rotation and no ring pulse (WCAG 2.2.2). */
+const paused = ref(false)
+const moving = computed(() => !still.value && !paused.value)
 
 let globe: GlobeInstance | null = null
 let three: typeof import('three') | null = null
@@ -224,7 +227,7 @@ function applyLayers(): void {
     .pointColor(d => ((d as WorldPlace) === sel ? p.primary : p.pin))
     .pointRadius(d => ((d as WorldPlace) === sel ? 0.62 : 0.3))
     .pointAltitude(d => ((d as WorldPlace) === sel ? 0.07 : 0.014))
-    .ringsData(sel && !still.value ? [sel] : [])
+    .ringsData(sel && moving.value ? [sel] : [])
     .ringColor(() => (t: number) => p.ring(Math.max(0, 1 - t) * 0.9))
 }
 
@@ -250,7 +253,15 @@ function zoom(factor: number): void {
 function resetView(): void {
   if (!globe) return
   globe.pointOfView(HOME, still.value ? 0 : 900)
-  if (!still.value) globe.controls().autoRotate = true
+  if (moving.value) globe.controls().autoRotate = true
+}
+
+function toggleMotion(): void {
+  paused.value = !paused.value
+  if (paused.value) stopSpin()
+  // Resuming spins the globe again only with nothing selected: a spin would carry the selection away.
+  else if (globe && !current.value) globe.controls().autoRotate = true
+  applyLayers()
 }
 
 /* -- lifecycle -------------------------------------------------------------- */
@@ -337,7 +348,7 @@ onMounted(async () => {
     controls.zoomSpeed = 0.6
     controls.minDistance = 130
     controls.maxDistance = 520
-    controls.autoRotate = !still.value
+    controls.autoRotate = moving.value
     controls.autoRotateSpeed = 0.35
     controls.addEventListener('start', stopSpin)
     g.renderer().domElement.addEventListener('wheel', e => e.stopImmediatePropagation(), { capture: true })
@@ -400,21 +411,35 @@ defineExpose({ zoom, resetView })
 
 <template>
   <div class="ufo-globe">
-    <div ref="host" class="ufo-globe-host" :class="{ 'is-ready': ready }" role="img" :aria-label="`Globe with ${places.length} places. The list of places beside it is the accessible version.`" />
+    <div ref="host" class="ufo-globe-host" :class="{ 'is-ready': ready }" role="img" :aria-label="`Globe with ${places.length} places. Every place is also in the Places list.`" />
 
-    <div v-if="failed" class="ufo-globe-status" role="status">
-      <span>This browser can't draw the globe. The list and the maps below still work.</span>
+    <!-- Always mounted, so the message arriving is what gets announced. -->
+    <div class="ufo-globe-status" role="status">
+      <span v-if="failed">This browser can't draw the globe. The list and the maps below still work.</span>
     </div>
 
     <div v-if="ready" class="ufo-globe-controls">
       <button type="button" class="ufo-globe-btn" aria-label="Zoom in" @click="zoom(0.75)">
-        <Plus class="size-4" />
+        <Plus class="size-4" aria-hidden="true" />
       </button>
       <button type="button" class="ufo-globe-btn" aria-label="Zoom out" @click="zoom(1.33)">
-        <Minus class="size-4" />
+        <Minus class="size-4" aria-hidden="true" />
       </button>
       <button type="button" class="ufo-globe-btn" aria-label="Reset view" @click="resetView">
-        <RotateCcw class="size-4" />
+        <RotateCcw class="size-4" aria-hidden="true" />
+      </button>
+      <!-- Nothing moves under reduced motion, so there's nothing to pause. -->
+      <button
+        v-if="!still"
+        type="button"
+        class="ufo-globe-btn"
+        aria-label="Pause motion"
+        :aria-pressed="paused"
+        :title="paused ? 'Resume motion' : 'Pause motion'"
+        @click="toggleMotion"
+      >
+        <Play v-if="paused" class="size-4" aria-hidden="true" />
+        <Pause v-else class="size-4" aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -456,6 +481,8 @@ defineExpose({ zoom, resetView })
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: hsl(var(--muted-foreground));
+  /* Mounted even when empty (see the template): never in the way of the globe. */
+  pointer-events: none;
 }
 .ufo-globe-controls {
   position: absolute;

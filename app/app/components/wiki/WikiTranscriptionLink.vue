@@ -15,6 +15,7 @@ const detail = computed(() => {
   const span = pages.value === 1 ? 'its page' : pages.value ? `all ${pages.value} pages` : 'every page'
   return `The full text as searchable, readable prose, checked against the scans of ${span}.`
 })
+const detailId = useId()
 </script>
 
 <template>
@@ -22,14 +23,14 @@ const detail = computed(() => {
     v-if="document.transcription"
     :to="document.transcription"
     class="ufo-transcript-link"
-    aria-describedby="ufo-transcript-link-detail"
+    :aria-describedby="detailId"
   >
     <span class="ufo-transcript-badge" aria-hidden="true">
-      <ScrollText class="ufo-transcript-icon" />
+      <ScrollText class="ufo-transcript-icon" aria-hidden="true" />
     </span>
     <span class="ufo-transcript-text">
       <span class="ufo-transcript-title">Read the transcription</span>
-      <span id="ufo-transcript-link-detail" class="ufo-transcript-detail">{{ detail }}</span>
+      <span :id="detailId" class="ufo-transcript-detail">{{ detail }}</span>
     </span>
     <ArrowRight class="ufo-transcript-arrow" aria-hidden="true" />
   </NuxtLink>

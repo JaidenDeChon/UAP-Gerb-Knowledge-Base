@@ -13,6 +13,8 @@ const message = computed(
     || (code.value === 404 ? 'This entry is not in the archive.' : 'Something went wrong.'),
 )
 
+useHead({ title: computed(() => (code.value === 404 ? 'Page not found · UAPGDB' : 'Something went wrong · UAPGDB')) })
+
 function backToMap(): void {
   clearError({ redirect: '/' })
 }
@@ -32,16 +34,16 @@ function backToMap(): void {
     </div>
 
     <div class="flex flex-col items-center gap-3">
-      <p class="font-display text-[clamp(72px,16vw,128px)] font-extrabold uppercase leading-none tracking-[0.02em] text-foreground">
-        {{ code }}
-      </p>
+      <h1 class="font-display text-[clamp(72px,16vw,128px)] font-extrabold uppercase leading-none tracking-[0.02em] text-foreground">
+        <span class="sr-only">Error </span>{{ code }}
+      </h1>
       <p class="max-w-md font-sans text-lg text-muted-foreground">
         {{ message }}
       </p>
     </div>
 
     <Button variant="default" size="lg" @click="backToMap">
-      Back to the map
+      Back to the home page
     </Button>
   </div>
 </template>

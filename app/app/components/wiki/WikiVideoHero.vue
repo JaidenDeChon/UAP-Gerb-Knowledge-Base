@@ -105,12 +105,18 @@ function play(): void {
 
     <div class="ufo-hero-column" :class="columnClass">
       <div class="ufo-hero-content">
-        <nav class="flex items-center gap-2 font-sans text-[13px] text-muted-foreground" aria-label="Breadcrumb">
-          <NuxtLink to="/map" class="transition-colors hover:text-foreground">
-            Site map
-          </NuxtLink>
-          <ChevronRight class="size-3.5 shrink-0 opacity-60" />
-          <span>{{ category }}</span>
+        <nav class="font-sans text-[13px] text-muted-foreground" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2" role="list">
+            <li>
+              <NuxtLink to="/map" class="transition-colors hover:text-foreground">
+                Site map
+              </NuxtLink>
+            </li>
+            <li class="flex items-center gap-2">
+              <ChevronRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+              <span>{{ category }}</span>
+            </li>
+          </ol>
         </nav>
 
         <div class="mt-3.5 flex flex-wrap gap-2">
@@ -119,7 +125,7 @@ function play(): void {
             {{ tag }}
           </Badge>
           <Badge v-if="extraTags > 0" variant="outline">
-            +{{ extraTags }}
+            +{{ extraTags }}<span class="sr-only"> more tags</span>
           </Badge>
         </div>
 
@@ -144,19 +150,20 @@ function play(): void {
 
         <div class="mt-5 flex flex-wrap items-center gap-2.5">
           <Button v-if="videoId" size="sm" @click="play">
-            <Play class="size-3.5" />
+            <Play class="size-3.5" aria-hidden="true" />
             Play in mini-player
           </Button>
           <Button v-if="transcriptTo" as-child variant="outline" size="sm">
             <NuxtLink :to="transcriptTo">
-              <FileText class="size-3.5" />
+              <FileText class="size-3.5" aria-hidden="true" />
               Read transcript
             </NuxtLink>
           </Button>
           <Button v-if="watchUrl" as-child variant="ghost" size="sm">
             <a :href="watchUrl" target="_blank" rel="noopener noreferrer">
               Watch on YouTube
-              <ExternalLink class="size-3.5" />
+              <ExternalLink class="size-3.5" aria-hidden="true" />
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </Button>
         </div>
@@ -244,8 +251,9 @@ function play(): void {
    text column itself rather than the hero, so the fade sits just past the
    column's real right edge in every layout: the rail layout sets the column
    at the left (text ends ~57% across a 1160px hero), the centred 760px
-   measure below `xl` runs to ~80%. The last 100px of the longest lines sit
-   on ≥0.72 background; the field is fully open 220px past the column. */
+   measure below `xl` runs to ~80%. The panel stays fully opaque under the
+   whole column (muted lead text over a part-transparent panel on a bright
+   thumbnail fell to ~2.3:1) and fades out over the 220px past it. */
 .ufo-hero-content::before {
   content: '';
   position: absolute;
@@ -255,7 +263,7 @@ function play(): void {
   left: -100vw;
   right: -220px;
   pointer-events: none;
-  background: linear-gradient(to right, hsl(var(--background)) 0, hsl(var(--background)) calc(100% - 320px), hsl(var(--background) / 0.72) calc(100% - 220px), hsl(var(--background) / 0) 100%);
+  background: linear-gradient(to right, hsl(var(--background)) 0, hsl(var(--background)) calc(100% - 220px), hsl(var(--background) / 0) 100%);
 }
 .ufo-hero-title {
   max-width: 16ch;

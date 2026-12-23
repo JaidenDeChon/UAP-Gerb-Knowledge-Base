@@ -31,10 +31,10 @@ function onThumbError(): void {
 </script>
 
 <template>
-  <section class="my-10">
+  <section class="my-10" aria-labelledby="featured-heading">
     <div class="mb-3.5 flex items-center gap-2.5">
       <span class="size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_hsl(var(--primary))]" />
-      <h2 class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
+      <h2 id="featured-heading" class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary">
         Featured
       </h2>
       <span class="h-px flex-1 bg-border" />
@@ -63,7 +63,7 @@ function onThumbError(): void {
         <div class="flex flex-wrap items-center gap-2">
           <Badge variant="outline" class="bg-card/70">Videos</Badge>
           <span v-if="runtime" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">
-            <Clock class="size-3" />
+            <Clock class="size-3" aria-hidden="true" />
             {{ runtime }}
           </span>
         </div>
@@ -78,7 +78,7 @@ function onThumbError(): void {
 
         <span class="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-primary">
           Read the entry
-          <ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </div>
     </NuxtLink>

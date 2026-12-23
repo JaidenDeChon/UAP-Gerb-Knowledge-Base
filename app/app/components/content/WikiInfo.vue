@@ -41,6 +41,7 @@ const props = withDefaults(defineProps<{ label?: string }>(), {
 /* Sits inline beside a heading — small enough that it reads as an aside,
    not a competing control. */
 .ufo-info-trigger {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,6 +55,13 @@ const props = withDefaults(defineProps<{ label?: string }>(), {
   transition: color var(--dur-fast) var(--ease-standard),
     border-color var(--dur-fast) var(--ease-standard),
     background-color var(--dur-fast) var(--ease-standard);
+}
+/* The circle stays 18px; this widens the hit area to the 24px target minimum. */
+.ufo-info-trigger::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
 }
 .ufo-info-trigger:hover,
 .ufo-info-trigger[data-state="open"] {

@@ -37,6 +37,16 @@ const filtered = computed(() =>
 const shown = computed(() => (showAll.value ? filtered.value : filtered.value.slice(0, LIMIT)))
 const maxShared = computed(() => Math.max(1, ...connections.value.map(c => c.shared)))
 
+const titleId = useId()
+const listId = useId()
+
+// Spoken when the list grows, shrinks or is re-filtered. Starts empty, so the
+// region is in the page before its first text arrives and that is announced.
+const countText = ref('')
+watch(() => [shown.value.length, filtered.value.length], ([n, m]) => {
+  countText.value = `Showing ${n} of ${m}`
+})
+
 function together(c: PersonConnection): string {
   if (c.shared === 0) return 'Page link only, in none of their videos'
   if (videoCount.value === 1) return 'Appears with them in their only video'
@@ -45,8 +55,8 @@ function together(c: PersonConnection): string {
 </script>
 
 <template>
-  <section v-if="connections.length" class="ufo-pc" aria-labelledby="ufo-pc-title">
-    <h2 id="ufo-pc-title" class="mb-2 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
+  <section v-if="connections.length" class="ufo-pc" :aria-labelledby="titleId">
+    <h2 :id="titleId" class="mb-2 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
       Connected to {{ name }}
     </h2>
     <p class="mb-4 font-sans text-[14px] leading-6 text-muted-foreground">
@@ -78,7 +88,7 @@ function together(c: PersonConnection): string {
       </button>
     </div>
 
-    <ol class="ufo-pc-list">
+    <ol :id="listId" class="ufo-pc-list">
       <li v-for="c in shown" :key="c.path" class="ufo-pc-item">
         <WikiEntityLink :name="c.title" :ref-data="c" />
         <span class="ufo-pc-strength">
@@ -98,10 +108,15 @@ function together(c: PersonConnection): string {
       variant="ghost"
       size="sm"
       class="mt-3"
+      :aria-expanded="showAll"
+      :aria-controls="listId"
       @click="showAll = !showAll"
     >
       {{ showAll ? 'Show fewer' : `Show all ${filtered.length}` }}
     </Button>
+    <p class="sr-only" aria-live="polite">
+      {{ countText }}
+    </p>
   </section>
 </template>
 
@@ -136,9 +151,15 @@ function together(c: PersonConnection): string {
 .ufo-pc-filter:hover {
   color: hsl(var(--foreground));
 }
+/* Pressed is told by more than colour: a wash, heavier weight and an
+   underline, the same as ::wiki-record's filters. */
 .ufo-pc-filter[aria-pressed="true"] {
   border-color: hsl(var(--primary));
   color: hsl(var(--foreground));
+  background: hsl(var(--primary) / 0.1);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .ufo-pc-filter:focus-visible {
   outline: 2px solid hsl(var(--ring));

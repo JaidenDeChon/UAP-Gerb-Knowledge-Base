@@ -24,9 +24,11 @@ const heading = computed(() => pageTitle.value || 'UAP Gerb Knowledge Base')
       variant="ghost"
       size="icon"
       aria-label="Show or hide the site menu"
+      aria-controls="site-sidebar"
+      :aria-expanded="sidebarOpen"
       @click="sidebarOpen = !sidebarOpen"
     >
-      <Menu class="size-5" />
+      <Menu class="size-5" aria-hidden="true" />
     </Button>
     <Button
       class="ufo-collapse-btn -ml-1.5 text-muted-foreground hover:text-foreground"
@@ -36,8 +38,8 @@ const heading = computed(() => pageTitle.value || 'UAP Gerb Knowledge Base')
       :aria-expanded="!collapsed"
       @click="toggle"
     >
-      <PanelLeftOpen v-if="collapsed" class="size-[18px]" />
-      <PanelLeftClose v-else class="size-[18px]" />
+      <PanelLeftOpen v-if="collapsed" class="size-[18px]" aria-hidden="true" />
+      <PanelLeftClose v-else class="size-[18px]" aria-hidden="true" />
     </Button>
 
     <!-- Not an <h1>: the article below already owns the page's heading, and two
@@ -66,7 +68,7 @@ const heading = computed(() => pageTitle.value || 'UAP Gerb Knowledge Base')
       aria-label="Search entries"
       @click="commandOpen = true"
     >
-      <Search class="size-[15px]" />
+      <Search class="size-[15px]" aria-hidden="true" />
       <span>Search</span>
       <kbd class="ml-1.5 rounded bg-muted px-[5px] py-px font-mono text-[11px] font-medium leading-none normal-case tracking-normal">⌘K</kbd>
     </Button>
