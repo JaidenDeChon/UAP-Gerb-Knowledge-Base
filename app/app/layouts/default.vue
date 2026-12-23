@@ -73,10 +73,12 @@ router.beforeEach((to, from) => {
   <!-- The sidebar and top bar pin themselves with sticky while the document
        scrolls beneath them. -->
   <div class="flex min-h-dvh bg-background">
-    <!-- First stop for keyboard users: past the sidebar's long tree. -->
+    <!-- First stop for keyboard users: past the sidebar's long tree. Kept off screen
+         with a transform, not sr-only: not-sr-only strips the padding, and a
+         shadow utility would replace the global focus ring. -->
     <a
       href="#main-content"
-      class="sr-only rounded-md bg-background px-4 py-2 font-sans text-sm font-semibold text-foreground shadow-lg focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]"
+      class="fixed left-3 top-3 z-[100] -translate-y-[200%] rounded-md border border-border bg-background px-4 py-2 font-sans text-sm font-semibold text-foreground focus:translate-y-0"
     >
       Skip to content
     </a>
