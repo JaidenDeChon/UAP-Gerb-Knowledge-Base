@@ -81,6 +81,35 @@ export function persistDock(rect: DockRect, minimised: boolean): void {
 }
 
 /**
+ * Whatever had focus when the dock was opened (a cue, a play button). Closing
+ * the dock unmounts the control that had focus, so focus goes back here
+ * instead of falling to <body>. A plain variable, not useState: DOM nodes
+ * aren't serialisable and only ever exist on the client.
+ */
+let opener: HTMLElement | null = null
+
+/** Root class of WikiVideoDock, used to tell whether focus is inside it. */
+const DOCK_SELECTOR = '.ufo-dock'
+
+function returnFocus(): void {
+  const target = opener?.isConnected ? opener : null
+  opener = null
+  if (target) {
+    target.focus()
+    return
+  }
+  // The opener went away (navigation, re-render): land on <main> instead,
+  // focusable just for this one move.
+  const main = document.querySelector('main')
+  if (!main) return
+  if (!main.hasAttribute('tabindex')) {
+    main.setAttribute('tabindex', '-1')
+    main.addEventListener('blur', () => main.removeAttribute('tabindex'), { once: true })
+  }
+  main.focus()
+}
+
+/**
  * The app-global video dock. Mounted once in the default layout, so playback
  * survives navigation between wiki notes.
  */
@@ -115,6 +144,13 @@ export function useVideoDock() {
   }
 
   function open(opts: { videoId: string, title?: string, at?: number }): void {
+    if (import.meta.client) {
+      const active = document.activeElement
+      // Switching video from inside the dock keeps the original opener.
+      if (active instanceof HTMLElement && active !== document.body && !active.closest(DOCK_SELECTOR)) {
+        opener = active
+      }
+    }
     videoId.value = opts.videoId
     if (opts.title) title.value = opts.title
     visible.value = true
@@ -123,11 +159,15 @@ export function useVideoDock() {
   }
 
   function close(): void {
+    // Only pull focus back if it was in the dock, which is about to unmount.
+    const hadFocus = import.meta.client && !!document.activeElement?.closest(DOCK_SELECTOR)
     visible.value = false
     videoId.value = null
     pendingSeek.value = null
     currentTime.value = 0
     playing.value = false
+    if (hadFocus) nextTick(returnFocus)
+    else opener = null
   }
 
   function toggleMinimise(): void {

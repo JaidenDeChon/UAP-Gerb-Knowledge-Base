@@ -57,13 +57,21 @@
   --secondary: 210 40% 96.1%;
   --secondary-foreground: 222.2 47.4% 11.2%;
   --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  /* 44%, not the scale's 46.9%: at 46.9% it measured 4.34:1 on --muted
+     (kbd hints, table headers, tinted panels), under the 4.5:1 AA floor.
+     44% measures 4.81:1 on --muted and 5.27:1 on white. */
+  --muted-foreground: 215.4 16.3% 44%;
   --accent: 210 40% 96.1%;
   --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
+  /* 45%, not 60.2%: as text on white the brighter red measured 3.76:1 and
+     white on it 3.59:1, both under 4.5:1. 45% gives 5.42:1 and 5.17:1. */
+  --destructive: 0 84.2% 45%;
   --destructive-foreground: 210 40% 98%;
   --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
+  /* Text-field borders need 3:1 against the page (WCAG 1.4.11), unlike
+     --border, which only separates surfaces. Each theme's --input is the
+     lightest step of its border hue that clears 3:1 on --background and --card. */
+  --input: 214.3 31.8% 60%;
   --ring: 142.1 76.2% 36.3%;
   --graph-node: 142.1 76.2% 36.3%;
   --graph-edge: 215.4 16.3% 46.9%;
@@ -106,7 +114,7 @@
   --destructive: 0 62.8% 40%;
   --destructive-foreground: 0 0% 98%;
   --border: 0 0% 15%;
-  --input: 0 0% 15%;
+  --input: 0 0% 38%;
   --ring: 142.4 71.8% 40%;
   --graph-node: 142.1 70.6% 45.3%;
   --graph-edge: 0 0% 45%;
@@ -143,7 +151,7 @@
   --destructive: 0 55% 45%;
   --destructive-foreground: 0 0% 98%;
   --border: 0 0% 22%;
-  --input: 0 0% 22%;
+  --input: 0 0% 44%;
   --ring: 142 55% 40%;
   --graph-node: 142 64% 47%;
   --graph-edge: 0 0% 50%;
@@ -169,20 +177,24 @@
   --card-foreground: 28 25% 18%;
   --popover: 40 42% 96%;
   --popover-foreground: 28 25% 18%;
-  --primary: 142 55% 32%;
+  /* 29%, not 32%: sepia's primary is the link and kicker colour, and at 32%
+     it measured 4.49:1 on the page and 3.96:1 on its own 10% tint. 29%
+     gives 5.25:1 and 4.58:1. --ring and --graph-node follow it. */
+  --primary: 142 55% 29%;
   --primary-foreground: 40 42% 96%;
   --secondary: 38 30% 88%;
   --secondary-foreground: 28 25% 22%;
   --muted: 38 30% 88%;
-  --muted-foreground: 30 14% 42%;
+  /* 38%, not 42%: 42% measured 4.02:1 on sepia's --muted. 38% gives 4.70:1. */
+  --muted-foreground: 30 14% 38%;
   --accent: 38 30% 88%;
   --accent-foreground: 28 25% 22%;
   --destructive: 5 65% 45%;
   --destructive-foreground: 40 42% 96%;
   --border: 36 22% 82%;
-  --input: 36 22% 82%;
-  --ring: 142 55% 32%;
-  --graph-node: 142 55% 32%;
+  --input: 36 22% 50%;
+  --ring: 142 55% 29%;
+  --graph-node: 142 55% 29%;
   --graph-edge: 30 14% 50%;
   --graph-cat-people: 4 50% 50%;
   --graph-cat-locations: 75 55% 31%;
@@ -255,6 +267,13 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 280ms;
+  /* Tailwind's `duration-*` utilities read --transition-duration-*, not
+     --duration-*. Without these three, `duration-fast` / `duration-base` /
+     `duration-slow` in templates generated no CSS at all and every such
+     transition ran at Tailwind's 150ms default. */
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
 
   /* Override Tailwind's type scale so its utilities equal the DS scale and
      var(--text-sm) stays 14px (same namespace — this resolves the collision). */
@@ -264,6 +283,18 @@
   --text-sm--line-height: 20px;
   --text-base: 16px;
   --text-base--line-height: 28px;
+
+  /* Type roles below text-xs and between xs and sm (docs/design/design-system.md,
+     "Typography"). The UI uses these sizes in ~150 places as one-off
+     text-[10px] / text-[11px] / text-[13px] values; new code uses the role. */
+  --text-micro: 10px;
+  --text-micro--line-height: 14px;
+  --text-micro--letter-spacing: 0.1em;
+  --text-label: 11px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.08em;
+  --text-ui: 13px;
+  --text-ui--line-height: 20px;
 
   /* Sidebar folder disclosure (reka-ui collapsible). */
   --animate-collapse-down: collapse-down var(--duration-base) var(--ease-standard);
@@ -317,6 +348,20 @@
 
   --ring-width: 2px;
   --ring-offset: 2px;
+
+  /* App-level stacking layers (docs/design/design-system.md, "Z-index").
+     Stacking inside one component (0-4) stays local. Popovers, tooltips,
+     menus and dialogs come from components/ui at Tailwind's z-50 and are
+     portalled to the end of <body>, so at the same level they paint above
+     the drawer; the drawer must never sit higher than they do. */
+  --z-veil: 9;
+  --z-loader: 10;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-dock: 40;
+  --z-scrim: 45;
+  --z-drawer: 50;
+  --z-overlay: 50;
 }
 
 /* ============================================================
@@ -352,10 +397,13 @@
     transition: color var(--dur-fast) var(--ease-standard),
       opacity var(--dur-fast) var(--ease-standard);
   }
+  /* No opacity on hover: at 0.8 the link text fell to 3.58:1 (light) and
+     3.20:1 (sepia). Prose links carry a resting underline (ProseA), because
+     in the dark, dim and sepia themes --primary is under 3:1 against body
+     text, so colour alone can't mark a link (WCAG 1.4.1). */
   .prose-ufo a:hover,
   a[data-wiki-link]:hover {
     color: hsl(var(--primary));
-    opacity: 0.8;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
@@ -376,8 +424,13 @@
     background-clip: content-box;
   }
 
+  /* The ring is a box-shadow, so it follows border-radius. A transparent
+     outline rides along: forced-colors modes (Windows High Contrast) drop
+     box-shadows but paint outlines in the system colour, so focus stays
+     visible there too. See docs/development/accessibility.md, "Focus". */
   :focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: 0 0 0 var(--ring-offset) hsl(var(--background)),
       0 0 0 calc(var(--ring-offset) + var(--ring-width)) hsl(var(--ring));
   }
@@ -422,6 +475,17 @@
 @keyframes ds-pop-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Reduced motion for the UI primitives (dialogs, popovers, hover cards,
+   tooltips, menus): tw-animate-css's enter/exit zoom and slide don't check
+   the preference themselves. With no animation, reka's presence logic
+   mounts and unmounts at once. */
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-in"],
+  [class*="animate-out"] {
+    animation: none !important;
+  }
 }
 
 /* ============================================================
@@ -506,7 +570,7 @@ html[data-sidebar='rail'] {
 .ufo-loading-mark {
   --ufo-rail: 0px;
   position: fixed;
-  z-index: 10;
+  z-index: var(--z-loader);
   top: calc(56px + (100dvh - 56px) / 2);
   left: calc(var(--ufo-rail) + (100vw - var(--ufo-rail)) / 2);
   width: min(440px, calc((100vw - var(--ufo-rail)) * 0.88));
@@ -557,7 +621,7 @@ html:not([data-page-loading]):not([data-page-revealing]) .ufo-loading-mark * {
   --ufo-rail: 0px;
   display: none;
   position: fixed;
-  z-index: 9;
+  z-index: var(--z-veil);
   top: 56px;
   right: 0;
   bottom: 0;

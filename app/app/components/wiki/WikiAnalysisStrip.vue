@@ -14,7 +14,7 @@ const published = computed(() => formatDay(props.meta.date))
 </script>
 
 <template>
-  <section class="ufo-analysis-strip mb-7" aria-label="About this analysis">
+  <div class="ufo-analysis-strip mb-7">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <AnalysisMarks :kind="meta.kind" :confidence="meta.confidence" :novelty="meta.novelty" />
       <time
@@ -29,7 +29,7 @@ const published = computed(() => formatDay(props.meta.date))
       Found and written by an AI research agent working from the knowledge base, and checked against the
       video transcripts.
     </p>
-  </section>
+  </div>
 </template>
 
 <style scoped>

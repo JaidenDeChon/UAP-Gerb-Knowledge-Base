@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Category, GraphEdge, GraphNode, GraphPayload } from '#shared/types/wiki'
-import { ArrowLeft, ArrowUpRight, Key, Maximize2, Play, Search, SlidersHorizontal, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, Key, Maximize2, Minus, Play, Plus, Search, SlidersHorizontal, X } from '@lucide/vue'
 import { useLocalStorage } from '@vueuse/core'
-import { type Bounds, buildAdjacency, fanLayout, fitView } from '~/utils/graph'
+import { type Bounds, buildAdjacency, clamp, fanLayout, fitView, MAX_ZOOM, MIN_ZOOM } from '~/utils/graph'
 import { CATEGORY_COLOR_VAR, CATEGORY_LEGEND_ORDER, nodeRadius, readCategoryColors, readGraphPalette, type GraphPalette } from '~/utils/graphLab'
 import { gridStep, LabelGrid, labelMinZoom, searchNodes } from '~/utils/siteMap'
 
@@ -117,6 +117,7 @@ let geomDirty = false // node positions moved (sim tick, filter change)
 let fanDirty = false
 let hoverPos: { x: number, y: number } | null = null
 let reducedMotion = false
+let wasPulsing = false
 
 /* ---------------------------------------------------------------- filters -- */
 
@@ -239,6 +240,9 @@ const listHover = shallowRef<number | null>(null)
 
 /** The camera should glide to the fan once the next pin is laid out. */
 let flyPending = false
+/** When the current pin opened: its sonar and link pulses stop PULSE_MS later (WCAG 2.2.2). */
+let pinnedAt = 0
+const PULSE_MS = 5000
 /** Pan the camera is gliding toward, or null. */
 let fly: { x: number, y: number, k: number } | null = null
 
@@ -253,6 +257,7 @@ function setPin(i: number | null, walk = false): void {
   else if (walk && pinned.value != null) trail.value = [...trail.value, pinned.value].slice(-40)
   else if (!walk) trail.value = []
   pinned.value = i
+  pinnedAt = performance.now()
   listHover.value = null
   flyPending = i != null
   focusDirty = true
@@ -265,6 +270,7 @@ function goBack(): void {
   const prev = t[t.length - 1]!
   trail.value = t.slice(0, -1)
   pinned.value = prev
+  pinnedAt = performance.now()
   listHover.value = null
   flyPending = true
   focusDirty = true
@@ -304,6 +310,25 @@ const camera = useMapCamera(containerRef, {
   // without letting the map vanish into a speck.
   minZoom: () => overviewK > 0 ? overviewK * 0.2 : 0,
 })
+
+/** Zoom step for the + / - buttons, about the centre of the view. */
+const ZOOM_STEP = 1.5
+
+/** Button zoom, for readers without a wheel or pinch. Same clamp as the camera's wheel zoom. */
+function zoomBy(factor: number): void {
+  const { w, h } = camera.size.value
+  const cur = camera.k.value
+  const floorK = Math.max(MIN_ZOOM, overviewK > 0 ? overviewK * 0.2 : MIN_ZOOM)
+  const next = clamp(cur * factor, Math.min(floorK, cur), MAX_ZOOM)
+  if (next === cur) return
+  const cx = w / 2
+  const cy = h / 2
+  const gx = (cx - camera.pan.value.x) / cur
+  const gy = (cy - camera.pan.value.y) / cur
+  camera.pan.value = { x: cx - gx * next, y: cy - gy * next }
+  camera.k.value = next
+  camera.userAdjusted.value = true
+}
 
 function hitTest(sx: number, sy: number): number | null {
   const src: any = simNodes ?? payload.value?.nodes
@@ -351,6 +376,15 @@ watch(query, () => {
   activeResult.value = 0
 })
 
+const listboxId = useId()
+const listOpen = computed(() => query.value !== '' && searchFocused.value)
+/** Text of the always-mounted status line under the search box. */
+const searchStatus = computed(() => {
+  if (!query.value) return ''
+  const n = results.value.length
+  return n ? `${n} matching ${n === 1 ? 'page' : 'pages'}` : 'No page by that name.'
+})
+
 /** Lift whichever filter is hiding `i`, so a search hit is always reachable. */
 function reveal(i: number): void {
   const n = payload.value?.nodes[i]
@@ -365,7 +399,6 @@ function chooseResult(n: GraphNode): void {
   reveal(n.i)
   setPin(n.i, true)
   query.value = ''
-  searchInputRef.value?.blur()
 }
 
 function onSearchKey(e: KeyboardEvent): void {
@@ -393,7 +426,8 @@ function onWindowKey(e: KeyboardEvent): void {
   const t = e.target as HTMLElement | null
   const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return
-  if (e.key === '/') {
+  // Single-key shortcut, so only live while focus is inside the map (WCAG 2.1.4).
+  if (e.key === '/' && t && containerRef.value?.contains(t)) {
     e.preventDefault()
     searchInputRef.value?.focus()
   }
@@ -437,6 +471,24 @@ const pinInfo = computed(() => {
       })),
   }
 })
+
+const pinCardRef = ref<HTMLElement | null>(null)
+const pinHeadingRef = ref<HTMLElement | null>(null)
+const pinHeadingId = useId()
+
+// A pin change re-renders the card under the control that caused it (a picked
+// neighbour, Back and Close all unmount), which drops keyboard focus to
+// <body>. Re-home it: onto the new pin's heading, or the search box once the
+// card closes. Runs pre-flush, while the old card is still in the DOM.
+watch(pinned, async (i) => {
+  const card = pinCardRef.value
+  if (!card || !card.contains(document.activeElement)) return
+  await nextTick()
+  const a = document.activeElement
+  if (a && a !== document.body && a.isConnected) return
+  if (i != null) pinHeadingRef.value?.focus({ preventScroll: true })
+  else searchInputRef.value?.focus({ preventScroll: true })
+}, { flush: 'pre' })
 
 const backLabel = computed(() => {
   const t = trail.value
@@ -1071,6 +1123,8 @@ async function initPixi(): Promise<void> {
   el.appendChild(app.canvas)
   app.canvas.style.position = 'absolute'
   app.canvas.style.inset = '0'
+  app.canvas.setAttribute('role', 'img')
+  app.canvas.setAttribute('aria-label', 'Graph of every page and how they link. Use the "Find a page on the map" search to pick a page and list its links.')
 
   // Installed once per session and kept: uninstalling trips a canvas-pool bug
   // in Pixi, and a glyph atlas is cheap to leave cached for the next visit.
@@ -1213,7 +1267,9 @@ function applyPalette(): void {
   if (p && catColors) nodeTint = p.nodes.map(n => catColors![n.c])
   edgesG.tint = palette.edge
   for (const t of labels) if (t) t.tint = palette.foreground
-  if (catColors) for (const [c, t] of titles) t.tint = catColors[c]
+  // Titles in the foreground colour: several category colours are too light
+  // for small text on the background.
+  for (const t of titles.values()) t.tint = palette.foreground
   const bg = Number.parseInt(palette.background.slice(1, 7), 16)
   const lum = (0.299 * ((bg >> 16) & 255) + 0.587 * ((bg >> 8) & 255) + 0.114 * (bg & 255)) / 255
   darkBg = lum < 0.5
@@ -1306,7 +1362,13 @@ function update(ticker?: any): void {
     }
   }
 
-  const pulsing = spreadMode && !reducedMotion
+  const pulsing = spreadMode && !reducedMotion && now - pinnedAt < PULSE_MS
+  // One more focus repaint when the pulses stop, so none freezes mid-flight.
+  if (wasPulsing && !pulsing) {
+    focusDirty = true
+    dirty = true
+  }
+  wasPulsing = pulsing
   const animating = (spreadActive.size > 0 && !spreadSettled) || fadingNodes.size > 0 || revealing
     || blurCurrent !== blurTarget || fly != null || pulsing
   if (animating) dirty = true
@@ -1717,8 +1779,8 @@ onBeforeUnmount(() => {
       touchAction: 'none',
       backgroundImage: 'radial-gradient(circle, hsl(var(--foreground) / 0.11) 1px, transparent 1.4px)',
     }"
-    role="application"
-    aria-label="Site map: every page in the knowledge base and how they link"
+    role="region"
+    aria-label="Site map"
     @pointerdown="camera.handlers.onPointerDown"
     @pointermove="camera.handlers.onPointerMove"
     @pointerup="camera.handlers.onPointerUp"
@@ -1739,7 +1801,8 @@ onBeforeUnmount(() => {
       v-for="plate in neighbourPlates"
       :key="plate.i"
       :ref="setPlateRef(plate.i)"
-      class="pointer-events-none absolute left-0 top-0 z-10 flex select-none items-center gap-1.5 whitespace-nowrap rounded-md border border-border/50 bg-background/60 px-2 py-0.5 backdrop-blur-xl"
+      aria-hidden="true"
+      class="pointer-events-none absolute left-0 top-0 z-10 flex select-none items-center gap-1.5 whitespace-nowrap rounded-md border border-border/50 bg-background/85 px-2 py-0.5 backdrop-blur-xl"
       style="will-change: transform; opacity: 0"
     >
       <span class="size-1.5 shrink-0 rounded-full" :style="{ background: `hsl(var(${plate.cssVar}))` }" />
@@ -1750,7 +1813,8 @@ onBeforeUnmount(() => {
     <div
       v-show="hoverIndex != null"
       ref="hoverPanelRef"
-      class="pointer-events-none absolute left-0 top-0 z-10 select-none whitespace-nowrap rounded-lg border border-border/50 bg-background/70 px-2.5 py-1 text-center backdrop-blur-xl"
+      aria-hidden="true"
+      class="pointer-events-none absolute left-0 top-0 z-10 select-none whitespace-nowrap rounded-lg border border-border/50 bg-background/85 px-2.5 py-1 text-center backdrop-blur-xl"
       style="will-change: transform"
     >
       <div class="font-sans text-xs font-medium text-foreground">
@@ -1764,25 +1828,36 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Search, top left. -->
+    <!-- Search results are announced here; mounted before any query so the
+         text change is what gets read. -->
+    <p class="sr-only" role="status">
+      {{ searchStatus }}
+    </p>
+
+    <!-- Search, top left. Above the pinned card, which would cover its results. -->
     <div
       v-if="ready"
-      class="absolute left-4 top-4 z-20 w-[min(20rem,calc(100%-5.5rem))]"
+      class="absolute left-4 top-4 z-30 w-[min(20rem,calc(100%-5.5rem))]"
       @pointerdown.stop
       @pointermove.stop
       @pointerup.stop
       @pointerenter="clearNodeHover"
       @wheel.stop
     >
-      <div class="flex items-center gap-2 rounded-lg border border-border/50 bg-background/70 px-2.5 backdrop-blur-xl focus-within:border-primary/60">
-        <Search :size="14" class="shrink-0 text-muted-foreground" />
+      <div class="flex items-center gap-2 rounded-lg border border-input bg-background/90 px-2.5 backdrop-blur-xl focus-within:border-primary/60">
+        <Search :size="14" class="shrink-0 text-muted-foreground" aria-hidden="true" />
         <input
           ref="searchInputRef"
           v-model="query"
           type="search"
+          role="combobox"
           placeholder="Find a page on the map"
           aria-label="Find a page on the map"
-          class="h-9 min-w-0 flex-1 bg-transparent font-sans text-[13px] text-foreground outline-none placeholder:text-muted-foreground"
+          aria-autocomplete="list"
+          :aria-expanded="listOpen && results.length > 0"
+          :aria-controls="listboxId"
+          :aria-activedescendant="listOpen && results.length ? `${listboxId}-${activeResult}` : undefined"
+          class="h-9 min-w-0 flex-1 bg-transparent font-sans text-[13px] text-foreground outline-hidden placeholder:text-muted-foreground"
           @keydown="onSearchKey"
           @focus="searchFocused = true"
           @blur="searchFocused = false"
@@ -1792,36 +1867,47 @@ onBeforeUnmount(() => {
           class="hidden rounded border border-border/60 px-1.5 font-mono text-[10px] text-muted-foreground sm:inline"
         >/</kbd>
       </div>
+      <!-- Options take no focus: the input keeps it (mousedown.prevent) and
+           arrows move aria-activedescendant. Click picks, for pointers and AT. -->
       <ul
-        v-if="query && searchFocused"
+        v-if="listOpen && results.length"
+        :id="listboxId"
+        role="listbox"
+        aria-label="Matching pages"
         class="mt-1.5 overflow-hidden rounded-lg border border-border/50 bg-background/85 py-1 backdrop-blur-xl"
       >
         <li
           v-for="(n, idx) in results"
+          :id="`${listboxId}-${idx}`"
           :key="n.i"
+          role="option"
+          :aria-selected="idx === activeResult"
+          class="flex w-full cursor-pointer items-center gap-2 px-2.5 py-1.5 text-left font-sans text-[13px]"
+          :class="idx === activeResult ? 'bg-accent text-foreground' : 'text-foreground/90'"
+          @mousedown.prevent
+          @click="chooseResult(n)"
+          @mouseenter="activeResult = idx"
         >
-          <button
-            type="button"
-            class="flex w-full items-center gap-2 px-2.5 py-1.5 text-left font-sans text-[13px]"
-            :class="idx === activeResult ? 'bg-accent text-foreground' : 'text-foreground/90'"
-            @mousedown.prevent="chooseResult(n)"
-            @mouseenter="activeResult = idx"
-          >
-            <span class="size-2 shrink-0 rounded-full" :style="{ background: `hsl(var(${CATEGORY_COLOR_VAR[n.c]}))` }" />
-            <span class="min-w-0 flex-1 truncate">{{ n.l }}</span>
-            <span class="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">{{ n.d }}</span>
-          </button>
-        </li>
-        <li v-if="!results.length" class="px-2.5 py-1.5 font-sans text-[13px] text-muted-foreground">
-          No page by that name.
+          <span class="size-2 shrink-0 rounded-full" :style="{ background: `hsl(var(${CATEGORY_COLOR_VAR[n.c]}))` }" />
+          <span class="min-w-0 flex-1 truncate">{{ n.l }}</span>
+          <span class="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">{{ n.d }}</span>
         </li>
       </ul>
+      <p
+        v-else-if="listOpen"
+        class="mt-1.5 rounded-lg border border-border/50 bg-background/85 px-2.5 py-2.5 font-sans text-[13px] text-muted-foreground backdrop-blur-xl"
+      >
+        No page by that name.
+      </p>
     </div>
 
     <!-- Pinned node card: bottom-left on wide screens, a bottom sheet on phones. -->
     <div
       v-if="pinInfo"
-      class="absolute inset-x-3 bottom-3 z-20 flex max-h-[42%] flex-col rounded-xl border border-border/50 bg-background/75 shadow-lg backdrop-blur-xl md:inset-x-auto md:bottom-4 md:left-4 md:top-[4.5rem] md:max-h-none md:w-80"
+      ref="pinCardRef"
+      role="region"
+      :aria-labelledby="pinHeadingId"
+      class="absolute inset-x-3 bottom-3 z-20 flex max-h-[42%] flex-col rounded-xl border border-border/50 bg-background/90 shadow-lg backdrop-blur-xl md:inset-x-auto md:bottom-4 md:left-4 md:top-[4.5rem] md:max-h-none md:w-80"
       @pointerdown.stop
       @pointermove.stop
       @pointerup.stop
@@ -1835,10 +1921,11 @@ onBeforeUnmount(() => {
             v-if="trail.length"
             type="button"
             :title="`Back to ${backLabel}`"
+            :aria-label="`Back to ${backLabel}`"
             class="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground hover:bg-accent hover:text-foreground"
             @click="goBack"
           >
-            <ArrowLeft :size="12" class="shrink-0" />
+            <ArrowLeft :size="12" class="shrink-0" aria-hidden="true" />
             <span class="truncate normal-case tracking-normal">{{ backLabel }}</span>
           </button>
           <span
@@ -1854,10 +1941,15 @@ onBeforeUnmount(() => {
             class="-mr-1 ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             @click="setPin(null)"
           >
-            <X :size="13" />
+            <X :size="13" aria-hidden="true" />
           </button>
         </div>
-        <h2 class="mt-1.5 font-sans text-base font-semibold leading-snug text-foreground">
+        <h2
+          :id="pinHeadingId"
+          ref="pinHeadingRef"
+          tabindex="-1"
+          class="mt-1.5 font-sans text-base font-semibold leading-snug text-foreground"
+        >
           {{ pinInfo.node.l }}
         </h2>
         <p class="mt-0.5 font-sans text-xs text-muted-foreground">
@@ -1866,7 +1958,7 @@ onBeforeUnmount(() => {
           </template>
         </p>
         <p class="mt-1.5 font-sans text-[11px] leading-4 text-muted-foreground">
-          Click a linked node to explore it. Click this one again to open its page.
+          Pick a linked page below to explore it. Open page opens this one.
         </p>
         <button
           type="button"
@@ -1874,7 +1966,7 @@ onBeforeUnmount(() => {
           @click="openNode(pinInfo.node.i)"
         >
           Open page
-          <ArrowUpRight :size="14" />
+          <ArrowUpRight :size="14" aria-hidden="true" />
         </button>
       </div>
       <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
@@ -1922,14 +2014,14 @@ onBeforeUnmount(() => {
         v-if="!legendOpen"
         type="button"
         aria-label="Show the map key"
-        class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-background/60 text-muted-foreground backdrop-blur-xl transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
+        class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-background/90 text-muted-foreground backdrop-blur-xl transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
         @click="legendOpen = true"
       >
-        <Key :size="15" />
+        <Key :size="15" aria-hidden="true" />
       </button>
       <div
         v-else
-        class="w-[216px] shrink-0 rounded-lg border border-border/50 bg-background/60 p-2.5 backdrop-blur-xl"
+        class="w-[216px] shrink-0 rounded-lg border border-border/50 bg-background/90 p-2.5 backdrop-blur-xl"
         @pointerleave="catFocus = null"
       >
         <div class="mb-1 flex items-center justify-between pl-1">
@@ -1942,7 +2034,7 @@ onBeforeUnmount(() => {
             class="-mr-0.5 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             @click="closeLegend"
           >
-            <X :size="13" />
+            <X :size="13" aria-hidden="true" />
           </button>
         </div>
         <ul class="flex flex-col gap-px">
@@ -1952,10 +2044,11 @@ onBeforeUnmount(() => {
               role="switch"
               :aria-checked="!entry.hidden"
               :title="entry.hidden ? `Show ${entry.c}` : `Hide ${entry.c}`"
-              class="flex w-full items-center gap-2 rounded-sm px-1 py-0.5 text-left font-mono text-[11px] leading-4 transition-colors duration-fast ease-standard hover:bg-accent/60"
-              :class="entry.hidden ? 'opacity-45' : ''"
+              class="flex w-full items-center gap-2 rounded-sm px-1 py-1 text-left font-mono text-[11px] leading-4 transition-colors duration-fast ease-standard hover:bg-accent/60"
               @click="toggleCat(entry.c)"
               @pointerenter="catFocus = entry.hidden ? null : entry.c"
+              @focus="catFocus = entry.hidden ? null : entry.c"
+              @blur="catFocus = null"
             >
               <span
                 class="size-2.5 shrink-0 rounded-full border-2"
@@ -1987,14 +2080,14 @@ onBeforeUnmount(() => {
         v-if="!controlsOpen"
         type="button"
         aria-label="Show the view controls"
-        class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-background/60 text-muted-foreground backdrop-blur-xl transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
+        class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/50 bg-background/90 text-muted-foreground backdrop-blur-xl transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
         @click="controlsOpen = true"
       >
-        <SlidersHorizontal :size="15" />
+        <SlidersHorizontal :size="15" aria-hidden="true" />
       </button>
       <div
         v-else
-        class="w-[216px] shrink-0 rounded-lg border border-border/50 bg-background/60 p-3 backdrop-blur-xl"
+        class="w-[216px] shrink-0 rounded-lg border border-border/50 bg-background/90 p-3 backdrop-blur-xl"
       >
         <div class="mb-2 flex items-center justify-between">
           <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
@@ -2006,7 +2099,7 @@ onBeforeUnmount(() => {
             class="-mr-1 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             @click="controlsOpen = false"
           >
-            <X :size="13" />
+            <X :size="13" aria-hidden="true" />
           </button>
         </div>
 
@@ -2036,13 +2129,15 @@ onBeforeUnmount(() => {
           @click="labelsOn = !labelsOn"
         >
           <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Labels</span>
+          <!-- Off: outlined track and a solid knob, so the switch reads against
+               the card (bg-input alone was ~1.3:1). -->
           <span
-            class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-sm transition-colors duration-fast ease-standard"
-            :class="labelsOn ? 'bg-primary' : 'bg-input'"
+            class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-sm border transition-colors duration-fast ease-standard"
+            :class="labelsOn ? 'border-primary bg-primary' : 'border-muted-foreground/70 bg-transparent'"
           >
             <span
-              class="inline-block size-4 rounded-sm bg-background shadow-sm transition-transform duration-fast ease-standard"
-              :class="labelsOn ? 'translate-x-[18px]' : 'translate-x-0.5'"
+              class="inline-block size-4 rounded-sm shadow-sm transition-transform duration-fast ease-standard"
+              :class="labelsOn ? 'translate-x-[17px] bg-background' : 'translate-x-px bg-muted-foreground'"
             />
           </span>
         </button>
@@ -2050,10 +2145,28 @@ onBeforeUnmount(() => {
         <div class="mt-3 grid grid-cols-2 gap-1.5">
           <button
             type="button"
+            aria-label="Zoom out"
+            title="Zoom out"
+            class="inline-flex items-center justify-center rounded-md border border-border/50 py-1.5 text-muted-foreground transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
+            @click="zoomBy(1 / ZOOM_STEP)"
+          >
+            <Minus :size="14" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Zoom in"
+            title="Zoom in"
+            class="inline-flex items-center justify-center rounded-md border border-border/50 py-1.5 text-muted-foreground transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
+            @click="zoomBy(ZOOM_STEP)"
+          >
+            <Plus :size="14" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             class="inline-flex items-center justify-center gap-1.5 rounded-md border border-border/50 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
             @click="fitAll"
           >
-            <Maximize2 :size="12" />
+            <Maximize2 :size="12" aria-hidden="true" />
             Fit
           </button>
           <button
@@ -2061,7 +2174,7 @@ onBeforeUnmount(() => {
             class="inline-flex items-center justify-center gap-1.5 rounded-md border border-border/50 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors duration-fast ease-standard hover:bg-accent hover:text-foreground"
             @click="replay"
           >
-            <Play :size="12" />
+            <Play :size="12" aria-hidden="true" />
             Replay
           </button>
         </div>

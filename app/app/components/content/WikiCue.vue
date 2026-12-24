@@ -80,7 +80,7 @@ function go(): void {
     :aria-label="ariaLabel"
     @click="go"
   >
-    <Play class="size-2.5" />
+    <Play class="size-2.5" aria-hidden="true" />
     <span>{{ isApprox ? '~' : '' }}{{ label }}</span>
   </button>
 </template>
@@ -90,6 +90,8 @@ function go(): void {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  /* 24px: the WCAG 2.5.8 minimum target height. */
+  min-height: 24px;
   padding: 2px 7px 2px 6px;
   border: 1px solid hsl(var(--border));
   border-radius: var(--radius-sm);
@@ -111,8 +113,9 @@ function go(): void {
   transition: color var(--dur-fast) var(--ease-standard);
 }
 .ufo-cue:hover {
+  /* Text stays --foreground: --primary on this wash falls under 4.5:1. The
+     border and the icon carry the hover. */
   border-color: hsl(var(--primary));
-  color: hsl(var(--primary));
   background: hsl(var(--primary) / 0.16);
   transform: translateY(-1px);
 }

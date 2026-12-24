@@ -6,13 +6,13 @@ const props = defineProps<{ analysis: AnalysisCard }>()
 
 const published = computed(() => formatDay(props.analysis.date))
 
-/** "Draws on 3 videos · 7 entries". */
+/** "Draws on 3 videos, 7 entries" (a comma, not ' · ', which is read aloud). */
 const reach = computed(() => {
   const { videoCount, entityCount } = props.analysis
   const parts: string[] = []
   if (videoCount) parts.push(`${videoCount} ${videoCount === 1 ? 'video' : 'videos'}`)
   if (entityCount) parts.push(`${entityCount} ${entityCount === 1 ? 'entry' : 'entries'}`)
-  return parts.length ? `Draws on ${parts.join(' · ')}` : ''
+  return parts.length ? `Draws on ${parts.join(', ')}` : ''
 })
 </script>
 

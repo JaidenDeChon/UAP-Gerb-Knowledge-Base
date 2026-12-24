@@ -1,0 +1,76 @@
+# Before and after screenshots on every PR that changes the UI, posted into the
+# PR description, plus a ready-for-merge label once every other check passes.
+# Pages, widths, themes and sign-in live in .github/ui-screenshots.json.
+# The steps live in JaidenDeChon/PR-audits-and-workflows (ui-screenshots/);
+# change them there, not here.
+name: UI screenshots
+
+on:
+  pull_request:
+    # labeled: adding the needs-screenshots label takes them again, without a push.
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    # Keep in step with the files that can change what a page looks like.
+    paths:
+      - "**/*.vue"
+      - "**/*.svelte"
+      - "**/*.tsx"
+      - "**/*.jsx"
+      - "**/*.html"
+      - "**/*.css"
+      - "**/*.scss"
+      - "**/app.config.*"
+      - "**/tailwind.config.*"
+      - "**/nuxt.config.*"
+      - "**/vite.config.*"
+      - "app/public/**"
+      - "UAP Gerb Knowledge Base/**"
+      - ".github/ui-screenshots.json"
+      - ".github/workflows/ui-screenshots.yml"
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number to screenshot
+        required: true
+
+permissions:
+  contents: write        # pushes the images to the ui-screenshots branch
+  pull-requests: write   # writes the description and the ready label
+  issues: write          # the ready comment and label
+  checks: read
+  statuses: read
+
+concurrency:
+  group: ui-screenshots-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    name: UI screenshots
+    # Skip drafts and bot PRs (Dependabot can't write the description).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.draft == false && github.event.pull_request.user.type != 'Bot' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event.action != 'labeled' || github.event.label.name == 'needs-screenshots'))
+    # Playwright's Chromium doesn't support Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      # The server build holds the whole baked vault in memory (see app/netlify.toml).
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr) }}
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
+        with:
+          pr: ${{ inputs.pr }}
+          # Build mode: the published site can lag behind main, so the runner builds
+          # and serves the base and head commits itself and compares like with like.
+          mode: build
+          working_directory: app
+          install_command: bun install --frozen-lockfile
+          build_command: bun run build
+          start_command: node .output/server/index.mjs

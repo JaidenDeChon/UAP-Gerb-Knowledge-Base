@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
   /* SCROLL_INSET_TOP: the document scrolls under the sticky h-14 top bar. */
   top: 56px;
   /* Above the timeline's sticky axis (10), below the top bar and dock (40). */
-  z-index: 30;
+  z-index: var(--z-sticky);
   height: 0;
   pointer-events: none;
 }

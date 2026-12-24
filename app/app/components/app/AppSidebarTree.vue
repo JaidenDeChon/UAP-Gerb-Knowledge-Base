@@ -80,11 +80,12 @@ if (isRoot) {
       <NuxtLink
         v-if="item.type === 'note' && depth === 0 && navIcon(item.path)"
         :to="item.path"
+        :aria-current="isActive(item.path) ? 'page' : undefined"
         class="flex w-full items-center gap-1.5 px-3 pb-1 pt-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors hover:text-foreground"
         :class="isActive(item.path) ? 'text-foreground' : 'text-muted-foreground'"
       >
-        <span class="text-primary opacity-70">//</span>
-        <component :is="navIcon(item.path)" class="size-3.5 shrink-0" />
+        <span class="text-primary opacity-70" aria-hidden="true">//</span>
+        <component :is="navIcon(item.path)" class="size-3.5 shrink-0" aria-hidden="true" />
         <span class="flex-1 truncate text-left">{{ item.name }}</span>
       </NuxtLink>
 
@@ -92,15 +93,17 @@ if (isRoot) {
       <NuxtLink
         v-else-if="item.type === 'note'"
         :to="item.path"
+        :aria-current="isActive(item.path) ? 'page' : undefined"
         class="group relative flex w-full items-center gap-2.5 rounded-sm py-[7px] pr-3 font-sans text-sm transition-colors duration-fast ease-standard"
         :class="isActive(item.path) ? 'bg-accent font-semibold text-accent-foreground' : 'text-foreground hover:bg-accent'"
         :style="{ paddingLeft: `${indentPx}px` }"
       >
         <span
+          aria-hidden="true"
           class="absolute bottom-1 left-0 top-1 w-0.5 bg-primary transition-opacity duration-fast ease-standard"
           :class="isActive(item.path) ? 'opacity-100' : 'opacity-0'"
         />
-        <FileText class="size-4 shrink-0" :class="isActive(item.path) ? 'text-primary' : 'text-muted-foreground'" />
+        <FileText class="size-4 shrink-0" :class="isActive(item.path) ? 'text-primary' : 'text-muted-foreground'" aria-hidden="true" />
         <span class="flex-1 truncate">{{ item.name }}</span>
       </NuxtLink>
 
@@ -113,13 +116,14 @@ if (isRoot) {
         <CollapsibleTrigger
           class="flex w-full items-center gap-1.5 px-3 pb-1 pt-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:text-foreground"
         >
-          <span class="text-primary opacity-70">//</span>
-          <component :is="sectionIcon(item)" class="size-3.5 shrink-0" />
+          <span class="text-primary opacity-70" aria-hidden="true">//</span>
+          <component :is="sectionIcon(item)" class="size-3.5 shrink-0" aria-hidden="true" />
           <span class="flex-1 truncate text-left">{{ folderLabel(item) }}</span>
           <span class="font-mono text-[10px] font-semibold tracking-[0.06em] text-muted-foreground">{{ item.count }}</span>
           <ChevronRight
             class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-base ease-standard"
             :class="isExpanded(item.id) ? 'rotate-90' : ''"
+            aria-hidden="true"
           />
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -142,8 +146,9 @@ if (isRoot) {
           <ChevronRight
             class="size-4 shrink-0 text-muted-foreground transition-transform duration-base ease-standard"
             :class="isExpanded(item.id) ? 'rotate-90' : ''"
+            aria-hidden="true"
           />
-          <component :is="folderIcon(item)" class="size-4 shrink-0 text-muted-foreground" />
+          <component :is="folderIcon(item)" class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span class="flex-1 truncate">{{ item.name }}</span>
           <span class="font-mono text-[10px] font-semibold tracking-[0.06em] text-muted-foreground">{{ item.count }}</span>
         </CollapsibleTrigger>

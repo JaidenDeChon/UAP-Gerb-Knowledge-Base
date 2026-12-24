@@ -44,10 +44,14 @@ function page(direction: 1 | -1): void {
       <Button as-child variant="outline" size="sm" class="h-8 px-3 text-[11px]">
         <NuxtLink to="/videos">
           All videos
-          <ArrowRight class="size-3.5" />
+          <ArrowRight class="size-3.5" aria-hidden="true" />
         </NuxtLink>
       </Button>
     </div>
+
+    <!-- The skeleton is hidden from screen readers; this says what it means.
+         Always mounted, so only its text changes. -->
+    <p class="sr-only" role="status">{{ pending && !videos?.length ? 'Loading recent videos' : '' }}</p>
 
     <ul
       v-if="videos?.length"
@@ -75,7 +79,7 @@ function page(direction: 1 | -1): void {
         :disabled="arrivedState.left"
         @click="page(-1)"
       >
-        <ChevronLeft />
+        <ChevronLeft aria-hidden="true" />
       </Button>
       <Button
         variant="ghost"
@@ -85,7 +89,7 @@ function page(direction: 1 | -1): void {
         :disabled="arrivedState.right"
         @click="page(1)"
       >
-        <ChevronRight />
+        <ChevronRight aria-hidden="true" />
       </Button>
     </div>
   </section>
