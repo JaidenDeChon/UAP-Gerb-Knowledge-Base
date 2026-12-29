@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { TriangleAlert } from '@lucide/vue'
 import { useDiagramExport } from '~/composables/useDiagramExport'
 
 /**
@@ -47,7 +48,8 @@ const busy = exporter.busy
       @download="exporter.download"
       @view="exporter.view"
     />
-    <div class="ufo-diagram-scroll">
+    <!-- Focusable so a keyboard can scroll a diagram wider than the column. -->
+    <div class="ufo-diagram-scroll" tabindex="0" role="region" :aria-label="`${props.label}, scrolls sideways`">
       <div ref="sheet" class="ufo-diagram-sheet">
         <slot />
       </div>
@@ -56,6 +58,7 @@ const busy = exporter.busy
       {{ props.caption }}
     </figcaption>
     <p v-if="exporter.error.value" class="ufo-diagram-error" role="alert">
+      <TriangleAlert class="ufo-diagram-error-icon" aria-hidden="true" />
       {{ exporter.error.value }}
     </p>
 
@@ -100,9 +103,20 @@ const busy = exporter.busy
   color: hsl(var(--muted-foreground));
 }
 .ufo-diagram-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 6px;
   font-family: var(--font-sans);
   font-size: 12px;
+  /* Foreground text: --destructive as text fails 4.5:1 in dark and dim, so
+     only the icon carries the tone. */
+  color: hsl(var(--foreground));
+}
+.ufo-diagram-error-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
   color: hsl(var(--destructive));
 }
 </style>
