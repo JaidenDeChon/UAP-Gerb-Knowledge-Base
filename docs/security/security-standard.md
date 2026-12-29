@@ -73,6 +73,7 @@ Third-party origins the site may load: `www.youtube.com` and `s.ytimg.com` (vide
 4. A new dependency needs a reason in its PR. Flag packages that run install scripts, have little adoption, or are a near-typo of a popular name. `@nuxt/content` stays pinned to an exact version because its query endpoint is security-relevant (§3.3); bump it deliberately.
 5. Python tools used in CI are pinned with hashes (`.github/requirements/*.txt`, installed with `--require-hashes`).
 6. **Obsidian plugins are code.** Anything under `.obsidian/plugins/` runs on Jaiden's machine when the vault opens. A PR that changes it gets the same review as a script change.
+7. **Overrides are temporary and explained here**, because `package.json` can't hold comments. `app/package.json` forces `tar` to 8, the first major without the known path traversal and memory exhaustion advisories. `@mapbox/node-pre-gyp` (reached through `nuxt` > `nitropack` > `@vercel/nft`) still asks for 7. Its own pack and unpack commands don't work with `tar` 8, but the build only uses its path helpers, and nothing here runs those commands. Remove the override once `@mapbox/node-pre-gyp` accepts `tar` 8.
 
 ## 7. GitHub configuration and CI
 
