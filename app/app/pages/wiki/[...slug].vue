@@ -224,25 +224,33 @@ const articleClass = computed(() => hasRail.value
     <div :class="wrapperClass">
       <article :class="[articleClass, isFeature ? 'pt-6' : '']">
         <template v-if="!isFeature">
-          <nav class="mb-5 flex items-center gap-2 font-sans text-[13px] text-muted-foreground">
-            <NuxtLink to="/map" class="transition-colors hover:text-foreground">
-              Site map
-            </NuxtLink>
-            <ChevronRight class="size-3.5 shrink-0 opacity-60" />
-            <span>{{ category }}</span>
-            <template v-if="isTranscript && videoTitle">
-              <ChevronRight class="size-3.5 shrink-0 opacity-60" />
-              <span class="truncate">{{ videoTitle }}</span>
-            </template>
+          <nav aria-label="Breadcrumb" class="mb-5 font-sans text-[13px] text-muted-foreground">
+            <ol role="list" class="flex items-center gap-2">
+              <li>
+                <NuxtLink to="/map" class="transition-colors hover:text-foreground">
+                  Site map
+                </NuxtLink>
+              </li>
+              <li aria-hidden="true" class="flex">
+                <ChevronRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+              </li>
+              <li>{{ category }}</li>
+              <template v-if="isTranscript && videoTitle">
+                <li aria-hidden="true" class="flex">
+                  <ChevronRight class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+                </li>
+                <li class="min-w-0 truncate">{{ videoTitle }}</li>
+              </template>
+            </ol>
           </nav>
 
           <div class="mb-3.5 flex flex-wrap gap-2">
-            <Badge class="ufo-category-badge">{{ category }}</Badge>
+            <Badge>{{ category }}</Badge>
             <Badge v-for="tag in shownTags" :key="tag" variant="outline">
               {{ tag }}
             </Badge>
             <Badge v-if="extraTags > 0" variant="outline">
-              +{{ extraTags }}
+              +{{ extraTags }}<span class="sr-only"> more tags</span>
             </Badge>
           </div>
 
@@ -310,9 +318,11 @@ const articleClass = computed(() => hasRail.value
            be pinned inside an aside only as tall as the rail (component-kit
            gotcha 4b). The document scrolls under the h-14 header, so top-14
            pins it just below that. -->
-      <aside v-if="hasRail" class="hidden w-[200px] shrink-0 self-start pt-10 xl:sticky xl:top-14 xl:block">
+      <!-- A div, not an <aside>: the rail's own <nav aria-label="On this page">
+           is the landmark, and an unnamed complementary around it is noise. -->
+      <div v-if="hasRail" class="hidden w-[200px] shrink-0 self-start pt-10 xl:sticky xl:top-14 xl:block">
         <WikiTocRail :toc="page.body?.toc" />
-      </aside>
+      </div>
     </div>
   </div>
 </template>
@@ -381,7 +391,9 @@ const articleClass = computed(() => hasRail.value
   counter-increment: chapter;
 }
 .wiki-prose.is-feature :deep(h2)::before {
-  content: counter(chapter, decimal-leading-zero);
+  /* The "/ ''" gives the number empty alt text, so a screen reader reads
+     the heading as its words, not "zero one Background". */
+  content: counter(chapter, decimal-leading-zero) / '';
   display: block;
   margin-bottom: 6px;
   font-family: var(--font-mono);
@@ -443,29 +455,4 @@ const articleClass = computed(() => hasRail.value
   font-variant-emoji: text;
 }
 
-/*
- * The page-header category badge (`<Badge>{{ category }}</Badge>` above) is
- * the only default-variant (bg-primary/text-primary-foreground) `<Badge>` in
- * the app (every other usage passes `variant="outline"`) -- confirmed via
- * `grep -rn "<Badge" app/`. Measured directly with proper compositing
- * (bg-primary is fully opaque, so no alpha compositing needed, just the flat
- * WCAG ratio): the shared --primary-foreground token clears 4.5:1 against
- * --primary in `dark` (6.54:1), `dim`, and `sepia` (4.69:1), but only reaches
- * 3.00:1 in `light` -- --primary-foreground's near-white value (355.7 100%
- * 97.3%) is too light for light theme's --primary green (142.1 76.2% 36.3%,
- * a mid-lightness colour close to dark theme's own primary; even a switch to
- * pure white only reaches ~3.3:1 against it). Retuning --primary-foreground
- * itself would also move every default-variant Button (and Input) sitewide,
- * which is out of scope for a video-page restyle pass -- see also the
- * "Open mini-player" button's identical 3.00:1 in light, flagged but left
- * unfixed in the report. So this ONE badge gets a scoped, light-theme-only
- * override instead; dark/dim/sepia keep the shared token's default colour.
- * Dark text on the green read as a mistake, so the override deepens the
- * badge's own green (same hue and saturation, 28% lightness) and keeps white
- * text: 5.18:1.
- */
-:where([data-theme="light"]) .ufo-category-badge {
-  background-color: hsl(142.1 76.2% 28%);
-  color: hsl(0 0% 100%);
-}
 </style>

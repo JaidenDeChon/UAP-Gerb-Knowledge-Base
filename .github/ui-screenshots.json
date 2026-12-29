@@ -1,0 +1,396 @@
+{
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "mobile": true
+    },
+    {
+      "name": "tablet",
+      "width": 600,
+      "height": 900
+    }
+  ],
+  "themes": [
+    {
+      "name": "light",
+      "color_scheme": "light",
+      "cookies": {
+        "uapgdb-theme": "light"
+      }
+    },
+    {
+      "name": "dark",
+      "color_scheme": "dark",
+      "cookies": {
+        "uapgdb-theme": "dark"
+      }
+    },
+    {
+      "name": "sepia",
+      "color_scheme": "light",
+      "cookies": {
+        "uapgdb-theme": "sepia"
+      }
+    }
+  ],
+  "mask": [],
+  "wait_ms": 1500,
+  "idle_seconds": 6,
+  "min_changed_pixels": 40,
+  "routes": [
+    {
+      "name": "Home",
+      "path": "/",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Videos",
+      "path": "/videos",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Video page",
+      "path": "/videos",
+      "actions": [
+        {
+          "click": "main a[href^='/wiki/videos/']"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Entry page",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "World",
+      "path": "/world",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Map",
+      "path": "/map",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Analyses",
+      "path": "/analyses",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Menu drawer",
+      "path": "/",
+      "viewports": [
+        "phone"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Theme picker from the menu",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[aria-label='Change the color theme'], [aria-label^='Color theme'] >> visible=true"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Search with the menu open",
+      "path": "/",
+      "viewports": [
+        "tablet"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Show or hide the site menu']"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "press": "Control+k"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "name": "Home, sepia",
+      "path": "/",
+      "themes": [
+        "sepia"
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Entry page, sepia",
+      "path": "/wiki/people/aj-hartley",
+      "themes": [
+        "sepia"
+      ],
+      "viewports": [
+        "desktop",
+        "phone"
+      ]
+    },
+    {
+      "name": "Skip link",
+      "path": "/",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "press": "Tab"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "name": "Record filters",
+      "path": "/wiki/people/steven-greer",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light",
+        "dark",
+        "sepia"
+      ],
+      "selector": ".ufo-rec-filters",
+      "actions": [
+        {
+          "scroll_to": ".ufo-rec-filters"
+        },
+        {
+          "click": ".ufo-rec-filter >> nth=1"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Org chart",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light",
+        "dark",
+        "sepia"
+      ],
+      "selector": ".ufo-org",
+      "actions": [
+        {
+          "scroll_to": ".ufo-org"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Mini-player open",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop",
+        "phone"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "text=Play in mini-player"
+        },
+        {
+          "wait": 2500
+        }
+      ]
+    },
+    {
+      "name": "Enlarged local map",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "full_page": false,
+      "actions": [
+        {
+          "click": "[aria-label='Enlarge the map to show every linked entry']"
+        },
+        {
+          "wait": 1200
+        }
+      ]
+    },
+    {
+      "name": "Site map key",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": "[class*='w-[216px]']:has([aria-label='Close the map key'])",
+      "actions": [
+        {
+          "wait_for": "[aria-label='Close the map key']"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Site map view controls",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": "[class*='w-[216px]']:has([aria-label='Close the view controls'])",
+      "actions": [
+        {
+          "wait_for": "[aria-label='Close the view controls']"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Site map search results",
+      "path": "/map",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": "div:has(> div > input[aria-label='Find a page on the map'])",
+      "actions": [
+        {
+          "fill": [
+            "[aria-label='Find a page on the map']",
+            "ros"
+          ]
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Globe controls",
+      "path": "/world",
+      "viewports": [
+        "desktop"
+      ],
+      "selector": ".ufo-globe-controls",
+      "actions": [
+        {
+          "wait_for": ".ufo-globe-controls"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    }
+  ]
+}
