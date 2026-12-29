@@ -26,12 +26,12 @@ watch(() => route.path, () => {
   sidebarOpen.value = false
 })
 
-// Under 900px the sidebar is an off-canvas drawer. Closed, it's slid out of
+// Under the shell breakpoint the sidebar is an off-canvas drawer. Closed, it's slid out of
 // view, so it's made inert: otherwise Tab walks through links nobody can see.
 // Open, it behaves like a modal: the page beside it is inert, focus moves into
 // it, Escape closes it, and closing it by hand returns focus to the menu button.
 // (docs/development/accessibility.md, "Overlays and drawers".)
-const mobile = useMediaQuery('(max-width: 900px)')
+const mobile = useMediaQuery(BELOW_SHELL_QUERY)
 const drawerOpen = computed(() => mobile.value && sidebarOpen.value)
 
 function closeDrawer(): void {

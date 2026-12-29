@@ -207,7 +207,7 @@ Reka dialogs already return focus to their trigger; don't override that without 
 - A dialog that opts out of auto-focus (`@open-auto-focus.prevent`) must focus something itself and say why in a comment.
 - Close buttons are at least 24×24 and named "Close".
 
-**Mobile drawer** (sidebar under 900px):
+**Mobile drawer** (sidebar below the shell breakpoint, `--breakpoint-shell`):
 
 - Closed, it is `inert`, because it is off-canvas.
 - Open, the page beside it is `inert` and focus moves to its first link.

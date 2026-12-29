@@ -38,7 +38,7 @@ function closeDrawer(): void {
       </NuxtLink>
       <button
         type="button"
-        class="ml-auto grid size-10 min-[901px]:hidden place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        class="ml-auto grid size-10 place-items-center shell:hidden rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         aria-label="Close the site menu"
         @click="closeDrawer"
       >
