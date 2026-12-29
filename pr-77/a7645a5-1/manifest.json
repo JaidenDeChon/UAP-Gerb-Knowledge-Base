@@ -34,7 +34,7 @@
       "after": "videos__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 779434,
+      "changed_pixels": 779448,
       "diff": "videos__desktop__light__diff.png",
       "result": "changed"
     },
@@ -153,7 +153,7 @@
       "after": "record-filters__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 36,
+      "changed_pixels": 30,
       "diff": "record-filters__desktop__light__diff.png",
       "result": "same"
     },
@@ -187,7 +187,7 @@
       "after": "mini-player-open__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 2760,
+      "changed_pixels": 2759,
       "diff": "mini-player-open__desktop__light__diff.png",
       "result": "changed"
     },
@@ -221,7 +221,7 @@
       "after": "site-map-key__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 43,
+      "changed_pixels": 41,
       "diff": "site-map-key__desktop__light__diff.png",
       "result": "changed"
     },
@@ -578,7 +578,7 @@
       "after": "video-page__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 1801,
+      "changed_pixels": 1776,
       "diff": "video-page__phone__light__diff.png",
       "result": "changed"
     },
@@ -612,7 +612,7 @@
       "after": "world__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 439,
+      "changed_pixels": 437,
       "diff": "world__phone__light__diff.png",
       "result": "changed"
     },
@@ -663,7 +663,7 @@
       "after": "menu-drawer__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 449,
+      "changed_pixels": 447,
       "diff": "menu-drawer__phone__light__diff.png",
       "result": "changed"
     },
@@ -697,7 +697,7 @@
       "after": "theme-picker-from-the-menu__tablet__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 2902,
+      "changed_pixels": 2904,
       "diff": "theme-picker-from-the-menu__tablet__light__diff.png",
       "result": "changed"
     },
@@ -748,7 +748,7 @@
       "after": "videos__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 734136,
+      "changed_pixels": 734132,
       "diff": "videos__desktop__dark__diff.png",
       "result": "changed"
     },
