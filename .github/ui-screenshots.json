@@ -391,6 +391,291 @@
           "wait": 800
         }
       ]
+    },
+    {
+      "name": "Most-referenced cards",
+      "path": "/",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": "section[aria-labelledby='most-referenced-heading']",
+      "actions": [
+        {
+          "scroll_to": "section[aria-labelledby='most-referenced-heading']"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Person at a glance",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-glance",
+      "actions": [
+        {
+          "scroll_to": ".ufo-glance"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Person videos",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-pv",
+      "actions": [
+        {
+          "scroll_to": ".ufo-pv"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Person connections",
+      "path": "/wiki/people/aj-hartley",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-pc",
+      "actions": [
+        {
+          "scroll_to": ".ufo-pc"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Person affiliations",
+      "path": "/wiki/people/barry-goldwater",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-aff",
+      "actions": [
+        {
+          "scroll_to": ".ufo-aff"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Person record",
+      "path": "/wiki/people/barry-goldwater",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-rec",
+      "actions": [
+        {
+          "scroll_to": ".ufo-rec"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Timeline",
+      "path": "/wiki/people/barry-goldwater",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-timeline",
+      "actions": [
+        {
+          "scroll_to": ".ufo-timeline"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Roster",
+      "path": "/wiki/people/barry-goldwater",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-roster",
+      "actions": [
+        {
+          "scroll_to": ".ufo-roster"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Document card in an entry",
+      "path": "/wiki/events/condon-report-publication",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-wdoc, .ufo-wdoc-card",
+      "actions": [
+        {
+          "scroll_to": ".ufo-wdoc, .ufo-wdoc-card"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Transcription link",
+      "path": "/wiki/documents/hottel-memo",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-transcript-link",
+      "actions": [
+        {
+          "scroll_to": ".ufo-transcript-link"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Document viewer",
+      "path": "/wiki/documents/hottel-memo",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-doc",
+      "actions": [
+        {
+          "scroll_to": ".ufo-doc"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Chain",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-chain-seq",
+      "actions": [
+        {
+          "scroll_to": ".ufo-chain-seq"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Panel",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": "section:has(> .panel-body)",
+      "actions": [
+        {
+          "scroll_to": "section:has(> .panel-body)"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Callout",
+      "path": "/wiki/videos/northrop-grumman-and-trw-ufo-reverse-engineering-material-exploitation-and-legacy-programs-vol.2/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-callout.my-6",
+      "actions": [
+        {
+          "scroll_to": ".ufo-callout.my-6"
+        },
+        {
+          "wait": 800
+        }
+      ]
+    },
+    {
+      "name": "Comparison",
+      "path": "/wiki/videos/the-1974-coyame-mexico-ufo-crash/summary",
+      "viewports": [
+        "desktop"
+      ],
+      "themes": [
+        "light"
+      ],
+      "selector": ".ufo-cmp",
+      "actions": [
+        {
+          "scroll_to": ".ufo-cmp"
+        },
+        {
+          "wait": 800
+        }
+      ]
     }
   ]
 }
