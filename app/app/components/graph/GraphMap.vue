@@ -605,8 +605,11 @@ const rootStyle = computed(() => ({
   width: '100%',
 }))
 
+// Keyed on what's drawn: a minimized map with no matching note still shows the whole graph.
 const ariaLabel = computed(() =>
-  props.minimized ? 'Docked knowledge graph mini-map' : 'Knowledge graph of every entry',
+  scene.value.local
+    ? 'Map of the entries linked to this one. The same entries are listed in the links at the end of the article.'
+    : 'Knowledge graph of every entry',
 )
 </script>
 
@@ -623,7 +626,7 @@ const ariaLabel = computed(() =>
       v-if="showGraph"
       class="absolute inset-0 h-full w-full select-none"
       :style="{ cursor: grabbing ? 'grabbing' : 'grab', touchAction: 'none' }"
-      role="application"
+      role="img"
       :aria-label="ariaLabel"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
@@ -699,6 +702,7 @@ const ariaLabel = computed(() =>
       <div
         v-for="plate in plates"
         :key="plate.i"
+        aria-hidden="true"
         class="pointer-events-none absolute left-0 top-0 z-10 origin-top-left select-none whitespace-nowrap rounded-md border border-border/50 bg-background/60 px-2 py-0.5 leading-4 backdrop-blur-xl"
         :style="plate.style"
       >
@@ -707,6 +711,7 @@ const ariaLabel = computed(() =>
 
       <div
         v-if="titlePanel"
+        aria-hidden="true"
         class="pointer-events-none absolute left-0 top-0 z-10 origin-top-left select-none whitespace-nowrap rounded-lg border border-border/50 bg-background/60 px-2.5 py-1 leading-[18px] backdrop-blur-xl"
         :style="titlePanel.style"
       >
@@ -725,7 +730,7 @@ const ariaLabel = computed(() =>
         aria-label="Reset the view"
         @click="resetView"
       >
-        <LocateFixed :size="16" />
+        <LocateFixed :size="16" aria-hidden="true" />
       </button>
     </div>
   </div>

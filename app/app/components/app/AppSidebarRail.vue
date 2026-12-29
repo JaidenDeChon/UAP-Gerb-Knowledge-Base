@@ -31,7 +31,7 @@ watch(() => route.path, () => {
   openId.value = null
 })
 
-const ROW = 'relative mx-auto flex size-10 items-center justify-center rounded-md outline-none transition-colors duration-fast ease-standard focus-visible:ring-2 focus-visible:ring-ring'
+const ROW = 'relative mx-auto flex size-10 items-center justify-center rounded-md outline-hidden transition-colors duration-fast ease-standard focus-visible:ring-2 focus-visible:ring-ring'
 const IDLE = 'text-muted-foreground hover:bg-accent hover:text-foreground'
 const ACTIVE = 'bg-accent text-foreground'
 </script>
@@ -44,13 +44,15 @@ const ACTIVE = 'bg-accent text-foreground'
           <NuxtLink
             :to="item.path"
             :aria-label="item.name"
+            :aria-current="route.path === item.path ? 'page' : undefined"
             :class="[ROW, route.path === item.path ? ACTIVE : IDLE]"
           >
             <span
+              aria-hidden="true"
               class="absolute bottom-2 left-0 top-2 w-0.5 rounded-full bg-primary transition-opacity duration-fast ease-standard"
               :class="route.path === item.path ? 'opacity-100' : 'opacity-0'"
             />
-            <component :is="navIcon(item.path) ?? FileText" class="size-[18px]" />
+            <component :is="navIcon(item.path) ?? FileText" class="size-[18px]" aria-hidden="true" />
           </NuxtLink>
         </TooltipTrigger>
         <TooltipContent side="right" :side-offset="10">
@@ -58,7 +60,7 @@ const ACTIVE = 'bg-accent text-foreground'
         </TooltipContent>
       </Tooltip>
 
-      <div v-if="navRows.length && sections.length" class="mx-auto my-1 h-px w-8 bg-border/70" />
+      <div v-if="navRows.length && sections.length" class="mx-auto my-1 h-px w-8 bg-border/70" aria-hidden="true" />
 
       <!-- The tooltip wraps the popover, never the reverse: both are built on
            reka's Popper, and a popover trigger inside a tooltip registers as
@@ -83,16 +85,17 @@ const ACTIVE = 'bg-accent text-foreground'
                   :class="[ROW, trail.has(item.id) || openId === item.id ? ACTIVE : IDLE]"
                 >
                   <span
+                    aria-hidden="true"
                     class="absolute bottom-2 left-0 top-2 w-0.5 rounded-full bg-primary transition-opacity duration-fast ease-standard"
                     :class="trail.has(item.id) ? 'opacity-100' : 'opacity-0'"
                   />
-                  <component :is="sectionIcon(item)" class="size-[18px]" />
+                  <component :is="sectionIcon(item)" class="size-[18px]" aria-hidden="true" />
                 </button>
               </PopoverTrigger>
               <PopoverContent side="right" align="start" :side-offset="10" :collision-padding="12" class="w-80 p-0">
                 <div class="flex items-center gap-1.5 border-b border-border/50 px-3 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-                  <span class="text-primary opacity-70">//</span>
-                  <component :is="sectionIcon(item)" class="size-3.5 shrink-0" />
+                  <span class="text-primary opacity-70" aria-hidden="true">//</span>
+                  <component :is="sectionIcon(item)" class="size-3.5 shrink-0" aria-hidden="true" />
                   <span class="flex-1 truncate">{{ folderLabel(item) }}</span>
                   <span class="text-[10px] tracking-[0.06em]">{{ item.count }}</span>
                 </div>

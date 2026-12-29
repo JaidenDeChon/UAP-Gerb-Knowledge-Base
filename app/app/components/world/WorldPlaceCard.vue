@@ -25,7 +25,7 @@ const coords = computed(() => `${degrees(props.place.lat, 'N', 'S')}, ${degrees(
   <article class="ufo-place-card" :aria-label="`Selected: ${place.name}`">
     <header class="flex items-start gap-3">
       <span class="ufo-place-icon" :style="{ '--tint': tintFor('Locations') }" aria-hidden="true">
-        <MapPin class="size-4" />
+        <MapPin class="size-4" aria-hidden="true" />
       </span>
       <div class="min-w-0 flex-1">
         <p class="font-mono text-[10.5px] font-semibold uppercase leading-4 tracking-[0.1em] text-muted-foreground">
@@ -38,7 +38,7 @@ const coords = computed(() => `${degrees(props.place.lat, 'N', 'S')}, ${degrees(
         </h2>
       </div>
       <button type="button" class="ufo-place-close" aria-label="Clear selection" @click="$emit('close')">
-        <X class="size-4" />
+        <X class="size-4" aria-hidden="true" />
       </button>
     </header>
 
@@ -50,7 +50,7 @@ const coords = computed(() => `${degrees(props.place.lat, 'N', 'S')}, ${degrees(
       <span class="font-mono text-[11px] tracking-[0.04em] text-muted-foreground">{{ coords }}</span>
       <NuxtLink :to="place.path" :class="buttonVariants({ size: 'sm' })">
         Open page
-        <ArrowRight />
+        <ArrowRight aria-hidden="true" />
       </NuxtLink>
     </footer>
   </article>

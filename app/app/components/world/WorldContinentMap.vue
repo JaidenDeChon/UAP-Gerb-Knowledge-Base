@@ -131,7 +131,8 @@ const REACH = 16
 
 const hovered = ref<Dot | null>(null)
 
-function onMove(e: PointerEvent): void {
+/** The dot within REACH of the event's point, or null. */
+function nearestDot(e: MouseEvent): Dot | null {
   const svg = e.currentTarget as SVGSVGElement
   const r = svg.getBoundingClientRect()
   const x = ((e.clientX - r.left) / r.width) * W.value
@@ -145,11 +146,17 @@ function onMove(e: PointerEvent): void {
       bestD = dist
     }
   }
-  hovered.value = best
+  return best
 }
 
-function onClick(): void {
-  if (hovered.value) emit('select', hovered.value.slug)
+function onMove(e: PointerEvent): void {
+  hovered.value = nearestDot(e)
+}
+
+// From the click itself, not `hovered`: a touch tap has no pointermove before it.
+function onClick(e: MouseEvent): void {
+  const d = nearestDot(e)
+  if (d) emit('select', d.slug)
 }
 
 /** The hover label, kept inside the map: flipped left of the dot near the right edge. */
@@ -207,7 +214,7 @@ const summary = computed(() =>
 <template>
   <figure class="ufo-cmap">
     <figcaption class="flex items-baseline gap-1.5 px-3.5 pb-2.5 pt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
-      <span class="text-primary opacity-70">//</span>
+      <span class="text-primary opacity-70" aria-hidden="true">//</span>
       <span class="flex-1 text-foreground">{{ meta.name }}</span>
       <span class="text-[10px] tracking-[0.06em]">{{ places.length }} {{ places.length === 1 ? 'place' : 'places' }}</span>
     </figcaption>
@@ -215,6 +222,8 @@ const summary = computed(() =>
     <!-- Drawn on the client only, once the stage's width is known: an SVG
          rendered on the server at a guessed width can't hydrate cleanly. -->
     <div ref="stage" class="ufo-cmap-stage" :style="measured ? undefined : { aspectRatio: `1 / ${ASPECT}` }">
+      <!-- a11y-pointer-only: every dot is also a button in the Places list,
+           which is the keyboard path; the SVG is role="img". -->
       <svg
         v-if="measured"
         class="ufo-cmap-svg"

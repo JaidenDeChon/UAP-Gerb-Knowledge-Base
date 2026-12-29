@@ -52,7 +52,8 @@ watch(pageNo, (n) => { current.value = n })
 const facts = computed(() => {
   const d = doc.value
   if (!d) return ''
-  return [d.issuer, d.date].filter(Boolean).join(' · ')
+  // Commas, not ' · ': a screen reader reads the dot aloud.
+  return [d.issuer, d.date].filter(Boolean).join(', ')
 })
 
 /* The transcript dialog mounts (and its code and the note load) on first
@@ -116,7 +117,7 @@ function onTranscriptClosed(): void {
       <span v-if="caption" class="ufo-wdoc-caption-text">{{ caption }}</span>
       <span class="ufo-wdoc-source">
         <FileText class="ufo-wdoc-icon" aria-hidden="true" />
-        <NuxtLink :to="href">{{ title }}</NuxtLink>, page {{ pageNo }} of {{ file.pages }}<template v-if="facts"> · {{ facts }}</template>
+        <NuxtLink :to="href">{{ title }}</NuxtLink>, page {{ pageNo }} of {{ file.pages }}<template v-if="facts">, {{ facts }}</template>
       </span>
     </figcaption>
 
@@ -160,7 +161,7 @@ function onTranscriptClosed(): void {
       <p v-if="facts" class="ufo-wdoc-card-facts">{{ facts }}</p>
       <p v-if="caption" class="ufo-wdoc-card-caption">{{ caption }}</p>
       <a v-if="doc?.source" :href="doc.source" target="_blank" rel="noopener noreferrer" class="ufo-wdoc-card-source">
-        Read it at the source<ExternalLink class="ufo-wdoc-icon" aria-hidden="true" />
+        Read it at the source<ExternalLink class="ufo-wdoc-icon" aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
 

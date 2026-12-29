@@ -122,6 +122,19 @@ onMounted(() => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   pinned.value = false
+  document.documentElement.style.scrollPaddingTop = ''
+})
+
+// While pinned, the bar sits under the top bar and can hide whatever Tab
+// scrolls into view (WCAG 2.4.11), so the document's scroll padding grows by
+// the bar's height for as long as it is pinned; main.css's 3.5rem returns
+// once it unpins.
+const bar = ref<HTMLElement | null>(null)
+watch(pinned, (on) => {
+  const root = document.documentElement
+  root.style.scrollPaddingTop = on && bar.value
+    ? `${SCROLL_INSET_TOP + bar.value.offsetHeight + 8}px`
+    : ''
 })
 
 /* -------------------------------------------------------------- ruler -- */
@@ -284,6 +297,7 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
 <template>
   <div ref="sentinel" class="ufo-chrono-sentinel" aria-hidden="true" />
   <div
+    ref="bar"
     class="ufo-chrono"
     :class="{ 'is-pinned': pinned, 'is-live': playing }"
     role="region"
@@ -310,10 +324,11 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
         <span class="ufo-chrono-live-dot" aria-hidden="true" />
         <span class="ufo-chrono-now-clock" aria-hidden="true">{{ nowClock }}</span>
         <span class="ufo-chrono-now-title" aria-hidden="true">{{ nowIndex >= 0 ? nowTitle : (playing ? 'Not yet at an entry' : 'Video paused') }}</span>
-        <!-- The spoken version changes only when the host reaches a new entry —
-             never once a second with the clock. -->
-        <span class="sr-only" aria-live="polite" aria-atomic="true">{{ nowIndex >= 0 ? `The video is now at: ${nowTitle}` : '' }}</span>
       </div>
+      <!-- The spoken version changes only when the host reaches a new entry —
+           never once a second with the clock. Outside the v-if above so the
+           region is already mounted when its text first changes. -->
+      <span class="sr-only" aria-live="polite" aria-atomic="true">{{ hasVideo && nowIndex >= 0 ? `The video is now at: ${nowTitle}` : '' }}</span>
 
       <div class="ufo-chrono-actions">
         <button
@@ -342,9 +357,10 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
 
         <Popover>
           <PopoverTrigger as-child>
-            <button type="button" class="ufo-chrono-btn" :class="{ 'is-on': filtered }" aria-label="Choose which entries to show">
+            <button type="button" class="ufo-chrono-btn" :class="{ 'is-on': filtered }">
               <SlidersHorizontal class="size-3.5" aria-hidden="true" />
-              <span class="ufo-chrono-count">{{ shown }}<span class="ufo-chrono-count-sep">/</span>{{ total }}</span>
+              <!-- Named by its visible count (WCAG 2.5.3): "Filter entries: 12 of 40 shown". -->
+              <span class="ufo-chrono-count"><span class="sr-only">Filter entries: </span>{{ shown }}<span class="ufo-chrono-count-sep" aria-hidden="true">/</span><span class="sr-only"> of </span>{{ total }}<span class="sr-only"> shown</span></span>
             </button>
           </PopoverTrigger>
           <PopoverContent side="bottom" align="end" :side-offset="8" class="ufo-chrono-pop w-auto max-w-[min(92vw,420px)]">
@@ -512,7 +528,7 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
   gap: 7px;
 }
 .ufo-chrono-era > span + span::before {
-  content: '\2022';
+  content: '\2022' / '';
   margin-right: 7px;
   color: hsl(var(--muted-foreground) / 0.6);
 }
@@ -624,7 +640,7 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
   color: hsl(var(--primary));
 }
 .ufo-chrono-count-sep {
-  opacity: 0.5;
+  opacity: 0.8;
   padding-inline: 1px;
 }
 
@@ -878,8 +894,17 @@ const kicker = computed(() => (props.eraOrdinal > 0 && props.eraCount > 0
   .ufo-chrono-era {
     flex: 0 1 auto;
   }
+  /* Visually hidden, not display:none, so the buttons keep their text names. */
   .ufo-chrono-btn > span:not(.ufo-chrono-count) {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
   .ufo-ruler-hinge-label {
     display: none;

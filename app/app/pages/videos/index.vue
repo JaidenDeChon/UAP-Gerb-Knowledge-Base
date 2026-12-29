@@ -18,7 +18,7 @@ useHead({ title: 'Videos' })
       Videos
     </h1>
     <p class="mb-8 mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-      <template v-if="videos">{{ videos.length }} processed · most recent first</template>
+      <template v-if="videos">{{ videos.length }} processed<span aria-hidden="true"> · </span><span class="sr-only">, </span>most recent first</template>
       <template v-else>&nbsp;</template>
     </p>
 

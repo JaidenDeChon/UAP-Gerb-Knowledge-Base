@@ -18,8 +18,8 @@ const children = computed(() => props.node.children ?? [])
  * useWikiResolve -- NOT the timeline-event-category domain). Every
  * `<table class="ufo-org">` instance below -- one per node, recursively --
  * sets its OWN --node-* custom properties from its OWN category, so the box
- * for this node AND the connector lines this node draws down to its
- * children are tinted by this node, not by an ancestor's colour. A child
+ * for this node is tinted by this node, not by an ancestor's colour (the
+ * connector lines are neutral; see the style block). A child
  * cell renders its own nested WikiOrgChartNode/<table>, which sets its own
  * vars afresh, so tints never leak between siblings or generations.
  */
@@ -66,26 +66,29 @@ const nodeSurface = computed(() => categorySurface(category.value))
       <template v-if="children.length">
         <!-- Stem down from the parent box. See the .ufo-org-* rules below for
              the full connector geometry. -->
-        <tr class="ufo-org-lines">
+        <tr class="ufo-org-lines" aria-hidden="true">
           <td :colspan="children.length * 2" class="ufo-org-down">
             <div class="ufo-org-stem" />
           </td>
         </tr>
         <!-- Horizontal rail: half-width cells per child, so is-first/is-last
              can trim the outer edges. -->
-        <tr class="ufo-org-lines">
+        <tr class="ufo-org-lines" aria-hidden="true">
           <template v-for="(child, i) in children" :key="`rail-${i}`">
             <td :class="['ufo-org-rail', i === 0 ? 'is-first' : '']" />
             <td :class="['ufo-org-rail', i === children.length - 1 ? 'is-last' : '']" />
           </template>
         </tr>
-        <tr>
+        <!-- The table is presentational, so the reporting line is carried by
+             roles: this row is the list of who sits under this node, and each
+             child's own nested table nests its list inside the item. -->
+        <tr role="list" :aria-label="`Under ${props.node.name}`">
           <!-- Self-reference by the directory-prefixed auto-import name: this
                file is components/wiki/OrgChartNode.vue, which Nuxt registers
                globally as `WikiOrgChartNode` (not `OrgChartNode`, since the
                filename doesn't already start with "Wiki" for the prefix to
                dedupe against). -->
-          <td v-for="(child, i) in children" :key="`child-${i}`" colspan="2" class="ufo-org-cell">
+          <td v-for="(child, i) in children" :key="`child-${i}`" colspan="2" class="ufo-org-cell" role="listitem">
             <WikiOrgChartNode :node="child" :refs="props.refs" />
           </td>
         </tr>
@@ -194,27 +197,27 @@ const nodeSurface = computed(() => categorySurface(category.value))
    there is no same-origin specificity fight. */
 .ufo-org-lines.ufo-org-lines td { padding: 0; height: 14px; }
 
-/* Connector colour: var(--node-border) -- this node's own categoryBorder(),
-   set on the <table> root above -- rather than a flat hsl(var(--border)).
-   The lines a node draws down to its children read as "belonging" to that
-   node, a subtle tint rather than a loud one since these are 1px hairlines.
-   Geometry (widths/heights/nth-child selection) is unchanged from before. */
+/* Connector colour: --muted-foreground, not this node's var(--node-border).
+   The lines are the only thing that shows who reports to whom, so they need
+   3:1 against the page (WCAG 1.4.11); the lighter category hues' borders
+   fell below that. Geometry (widths/heights/nth-child selection) is
+   unchanged. */
 .ufo-org-down.ufo-org-down { text-align: center; border: 0; }
 .ufo-org-stem {
   width: 1px;
   height: 14px;
   margin-inline: auto;
-  background: var(--node-border);
+  background: hsl(var(--muted-foreground));
 }
 
 .ufo-org-rail.ufo-org-rail {
   border: 0;
-  border-top: 1px solid var(--node-border);
+  border-top: 1px solid hsl(var(--muted-foreground));
 }
 /* Trim the rail so it stops at the outermost children rather than overhanging. */
 .ufo-org-rail.is-first { border-top-color: transparent; }
 .ufo-org-rail.is-last { border-top-color: transparent; }
-.ufo-org-rail:not(.is-first):not(.is-last) { border-top-color: var(--node-border); }
+.ufo-org-rail:not(.is-first):not(.is-last) { border-top-color: hsl(var(--muted-foreground)); }
 
 /* Vertical stem into each child. Each child contributes exactly two cells to
    this row (an "a" half then a "b" half); the boundary between them is that
@@ -226,6 +229,6 @@ const nodeSurface = computed(() => categorySurface(category.value))
    `.ufo-org-rail.ufo-org-rail` above (both two classes + the scope
    attribute); declared after it, so the tie resolves in its favour. */
 .ufo-org-rail:nth-child(odd) {
-  border-right: 1px solid var(--node-border);
+  border-right: 1px solid hsl(var(--muted-foreground));
 }
 </style>

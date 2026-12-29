@@ -37,6 +37,9 @@ const captionId = useId()
 
 const model = computed(() => buildCompare(props.subjects, props.rows))
 
+/** Accessible name for the table (and its scroll region) when there is no caption. */
+const fallbackLabel = computed(() => `Comparison: ${model.value.subjects.map(s => s.name).join(', ')}`)
+
 const { refs } = useWikiResolve(() => model.value.subjects.map(s => s.name))
 
 function refOf(name: string) {
@@ -58,12 +61,23 @@ function cueTitle(subject: string, attribute: string): string {
     :class="`ufo-cmp--n${Math.min(model.subjects.length, 6)}`"
   >
     <!-- Desktop / wide container: the matrix itself. -->
-    <div class="ufo-cmp-scroll">
-      <table class="ufo-cmp-table" :aria-labelledby="props.caption ? captionId : undefined">
+    <div
+      class="ufo-cmp-scroll"
+      tabindex="0"
+      role="region"
+      :aria-labelledby="props.caption ? captionId : undefined"
+      :aria-label="props.caption ? undefined : fallbackLabel"
+    >
+      <table
+        class="ufo-cmp-table"
+        :aria-labelledby="props.caption ? captionId : undefined"
+        :aria-label="props.caption ? undefined : fallbackLabel"
+      >
         <thead>
           <tr>
             <th scope="col" class="ufo-cmp-corner ufo-cmp-corner">
-              <span class="ufo-cmp-kicker">{{ props.attributeLabel }}</span>
+              <span v-if="props.attributeLabel" class="ufo-cmp-kicker">{{ props.attributeLabel }}</span>
+              <span v-else class="sr-only">Attribute</span>
             </th>
             <th
               v-for="(s, si) in model.subjects"
@@ -129,10 +143,10 @@ function cueTitle(subject: string, attribute: string): string {
         class="ufo-cmp-card"
       >
         <div class="ufo-cmp-card-head">
-          <h4 class="ufo-cmp-card-title">
+          <h3 class="ufo-cmp-card-title">
             {{ row.attribute }}
             <span v-if="row.note" class="ufo-cmp-attr-note">{{ row.note }}</span>
-          </h4>
+          </h3>
           <WikiCue
             v-if="row.cue !== null && props.video"
             :t="row.cue"

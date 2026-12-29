@@ -93,7 +93,7 @@ const icon = computed<Component>(() =>
     }"
   >
     <span class="ufo-entity-chip-icon-wrap" aria-hidden="true">
-      <component :is="icon" class="ufo-entity-chip-icon" />
+      <component :is="icon" class="ufo-entity-chip-icon" aria-hidden="true" />
     </span>
     <span class="ufo-entity-chip-name">{{ props.name }}</span>
   </NuxtLink>
@@ -118,7 +118,9 @@ const icon = computed<Component>(() =>
   gap: 4px;
   color: hsl(var(--foreground));
   text-decoration: underline;
-  text-decoration-color: hsl(var(--border));
+  /* Not --border: the underline is what marks this as a link, and a
+     hairline in the border colour all but vanished. */
+  text-decoration-color: hsl(var(--foreground) / 0.45);
   text-underline-offset: 3px;
   transition: text-decoration-color var(--dur-fast) var(--ease-standard);
 }
