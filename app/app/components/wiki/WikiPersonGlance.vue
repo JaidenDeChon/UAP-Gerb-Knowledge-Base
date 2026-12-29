@@ -94,11 +94,12 @@ const summary = computed(() => {
 })
 
 const show = computed(() => hasPersonDates(dates.value) || videoCount.value > 0)
+const titleId = useId()
 </script>
 
 <template>
-  <section v-if="show" class="ufo-glance mb-8" aria-labelledby="ufo-glance-title">
-    <h2 id="ufo-glance-title" class="ufo-glance-kicker">
+  <section v-if="show" class="ufo-glance mb-8" :aria-labelledby="titleId">
+    <h2 :id="titleId" class="ufo-glance-kicker">
       At a glance
     </h2>
 
@@ -260,6 +261,16 @@ const show = computed(() => hasPersonDates(dates.value) || videoCount.value > 0)
   white-space: nowrap;
   text-overflow: ellipsis;
   color: hsl(var(--background));
+}
+/* Measured on --graph-cat-people at 9.5px: --background passes in dark
+   (6.67:1) and dim (5.26:1) but not light (4.22:1) or sepia (4.43:1), so
+   those two get the token that does: --foreground in light (4.73:1),
+   --card in sepia (4.61:1). Re-measure if the people hue changes. */
+:where([data-theme="light"]) .ufo-glance-span-text {
+  color: hsl(var(--foreground));
+}
+:where([data-theme="sepia"]) .ufo-glance-span-text {
+  color: hsl(var(--card));
 }
 .ufo-glance-span.is-active {
   background: hsl(var(--primary));

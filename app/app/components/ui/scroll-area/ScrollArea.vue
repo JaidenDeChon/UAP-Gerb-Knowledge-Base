@@ -23,7 +23,7 @@ const delegatedProps = reactiveOmit(props, "class")
   >
     <ScrollAreaViewport
       data-slot="scroll-area-viewport"
-      class="size-full rounded-[inherit] outline-none"
+      class="size-full rounded-[inherit] outline-hidden"
     >
       <slot />
     </ScrollAreaViewport>

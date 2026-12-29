@@ -120,29 +120,34 @@ const MODES = [
           <span>More places</span>
         </div>
 
-        <div class="ufo-world-toggle" role="radiogroup" aria-label="Show places as">
+        <div class="ufo-world-toggle" role="group" aria-label="Show places as">
           <button
             v-for="m in MODES"
             :key="m.id"
             type="button"
-            role="radio"
-            :aria-checked="mode === m.id"
+            :aria-pressed="mode === m.id"
             class="ufo-world-toggle-btn"
             :class="{ 'is-on': mode === m.id }"
             @click="mode = m.id"
           >
-            <component :is="m.icon" class="size-3.5" />
+            <component :is="m.icon" class="size-3.5" aria-hidden="true" />
             {{ m.label }}
           </button>
         </div>
 
         <button type="button" class="ufo-world-sheet-btn" :disabled="!data" @click="sheetOpen = true">
-          <List class="size-4" />
+          <List class="size-4" aria-hidden="true" />
           Places
           <span class="font-mono text-[10px] text-muted-foreground">{{ places.length || '' }}</span>
         </button>
       </div>
     </header>
+
+    <!-- Announces a selection made on the globe or a continent map. Always
+         mounted, so only its text changes. -->
+    <p class="sr-only" role="status">
+      {{ current ? `Selected ${current.name}` : '' }}
+    </p>
 
     <div class="ufo-world-body">
       <section ref="hero" class="ufo-world-hero mt-6" aria-label="Globe and list of places">
@@ -171,6 +176,10 @@ const MODES = [
         </div>
 
         <aside class="ufo-world-rail" aria-label="Places">
+          <!-- The list's continent headings are h3s; with no place card open there's no h2 above them. -->
+          <h2 class="sr-only">
+            Places
+          </h2>
           <WorldPlaceList v-if="data" :places="places" :selected="selected" @select="select" />
         </aside>
       </section>
@@ -184,7 +193,7 @@ const MODES = [
           By continent
         </h2>
         <p class="mb-5 mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-          Hover a place to name it · click to find it on the globe
+          Hover a place to name it · click to find it on the globe, or pick it from the Places list
         </p>
         <div class="grid gap-4 @4xl:grid-cols-2">
           <WorldContinentMap

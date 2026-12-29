@@ -31,8 +31,21 @@ const ICONS: Record<string, Component> = {
   edit: History,
 }
 
+// Spoken in place of the icon, which is the only visual cue to the type.
+const TYPE_LABELS: Record<string, string> = {
+  info: 'Info',
+  note: 'Note',
+  tip: 'Tip',
+  hint: 'Hint',
+  warning: 'Warning',
+  caution: 'Caution',
+  success: 'Success',
+  check: 'Check',
+}
+
 const icon = computed<Component>(() => ICONS[props.type] ?? Info)
 const isEdit = computed(() => props.type === 'edit')
+const typeLabel = computed(() => TYPE_LABELS[props.type] ?? 'Info')
 </script>
 
 <template>
@@ -41,10 +54,12 @@ const isEdit = computed(() => props.type === 'edit')
     :class="isEdit
       ? '-mt-2 mb-6 border-dashed border-border bg-muted/40 px-3.5 py-2.5'
       : 'my-6 border-primary/70 bg-primary/10 px-4 py-3.5'"
+    role="note"
     :aria-label="isEdit ? (props.title || 'Edit note') : undefined"
   >
+    <span v-if="!isEdit" class="sr-only">{{ typeLabel }}: </span>
     <div v-if="props.title" class="mb-1.5 flex items-center gap-2" :class="isEdit ? 'text-muted-foreground' : 'text-primary'">
-      <component :is="icon" class="size-4 shrink-0" />
+      <component :is="icon" class="size-4 shrink-0" aria-hidden="true" />
       <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em]">{{ props.title }}</span>
     </div>
     <div

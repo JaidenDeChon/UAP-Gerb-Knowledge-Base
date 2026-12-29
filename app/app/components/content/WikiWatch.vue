@@ -13,8 +13,8 @@ const dock = useVideoDock()
 <template>
   <div v-if="props.video" class="my-6 inline-flex rounded-lg border border-border bg-muted/30 px-4 py-3">
     <Button size="sm" @click="dock.open({ videoId: props.video, title: props.title })">
-      <Play class="size-3.5" />
-      Open mini-player
+      <Play class="size-3.5" aria-hidden="true" />
+      Open mini-player<span v-if="props.title" class="sr-only">: {{ props.title }}</span>
     </Button>
   </div>
 </template>

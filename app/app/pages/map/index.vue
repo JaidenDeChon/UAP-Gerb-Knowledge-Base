@@ -16,6 +16,9 @@ function onSelect(node: GraphNode): void {
 
 <template>
   <div class="absolute inset-0">
+    <h1 class="sr-only">
+      Site map
+    </h1>
     <ClientOnly>
       <GraphMapPixi class="absolute inset-0" @select="onSelect" @ready="graphReady = true" />
     </ClientOnly>

@@ -55,22 +55,24 @@ function onDialogSelect(node: GraphNode): void {
   <section v-if="show" aria-label="Map of related entries" class="mb-10">
     <div class="overflow-hidden rounded-lg border border-primary/70">
       <div class="flex items-center justify-between gap-2 border-b border-border/50 bg-card px-3 py-2">
-        <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+        <!-- Pointer-only wording, so hidden from screen readers: the map's own
+             image label gives them the keyboard path. -->
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground" aria-hidden="true">
           Click an entry to open it
         </span>
         <div class="flex items-center gap-2">
           <span
             v-if="truncation"
-            class="font-mono text-[11px] uppercase tabular-nums tracking-[0.08em] text-muted-foreground/70"
+            class="font-mono text-[11px] uppercase tabular-nums tracking-[0.08em] text-muted-foreground"
             :title="`${truncation.total} entries link to or from this one. The map shows the ${truncation.shown} with the most links. Enlarge it to see them all.`"
-          >{{ truncation.shown }} of {{ truncation.total }} shown</span>
+          >{{ truncation.shown }} of {{ truncation.total }} shown<span class="sr-only">. {{ truncation.total }} entries link to or from this one; the map shows the {{ truncation.shown }} with the most links. Enlarge it to see them all.</span></span>
           <button
             type="button"
             class="inline-flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
             aria-label="Enlarge the map to show every linked entry"
             @click="dialogOpen = true"
           >
-            <Maximize2 :size="13" />
+            <Maximize2 :size="13" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -89,7 +91,7 @@ function onDialogSelect(node: GraphNode): void {
         <DialogHeader>
           <DialogTitle class="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
             Entries linked to this one
-            <span v-if="degree" class="ml-1 font-normal tabular-nums text-muted-foreground/70">
+            <span v-if="degree" class="ml-1 font-normal tabular-nums text-muted-foreground">
               ({{ degree }})
             </span>
           </DialogTitle>

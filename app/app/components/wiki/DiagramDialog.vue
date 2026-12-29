@@ -115,7 +115,6 @@ function onPointerUp(e: PointerEvent): void {
             v-if="canFit"
             type="button"
             class="ufo-diagram-dialog-btn"
-            :aria-pressed="!fit"
             :title="fit ? 'Show at actual size' : 'Fit to window'"
             @click="fit = !fit"
           >

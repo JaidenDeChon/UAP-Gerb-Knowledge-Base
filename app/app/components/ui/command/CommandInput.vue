@@ -32,7 +32,7 @@ const { filterState } = useCommand()
       v-model="filterState.search"
       data-slot="command-input"
       auto-focus
-      :class="cn('flex w-full bg-transparent border-0 outline-none focus-visible:shadow-none font-mono text-sm py-3 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', props.class)"
+      :class="cn('flex w-full bg-transparent border-0 outline-hidden focus-visible:shadow-none font-mono text-sm py-3 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50', props.class)"
     />
   </div>
 </template>
