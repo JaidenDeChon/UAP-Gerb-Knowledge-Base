@@ -23,6 +23,20 @@ watch(() => props.path, () => {
 
 const shownOut = computed(() => (showAllOut.value ? outgoing.value : outgoing.value.slice(0, LIMIT)))
 const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlinks.value.slice(0, LIMIT)))
+
+const outId = useId()
+const backId = useId()
+
+// Spoken when a list grows or shrinks. Each starts empty, so its region is in
+// the page before its first text arrives.
+const outText = ref('')
+const backText = ref('')
+watch(() => [shownOut.value.length, outgoing.value.length], ([n, m]) => {
+  outText.value = `Showing ${n} of ${m} entries`
+})
+watch(() => [shownBack.value.length, backlinks.value.length], ([n, m]) => {
+  backText.value = `Showing ${n} of ${m} entries`
+})
 </script>
 
 <template>
@@ -31,7 +45,7 @@ const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlink
       <h2 class="mb-3.5 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
         Entries this one links to
       </h2>
-      <div class="flex flex-wrap gap-2">
+      <div :id="outId" class="flex flex-wrap gap-2">
         <Button
           v-for="ref in shownOut"
           :key="ref.path"
@@ -41,7 +55,7 @@ const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlink
           class="min-w-0 max-w-full"
         >
           <NuxtLink :to="ref.path" :title="ref.title">
-            <FileText class="size-3.5 shrink-0" />
+            <FileText class="size-3.5 shrink-0" aria-hidden="true" />
             <span class="min-w-0 truncate">{{ ref.title }}</span>
           </NuxtLink>
         </Button>
@@ -51,17 +65,22 @@ const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlink
         variant="ghost"
         size="sm"
         class="mt-3"
+        :aria-expanded="showAllOut"
+        :aria-controls="outId"
         @click="showAllOut = !showAllOut"
       >
         {{ showAllOut ? 'Show fewer' : `Show all ${outgoing.length} entries` }}
       </Button>
+      <p class="sr-only" aria-live="polite">
+        {{ outText }}
+      </p>
     </section>
 
     <section v-if="backlinks.length">
       <h2 class="mb-3.5 font-display text-[20px] font-semibold uppercase tracking-[0.04em] text-foreground">
         Entries that link here
       </h2>
-      <div class="flex flex-wrap gap-2">
+      <div :id="backId" class="flex flex-wrap gap-2">
         <Button
           v-for="ref in shownBack"
           :key="ref.path"
@@ -71,7 +90,7 @@ const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlink
           class="min-w-0 max-w-full"
         >
           <NuxtLink :to="ref.path" :title="ref.title">
-            <CornerUpLeft class="size-3.5 shrink-0" />
+            <CornerUpLeft class="size-3.5 shrink-0" aria-hidden="true" />
             <span class="min-w-0 truncate">{{ ref.title }}</span>
           </NuxtLink>
         </Button>
@@ -81,10 +100,15 @@ const shownBack = computed(() => (showAllBack.value ? backlinks.value : backlink
         variant="ghost"
         size="sm"
         class="mt-3"
+        :aria-expanded="showAllBack"
+        :aria-controls="backId"
         @click="showAllBack = !showAllBack"
       >
         {{ showAllBack ? 'Show fewer' : `Show all ${backlinks.length} entries` }}
       </Button>
+      <p class="sr-only" aria-live="polite">
+        {{ backText }}
+      </p>
     </section>
   </div>
 </template>

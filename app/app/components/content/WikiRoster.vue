@@ -15,7 +15,7 @@ import {
 } from '@lucide/vue'
 import { CATEGORY_ICON, type Category, type NotePortrait } from '#shared/types/wiki'
 import { Badge } from '@/components/ui/badge'
-import { portraitAlt, portraitCredit } from '@/utils/portrait'
+import { portraitCredit } from '@/utils/portrait'
 
 interface Entry { name: string, role?: string, note?: string }
 
@@ -85,13 +85,14 @@ const { root, layout, cardStyle, setCard, pending } = useMosaic(
              its faded foot. Sized from its width/height attributes, so
              loading it never moves anything;
              the credit is its tooltip (and spelled out, linked, on the
-             person's own page). -->
+             person's own page). Empty alt: the name heading right below
+             already says who it is. -->
         <img
           v-if="imageOf(entry.name)"
           :src="imageOf(entry.name)?.src"
           :width="imageOf(entry.name)?.width"
           :height="imageOf(entry.name)?.height"
-          :alt="portraitAlt(entry.name)"
+          alt=""
           :title="portraitCredit(imageOf(entry.name)!)"
           loading="lazy"
           decoding="async"
@@ -102,9 +103,9 @@ const { root, layout, cardStyle, setCard, pending } = useMosaic(
             <component :is="iconFor(entry.name)" aria-hidden="true" />
             {{ categoryOf(entry.name) }}
           </Badge>
-          <h4 class="mt-2 font-display text-[17px] font-semibold leading-6">
+          <h3 class="mt-2 font-display text-[17px] font-semibold leading-6">
             <WikiEntityLink :name="entry.name" :ref-data="refs.get(entry.name.trim())" />
-          </h4>
+          </h3>
           <p v-if="entry.role" class="mt-0.5 font-sans text-[13px] leading-5 text-muted-foreground">
             {{ entry.role }}
           </p>

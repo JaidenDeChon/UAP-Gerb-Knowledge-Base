@@ -64,12 +64,12 @@ watch(() => props.selected, (slug) => {
     <div class="shrink-0 border-b border-border/60 p-3">
       <label class="relative block">
         <span class="sr-only">Filter places</span>
-        <Search class="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search class="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
         <input
           v-model="query"
           type="search"
           placeholder="Filter places…"
-          class="h-9 w-full rounded-md border border-input bg-background pl-8 pr-8 font-sans text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary"
+          class="h-9 w-full rounded-md border border-input bg-background pl-8 pr-8 font-sans text-sm outline-hidden transition-colors placeholder:text-muted-foreground focus-visible:border-primary"
         >
         <button
           v-if="query"
@@ -78,7 +78,7 @@ watch(() => props.selected, (slug) => {
           aria-label="Clear filter"
           @click="query = ''"
         >
-          <X class="size-3.5" />
+          <X class="size-3.5" aria-hidden="true" />
         </button>
       </label>
       <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground" aria-live="polite">
@@ -97,7 +97,7 @@ watch(() => props.selected, (slug) => {
           :id="`world-group-${g.id}`"
           class="sticky top-0 z-[1] flex items-center gap-1.5 bg-card px-2 pb-1 pt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground"
         >
-          <span class="text-primary opacity-70">//</span>
+          <span class="text-primary opacity-70" aria-hidden="true">//</span>
           <span class="flex-1 truncate">{{ g.name }}</span>
           <span class="text-[10px] tracking-[0.06em]">{{ g.places.length }}</span>
         </h3>
@@ -115,7 +115,7 @@ watch(() => props.selected, (slug) => {
                 class="absolute bottom-1 left-0 top-1 w-0.5 bg-primary transition-opacity duration-fast ease-standard"
                 :class="selected === placeSlug(p.path) ? 'opacity-100' : 'opacity-0'"
               />
-              <MapPin class="size-3.5 shrink-0" :class="selected === placeSlug(p.path) ? 'text-primary' : 'text-muted-foreground'" />
+              <MapPin class="size-3.5 shrink-0" :class="selected === placeSlug(p.path) ? 'text-primary' : 'text-muted-foreground'" aria-hidden="true" />
               <span class="min-w-0 flex-1 truncate">{{ p.name }}</span>
               <!-- The name wins the space: a long kind ("military installation") truncates first. -->
               <span v-if="p.type" class="hidden max-w-[38%] shrink-0 truncate font-mono text-[10px] font-normal uppercase tracking-[0.06em] text-muted-foreground @[15rem]:inline">
