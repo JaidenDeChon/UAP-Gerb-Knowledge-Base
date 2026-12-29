@@ -30,9 +30,10 @@ const author = computed(() =>
       <a :href="image.source" target="_blank" rel="noopener noreferrer">
         <template v-if="author">Photo: {{ author }}</template>
         <template v-else>Photo</template>
+        <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <span aria-hidden="true"> · </span>
-      <a v-if="image.licenseUrl" :href="image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ image.license }}</a>
+      <a v-if="image.licenseUrl" :href="image.licenseUrl" target="_blank" rel="noopener noreferrer license">{{ image.license }}<span class="sr-only"> (opens in a new tab)</span></a>
       <span v-else>{{ image.license }}</span>
       <span aria-hidden="true"> · </span>
       <span>Wikimedia Commons</span>

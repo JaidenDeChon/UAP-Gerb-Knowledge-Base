@@ -4,7 +4,7 @@ import type { Category, TopEntries, TopEntry } from '#shared/types/wiki'
 import { Atom, Building2, CalendarClock, Crosshair, FileText, MapPin, Users } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { CATEGORY_LABEL, categoryMark } from '@/utils/category'
-import { portraitAlt, portraitCredit } from '@/utils/portrait'
+import { portraitCredit } from '@/utils/portrait'
 
 /**
  * "Most referenced": the entries the rest of the wiki links to most, one
@@ -100,13 +100,14 @@ function counts(entry: TopEntry): string {
       >
         <NuxtLink :to="entry.path" class="ufo-top-card" :class="{ 'has-portrait': entry.image }">
           <!-- ::wiki-roster's card: the whole portrait across the top at its
-               own shape, eased into the card, with the text on its faded foot. -->
+               own shape, eased into the card, with the text on its faded foot.
+               Empty alt: the link already carries the name. -->
           <img
             v-if="entry.image"
             :src="entry.image.src"
             :width="entry.image.width"
             :height="entry.image.height"
-            :alt="portraitAlt(entry.title)"
+            alt=""
             :title="portraitCredit(entry.image)"
             loading="lazy"
             decoding="async"
@@ -169,9 +170,15 @@ function counts(entry: TopEntry): string {
 .ufo-top-tab:hover {
   color: hsl(var(--foreground));
 }
+/* Pressed carries a non-colour cue too (weight + underline), like the
+   timeline chips. */
 .ufo-top-tab[aria-pressed="true"] {
   border-color: hsl(var(--primary));
   color: hsl(var(--foreground));
+  background: hsl(var(--primary) / 0.1);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .ufo-top-tab:focus-visible {
   outline: 2px solid hsl(var(--ring));

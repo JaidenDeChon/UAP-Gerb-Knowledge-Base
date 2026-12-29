@@ -58,6 +58,7 @@ onBeforeUnmount(() => observer?.disconnect())
           :href="`#${link.id}`"
           class="ufo-toc-link"
           :class="{ 'is-active': activeId === link.id }"
+          :aria-current="activeId === link.id ? 'location' : undefined"
         >
           {{ link.text }}
         </a>
@@ -90,6 +91,8 @@ onBeforeUnmount(() => observer?.disconnect())
     font-weight var(--dur-fast) var(--ease-standard);
 }
 .ufo-toc-link:hover { color: hsl(var(--foreground)); }
+/* Inset: the rail's overflow-y:auto clips the global outer focus ring. */
+.ufo-toc-link:focus-visible { box-shadow: inset 0 0 0 2px hsl(var(--ring)); }
 /* Active marker: --primary colour + border, plus a non-colour weight bump so
    the active section still reads under greyscale/colour-blind viewing
    (same principle as the timeline filter chips' active state). */

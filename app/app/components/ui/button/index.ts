@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority"
 export { default as Button } from "./Button.vue"
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans font-semibold text-[13px] leading-6 tracking-[0.04em] uppercase rounded-md border border-transparent select-none outline-none transition-[background-color,color,border-color,opacity] duration-fast ease-standard disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans font-semibold text-[13px] leading-6 tracking-[0.04em] uppercase rounded-md border border-transparent select-none outline-hidden transition-[background-color,color,border-color,opacity] duration-fast ease-standard disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
