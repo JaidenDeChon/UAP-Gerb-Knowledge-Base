@@ -59,11 +59,13 @@ jobs:
       # The server build holds the whole baked vault in memory (see app/netlify.toml).
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr) }}
           fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
+          # The screenshot action pushes with its own token, so the build steps don't need this one on disk.
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
         with:
           pr: ${{ inputs.pr }}
