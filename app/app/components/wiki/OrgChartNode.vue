@@ -159,7 +159,7 @@ const nodeSurface = computed(() => categorySurface(category.value))
  * `--foreground`; tinting the whole box here is a new use this task
  * introduces, so `--muted-foreground` text on it is unverified and, as
  * measured, unsafe. `--foreground` is used instead, kept visually secondary
- * by size/weight (10px mono kicker, 12px note vs. the 15px name) rather
+ * by size/weight (10px mono kicker, 12px note vs. the 16px name) rather
  * than by colour.
  */
 .ufo-org-kicker {
@@ -173,7 +173,7 @@ const nodeSurface = computed(() => categorySurface(category.value))
 }
 .ufo-org-name {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 20px;
 }

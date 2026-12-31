@@ -3,10 +3,10 @@ import { computed, nextTick } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { X } from '@lucide/vue'
 
-// The rail only exists on desktop: under 900px the sidebar is the full-width
+// The rail only exists on desktop: under the shell breakpoint the sidebar is the full-width
 // drawer whatever the setting (see the layout's mobile shell CSS).
 const { collapsed } = useSidebarCollapsed()
-const mobile = useMediaQuery('(max-width: 900px)')
+const mobile = useMediaQuery(BELOW_SHELL_QUERY)
 const rail = computed(() => collapsed.value && !mobile.value)
 
 // The mobile drawer's own close button: while the drawer is open the page
@@ -38,7 +38,7 @@ function closeDrawer(): void {
       </NuxtLink>
       <button
         type="button"
-        class="ml-auto grid size-10 min-[901px]:hidden place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        class="ml-auto grid size-10 place-items-center shell:hidden rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         aria-label="Close the site menu"
         @click="closeDrawer"
       >

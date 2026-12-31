@@ -26,7 +26,7 @@ const { filterState } = useCommand()
     data-slot="command-input-wrapper"
     class="flex items-center gap-2 px-3 border-b"
   >
-    <span class="font-mono font-bold text-[15px] text-primary" aria-hidden="true">❯</span>
+    <span class="font-mono font-bold text-sm text-primary" aria-hidden="true">❯</span>
     <ListboxFilter
       v-bind="{ ...forwardedProps, ...$attrs }"
       v-model="filterState.search"

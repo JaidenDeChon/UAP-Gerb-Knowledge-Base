@@ -45,7 +45,7 @@ const detailId = useId()
   margin: 0 0 1rem;
   padding: 14px 16px;
   border: 1px solid hsl(var(--primary) / 0.45);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--primary) / 0.07);
   color: hsl(var(--foreground));
   text-decoration: none;
@@ -66,7 +66,7 @@ const detailId = useId()
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }

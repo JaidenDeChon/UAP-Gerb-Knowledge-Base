@@ -653,7 +653,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   margin-top: 10px;
   max-width: 60ch;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 24px;
   color: hsl(var(--muted-foreground));
   text-wrap: pretty;
@@ -785,7 +785,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   width: 44px;
   text-align: right;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
@@ -829,7 +829,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
 }
 
 .ufo-entry-title {
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 24px;
 }
@@ -847,7 +847,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   line-height: 24px;
 }
 .ufo-entry.is-major .ufo-entry-summary {
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 25px;
 }
 .ufo-entry.is-minor .ufo-entry-summary {
@@ -863,7 +863,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   padding: 0 5px;
   font-family: var(--font-mono);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: hsl(var(--foreground));
@@ -880,7 +880,7 @@ function opensYear(chapter: Chapter<Indexed>, i: number): boolean {
   background: hsl(var(--primary) / 0.1);
   font-family: var(--font-mono);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: hsl(var(--foreground));

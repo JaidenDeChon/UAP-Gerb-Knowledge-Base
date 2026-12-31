@@ -26,12 +26,12 @@ watch(() => route.path, () => {
   sidebarOpen.value = false
 })
 
-// Under 900px the sidebar is an off-canvas drawer. Closed, it's slid out of
+// Under the shell breakpoint the sidebar is an off-canvas drawer. Closed, it's slid out of
 // view, so it's made inert: otherwise Tab walks through links nobody can see.
 // Open, it behaves like a modal: the page beside it is inert, focus moves into
 // it, Escape closes it, and closing it by hand returns focus to the menu button.
 // (docs/development/accessibility.md, "Overlays and drawers".)
-const mobile = useMediaQuery('(max-width: 900px)')
+const mobile = useMediaQuery(BELOW_SHELL_QUERY)
 const drawerOpen = computed(() => mobile.value && sidebarOpen.value)
 
 function closeDrawer(): void {
@@ -125,8 +125,9 @@ router.beforeEach((to, from) => {
 </template>
 
 <style>
+@reference "../assets/css/main.css";
 /* Mobile shell — unlayered so these win over Tailwind's utility layer.
-   The 900px breakpoint matches the design system's kit. */
+   The shell breakpoint is the --breakpoint-shell theme token. */
 .ufo-scrim {
   position: fixed;
   inset: 0;
@@ -144,7 +145,7 @@ router.beforeEach((to, from) => {
   width: 280px;
 }
 
-@media (max-width: 900px) {
+@media (width < theme(--breakpoint-shell)) {
   .ufo-sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -172,7 +173,7 @@ router.beforeEach((to, from) => {
   }
 }
 
-@media (min-width: 901px) {
+@media (width >= theme(--breakpoint-shell)) {
   .ufo-sidebar {
     position: sticky;
     top: 0;

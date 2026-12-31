@@ -779,6 +779,12 @@ const PACKING = 0.5 // assumed disc packing efficiency when sizing clusters
 const RING_SHARE = 0.62 // anchor ring radius as a share of the packed-graph radius (floor)
 const RING_SPREAD = 0.95 // ring circumference relative to the clusters' summed diameters
 const FIT_PAD = 72 // px margin the fit keeps around the layout (rim titles included)
+// The fit keeps clear of the overlays: the search bar above, the key and View
+// cards on the right (a 216px card and its 16px margin). The cards only get
+// that room when the canvas itself, not the viewport, is wide enough to spare it.
+const FIT_SEARCH_BAR_HEIGHT = 48
+const FIT_SIDE_CARDS_WIDTH = 232
+const FIT_SIDE_CARDS_MIN_CANVAS_WIDTH = 900
 // Per-node anchor scatter: every node gets a personal gravity target on its
 // cluster's disc, so the interior settles as an organic cloud instead of
 // concentric shells around one shared point.
@@ -1081,8 +1087,9 @@ function fitAll(): void {
   const { w, h } = camera.size.value
   if (w <= 0 || h <= 0) return
   fly = null
-  const right = w >= 900 && (legendOpen.value || controlsOpen.value) ? 232 : 0
-  const top = 48
+  const cardsOpen = legendOpen.value || controlsOpen.value
+  const right = cardsOpen && w >= FIT_SIDE_CARDS_MIN_CANVAS_WIDTH ? FIT_SIDE_CARDS_WIDTH : 0
+  const top = FIT_SEARCH_BAR_HEIGHT
   const v = fitView(currentBounds(), w - right, h - top, FIT_PAD)
   camera.pan.value = { x: v.x, y: v.y + top }
   camera.k.value = v.k
@@ -1745,7 +1752,7 @@ watch(theme, async () => {
 onMounted(() => {
   // Phone-sized screens start with both overlay cards collapsed to their
   // icon buttons — open panels would cover most of the map.
-  const small = window.innerWidth <= 900
+  const small = window.matchMedia(BELOW_SHELL_QUERY).matches
   controlsOpen.value = !small
   legendOpen.value = !small
   reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false

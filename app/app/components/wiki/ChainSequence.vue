@@ -354,7 +354,7 @@ function branchName(label: string, key: string | undefined): string {
 .ufo-chain-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.3;
   color: hsl(var(--foreground));

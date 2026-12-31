@@ -661,7 +661,7 @@ const bandStyle = computed(() => (props.band
   height: 34px;
   padding: 0 8px;
   border: 1px solid hsl(var(--border));
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: hsl(var(--card));
   font-family: var(--font-mono);
   font-size: 10.5px;

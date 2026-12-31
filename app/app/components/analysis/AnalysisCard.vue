@@ -23,7 +23,7 @@ const reach = computed(() => {
   >
     <AnalysisMarks :kind="analysis.kind" :confidence="analysis.confidence" :novelty="analysis.novelty" />
 
-    <h3 class="mt-3 font-display text-[17px] font-bold uppercase leading-[22px] tracking-[0.015em] text-foreground transition-colors group-hover:text-primary">
+    <h3 class="mt-3 font-display text-lg font-bold uppercase leading-[22px] tracking-[0.015em] text-foreground transition-colors group-hover:text-primary">
       {{ analysis.title }}
     </h3>
     <p v-if="analysis.dek" class="mt-2 font-sans text-[14px] leading-[22px] text-muted-foreground">

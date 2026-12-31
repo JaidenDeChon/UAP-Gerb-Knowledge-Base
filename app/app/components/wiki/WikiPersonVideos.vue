@@ -174,7 +174,7 @@ watch(() => [shown.value.length, videos.value.length], ([n, m]) => {
   gap: 12px;
   padding: 8px;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   background: hsl(var(--card));
   transition: background-color var(--dur-fast) var(--ease-standard);
 }

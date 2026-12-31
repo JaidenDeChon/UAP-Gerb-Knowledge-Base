@@ -64,7 +64,7 @@ const typeLabel = computed(() => TYPE_LABELS[props.type] ?? 'Info')
     </div>
     <div
       class="callout-body font-sans"
-      :class="isEdit ? 'text-[13px] leading-5 text-muted-foreground' : 'text-[15px] leading-6 text-foreground'"
+      :class="isEdit ? 'text-[13px] leading-5 text-muted-foreground' : 'text-base leading-6 text-foreground'"
     >
       <slot />
     </div>

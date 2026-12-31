@@ -83,7 +83,7 @@ const sizeLabel = computed(() => {
 .ufo-doc {
   margin: 0 0 2rem;
   border: 1px solid hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background: hsl(var(--card));
 }
@@ -107,7 +107,7 @@ const sizeLabel = computed(() => {
   margin-left: 6px;
   padding: 0 10px;
   border: 1px solid hsl(var(--border));
-  border-radius: 6px;
+  border-radius: var(--radius-xl);
   background: hsl(var(--card));
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -164,7 +164,7 @@ const sizeLabel = computed(() => {
   margin: 0 0 2rem;
   padding: 14px 16px;
   border: 1px dashed hsl(var(--border));
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.5;
