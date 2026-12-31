@@ -123,6 +123,14 @@
       "themes": [
         "light",
         "dark"
+      ],
+      "actions": [
+        {
+          "wait_for": "[aria-label='Close the map key'], [aria-label='Show the map key']"
+        },
+        {
+          "wait": 800
+        }
       ]
     },
     {
